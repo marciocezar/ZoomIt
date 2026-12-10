@@ -12,8 +12,14 @@ use std::cell::RefCell;
 
 const SIGNATURE: u32 = four_cc(b"RZom");
 
+/// Ids dos atalhos temporários (fora da faixa das `Action`s).
+pub const ID_LIVE_IN: u32 = 100;
+pub const ID_LIVE_OUT: u32 = 101;
+pub const ID_LIVE_ESC: u32 = 102;
+
 thread_local! {
     static REGISTERED: RefCell<Vec<EventHotKeyRef>> = const { RefCell::new(Vec::new()) };
+    static TEMPORARY: RefCell<Vec<EventHotKeyRef>> = const { RefCell::new(Vec::new()) };
     static HANDLER_INSTALLED: RefCell<bool> = const { RefCell::new(false) };
 }
 
@@ -128,7 +134,9 @@ extern "C" fn on_hotkey(
         )
     };
     if st == 0 && id.signature == SIGNATURE {
-        if let Some(a) = Action::from_id(id.id) {
+        if id.id >= ID_LIVE_IN {
+            super::on_temporary_hotkey(id.id);
+        } else if let Some(a) = Action::from_id(id.id) {
             super::on_action(a);
         }
     }
@@ -201,6 +209,46 @@ pub fn register_all(list: &[(Action, Hotkey)]) -> Vec<String> {
         }
     }
     problems
+}
+
+/// Registra atalhos válidos só enquanto um modo está ativo (ex.: Ctrl+↑/↓ e
+/// Esc no Live Zoom). Falhas são ignoradas: o modo continua utilizável pelo
+/// atalho principal.
+pub fn register_temporary(list: &[(u32, Hotkey)]) {
+    ensure_handler();
+    unregister_temporary();
+    for (id, h) in list {
+        let Some(code) = keycode_of(h.key) else {
+            continue;
+        };
+        let mut r: EventHotKeyRef = std::ptr::null_mut();
+        let st = unsafe {
+            RegisterEventHotKey(
+                code,
+                carbon_mods(h),
+                EventHotKeyID {
+                    signature: SIGNATURE,
+                    id: *id,
+                },
+                GetApplicationEventTarget(),
+                0,
+                &mut r,
+            )
+        };
+        if st == 0 {
+            TEMPORARY.with(|v| v.borrow_mut().push(r));
+        }
+    }
+}
+
+pub fn unregister_temporary() {
+    TEMPORARY.with(|v| {
+        for r in v.borrow_mut().drain(..) {
+            unsafe {
+                UnregisterEventHotKey(r);
+            }
+        }
+    });
 }
 
 pub fn unregister_all() {

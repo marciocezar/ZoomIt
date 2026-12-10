@@ -16,6 +16,7 @@ mod capture;
 mod clipboard;
 mod ffi;
 mod hotkeys;
+mod live_zoom;
 mod overlay;
 
 use objc2::rc::Retained;
@@ -83,6 +84,11 @@ define_class!(
             overlay::on_tick();
         }
 
+        #[unsafe(method(liveTick:))]
+        fn live_tick(&self, _t: &AnyObject) {
+            live_zoom::on_tick();
+        }
+
         #[unsafe(method(timerDeadline:))]
         fn timer_deadline(&self, _t: &AnyObject) {
             on_timer_deadline();
@@ -94,6 +100,7 @@ define_class!(
     unsafe impl NSApplicationDelegate for Controller {
         #[unsafe(method(applicationWillTerminate:))]
         fn will_terminate(&self, _n: &NSNotification) {
+            live_zoom::stop();
             overlay::close();
             hotkeys::unregister_all();
             log::info("encerrado");
@@ -331,6 +338,12 @@ pub fn save_png(dir: &Path, img: &rustzoom_render::Image) -> Result<PathBuf, Str
 }
 
 fn session_overlay(kind: SessionKind) {
+    session_overlay_at(kind, None);
+}
+
+/// `live`: (nível, cursor em pixels) do Live Zoom, para congelar a mesma vista
+/// já no modo desenho (Ctrl+2 durante o Live Zoom).
+fn session_overlay_at(kind: SessionKind, live: Option<(f32, (f32, f32))>) {
     let Some(mtm) = MainThreadMarker::new() else {
         return;
     };
@@ -355,13 +368,22 @@ fn session_overlay(kind: SessionKind) {
         }
     };
     let (cx, cy) = info.to_pixels(objc2_app_kit::NSEvent::mouseLocation());
-    let session = Session::new(
-        kind,
-        info.width_px as f32,
-        info.height_px as f32,
-        Point::new(cx, cy),
-        cfg,
-    );
+    let session = match live {
+        Some((level, (lx, ly))) => Session::new_zoom_drawing(
+            info.width_px as f32,
+            info.height_px as f32,
+            Point::new(lx, ly),
+            level,
+            cfg,
+        ),
+        None => Session::new(
+            kind,
+            info.width_px as f32,
+            info.height_px as f32,
+            Point::new(cx, cy),
+            cfg,
+        ),
+    };
     let comp = rustzoom_render::Compositor::new(img, font);
     if let Err(e) = overlay::open(mtm, info, Content::Session { session, comp }, dir, play) {
         notify("Falha ao abrir o overlay", &e);
@@ -465,22 +487,68 @@ fn on_timer_deadline() {
     }
 }
 
+fn start_live_zoom() {
+    let Some(mtm) = MainThreadMarker::new() else {
+        return;
+    };
+    let Some((level, refresh)) = with_app(|a| {
+        (
+            a.settings.zoom.live_initial_level,
+            a.settings.zoom.live_refresh_ms,
+        )
+    }) else {
+        return;
+    };
+    let Some(info) = capture::screen_under_mouse(mtm) else {
+        return;
+    };
+    let ctrl = controller();
+    if let Err(e) = live_zoom::start(mtm, info, level, refresh, &ctrl) {
+        live_zoom::stop();
+        notify("Live Zoom indisponível", &e);
+    }
+}
+
+/// Ctrl+2 durante o Live Zoom: congela a mesma vista e abre o modo desenho.
+fn draw_on_live_zoom() {
+    let (Some(level), Some(cursor)) = (live_zoom::level(), live_zoom::cursor_px()) else {
+        return;
+    };
+    live_zoom::stop();
+    session_overlay_at(SessionKind::Zoom, Some((level, cursor)));
+}
+
+/// Atalhos temporários (ver `hotkeys::register_temporary`).
+pub fn on_temporary_hotkey(id: u32) {
+    let step = with_app(|a| a.settings.zoom.step).unwrap_or(1.25);
+    match id {
+        hotkeys::ID_LIVE_IN => live_zoom::zoom_by(step),
+        hotkeys::ID_LIVE_OUT => live_zoom::zoom_by(1.0 / step),
+        hotkeys::ID_LIVE_ESC => live_zoom::stop(),
+        _ => {}
+    }
+}
+
 pub fn on_action(a: Action) {
     if !a.is_available() {
         return;
     }
     let active = overlay::active_kind();
+    let live_on = live_zoom::is_active();
     match a {
         Action::Zoom => {
             if active == Some(ActiveKind::Zoom) {
                 overlay::close();
             } else {
+                live_zoom::stop();
                 session_overlay(SessionKind::Zoom);
             }
         }
         Action::Draw => {
             if active == Some(ActiveKind::Draw) {
                 overlay::close();
+            } else if live_on && active.is_none() {
+                draw_on_live_zoom();
             } else if !overlay::enter_drawing_if_zoom() {
                 session_overlay(SessionKind::Draw);
             }
@@ -489,6 +557,7 @@ pub fn on_action(a: Action) {
             if active == Some(ActiveKind::Snip) {
                 overlay::close();
             } else {
+                live_zoom::stop();
                 session_overlay(SessionKind::Snip(if a == Action::Snip {
                     SnipPurpose::Copy
                 } else {
@@ -504,12 +573,16 @@ pub fn on_action(a: Action) {
                 show_timer(true);
             }
         }
+        Action::LiveZoom => {
+            if live_on {
+                live_zoom::stop();
+            } else {
+                overlay::close();
+                start_live_zoom();
+            }
+        }
         // Planejados no macOS (ver matriz de funcionalidades).
-        Action::LiveZoom
-        | Action::Record
-        | Action::RecordRegion
-        | Action::DemoType
-        | Action::Panorama => {}
+        Action::Record | Action::RecordRegion | Action::DemoType | Action::Panorama => {}
     }
 }
 

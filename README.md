@@ -15,7 +15,7 @@ Ferramenta **pessoal e nativa** de zoom, anotação, captura, gravação e tempo
 | Zoom estático (Ctrl+1) | ✅ | 🟡 | ✅ (Xvfb) |
 | Desenho, formas, texto, undo, quadros (Ctrl+2) | ✅ | 🟡 | ✅ caneta/cores/undo (Xvfb) · 🟡 resto |
 | Temporizador (Ctrl+3) | ✅ | 🟡 | 🟡 |
-| Live Zoom (Ctrl+4) | ✅ | 🗓️ | 🗓️ |
+| Live Zoom (Ctrl+4) | ✅ | ✅ ScreenCaptureKit | 🗓️ |
 | Gravação MP4 (Ctrl+5 / Ctrl+Shift+5) | ✅ | 🗓️ | ✅ X11 com ffmpeg (Xvfb) · 🗓️ Wayland |
 | Recorte → clipboard/PNG (Ctrl+6 / Ctrl+Shift+6) | ✅ | 🟡 | ✅ (Xvfb) |
 | Preferências, iniciar com o sistema | ✅ | 🟡 | 🟡 TOML + autostart |

@@ -89,19 +89,14 @@ pub fn request_permission() -> bool {
     unsafe { CGRequestScreenCaptureAccess() }
 }
 
-struct SendPtr<T>(T);
+pub(crate) struct SendPtr<T>(pub T);
 unsafe impl<T> Send for SendPtr<T> {}
 
-fn sck_capture(info: &ScreenInfo) -> Result<*mut CGImage, String> {
+/// `SCShareableContent` atual (telas, apps e janelas que podem ser capturados).
+pub(crate) fn shareable_content() -> Result<Retained<AnyObject>, String> {
     let content_cls =
         AnyClass::get(c"SCShareableContent").ok_or("ScreenCaptureKit indisponível")?;
-    let manager_cls = AnyClass::get(c"SCScreenshotManager")
-        .ok_or("SCScreenshotManager requer macOS 14 ou superior")?;
-    let filter_cls = AnyClass::get(c"SCContentFilter").ok_or("SCContentFilter indisponível")?;
-    let config_cls =
-        AnyClass::get(c"SCStreamConfiguration").ok_or("SCStreamConfiguration indisponível")?;
-
-    // 1. Lista de telas compartilháveis (assíncrono → canal com timeout).
+    // Assíncrono → canal com timeout.
     let (tx, rx) = mpsc::channel::<SendPtr<Option<Retained<AnyObject>>>>();
     let block = RcBlock::new(move |content: *mut AnyObject, _err: *mut AnyObject| {
         let r = unsafe { Retained::retain(content) };
@@ -110,21 +105,36 @@ fn sck_capture(info: &ScreenInfo) -> Result<*mut CGImage, String> {
     unsafe {
         let _: () = msg_send![content_cls, getShareableContentWithCompletionHandler: &*block];
     }
-    let content = rx
-        .recv_timeout(Duration::from_secs(3))
+    rx.recv_timeout(Duration::from_secs(3))
         .map_err(|_| "tempo esgotado em SCShareableContent".to_string())?
         .0
-        .ok_or("SCShareableContent sem conteúdo (permissão de Gravação de Tela?)")?;
+        .ok_or_else(|| "SCShareableContent sem conteúdo (permissão de Gravação de Tela?)".into())
+}
 
-    // 2. Encontra o SCDisplay do monitor desejado.
-    let displays: Retained<NSArray<AnyObject>> = unsafe { msg_send![&*content, displays] };
-    let display = displays
+/// `SCDisplay` do monitor com o `CGDirectDisplayID` dado.
+pub(crate) fn find_display(
+    content: &AnyObject,
+    display_id: u32,
+) -> Result<Retained<AnyObject>, String> {
+    let displays: Retained<NSArray<AnyObject>> = unsafe { msg_send![content, displays] };
+    displays
         .iter()
         .find(|d| {
             let id: u32 = unsafe { msg_send![&**d, displayID] };
-            id == info.display_id
+            id == display_id
         })
-        .ok_or("monitor não encontrado no ScreenCaptureKit")?;
+        .ok_or_else(|| "monitor não encontrado no ScreenCaptureKit".into())
+}
+
+fn sck_capture(info: &ScreenInfo) -> Result<*mut CGImage, String> {
+    let manager_cls = AnyClass::get(c"SCScreenshotManager")
+        .ok_or("SCScreenshotManager requer macOS 14 ou superior")?;
+    let filter_cls = AnyClass::get(c"SCContentFilter").ok_or("SCContentFilter indisponível")?;
+    let config_cls =
+        AnyClass::get(c"SCStreamConfiguration").ok_or("SCStreamConfiguration indisponível")?;
+
+    let content = shareable_content()?;
+    let display = find_display(&content, info.display_id)?;
 
     // 3. Filtro (monitor inteiro) + configuração (tamanho em pixels, sem cursor).
     let empty: Retained<NSArray<AnyObject>> = NSArray::new();

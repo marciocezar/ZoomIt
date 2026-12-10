@@ -78,7 +78,9 @@ impl Action {
             (Action::LiveZoom | Action::Record | Action::RecordRegion, Platform::Windows) => {
                 Implemented
             }
-            (Action::LiveZoom | Action::Record | Action::RecordRegion, Platform::MacOs) => Planned,
+            // macOS: Live Zoom via ScreenCaptureKit (SCStream) + janela que ignora o mouse.
+            (Action::LiveZoom, Platform::MacOs) => Implemented,
+            (Action::Record | Action::RecordRegion, Platform::MacOs) => Planned,
             // Linux: gravação via ffmpeg (x11grab, somente sessões X11). O Live
             // Zoom exige um ampliador no compositor e fica planejado.
             (Action::Record | Action::RecordRegion, Platform::Linux) => Implemented,

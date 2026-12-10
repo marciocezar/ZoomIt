@@ -6,6 +6,16 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/); 
 
 ### Adicionado
 
+- **macOS:** Live Zoom (Ctrl+4) via ScreenCaptureKit (`SCStream`), com Ctrl+↑/↓, Esc e Ctrl+2 para congelar e desenhar.
+- Fontes de reserva no texto: caracteres que faltam na fonte escolhida (ex.: setas ↑↓←→ na Helvetica) vêm de uma fonte do sistema que os tenha.
+
+### Corrigido
+
+- **macOS:** tela do zoom azulada e cores das anotações trocadas (`NSBitmapImageRep` guardava ARGB; agora `CGBitmapContext` BGRA).
+- **macOS:** setas da linha de ajuda do temporizador apareciam como quadradinhos.
+
+### Adicionado (Linux)
+
 - **Linux (X11; Wayland via XWayland):**
   - app de bandeja StatusNotifierItem (`ksni`), com menu de ações e estado de gravação;
   - atalhos globais configuráveis (`XGrabKey`, detecção de conflito) e `rustzoom --action <ação>` por socket Unix (atalhos no Wayland, scripts, instância única);

@@ -8,7 +8,7 @@
 
 use ab_glyph::{Font, FontArc, GlyphId, OutlineCurve};
 use rustzoom_core::color::Color;
-use std::sync::Arc;
+use std::sync::{Arc, OnceLock};
 use tiny_skia::{FillRule, PathBuilder, Pixmap, Transform};
 
 /// Fonte carregada (barata de clonar).
@@ -38,30 +38,96 @@ impl FontHandle {
     }
 
     fn scale(&self, size: f32) -> f32 {
-        // `size` = tamanho "em" em pixels (como o tamanho de fonte em CSS).
-        size / self.font.units_per_em().unwrap_or(1000.0).max(1.0)
+        scale_of(&self.font, size)
     }
+
+    /// Fonte e glifo para `c`: a fonte escolhida, ou uma fonte de reserva do
+    /// sistema quando ela não tem o caractere (ex.: a Helvetica do macOS não
+    /// tem as setas ↑↓←→, que apareciam como quadradinhos).
+    fn resolve(&self, c: char) -> (&FontArc, GlyphId) {
+        let id = self.font.glyph_id(c);
+        if id.0 != 0 || c.is_whitespace() || c.is_control() {
+            return (&self.font, id);
+        }
+        fallback_fonts()
+            .iter()
+            .map(|f| (f, f.glyph_id(c)))
+            .find(|(_, g)| g.0 != 0)
+            .unwrap_or((&self.font, id))
+    }
+}
+
+// `size` = tamanho "em" em pixels (como o tamanho de fonte em CSS).
+fn scale_of(font: &FontArc, size: f32) -> f32 {
+    size / font.units_per_em().unwrap_or(1000.0).max(1.0)
+}
+
+/// Fontes de reserva com boa cobertura de símbolos, carregadas só na
+/// primeira vez que faltar um glifo (algumas têm dezenas de MB).
+fn fallback_fonts() -> &'static [FontArc] {
+    static FALLBACKS: OnceLock<Vec<FontArc>> = OnceLock::new();
+    FALLBACKS.get_or_init(|| {
+        let candidates: &[&str] = if cfg!(windows) {
+            &[
+                "C:\\Windows\\Fonts\\segoeui.ttf",
+                "C:\\Windows\\Fonts\\seguisym.ttf",
+                "C:\\Windows\\Fonts\\arial.ttf",
+            ]
+        } else if cfg!(target_os = "macos") {
+            &[
+                "/System/Library/Fonts/Supplemental/Arial Unicode.ttf",
+                "/System/Library/Fonts/Apple Symbols.ttf",
+                "/System/Library/Fonts/Menlo.ttc",
+            ]
+        } else {
+            &[
+                "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+                "/usr/share/fonts/dejavu/DejaVuSans.ttf",
+                "/usr/share/fonts/TTF/DejaVuSans.ttf",
+                "/usr/share/fonts/dejavu-sans-fonts/DejaVuSans.ttf",
+                "/usr/share/fonts/truetype/noto/NotoSansSymbols2-Regular.ttf",
+                "/usr/share/fonts/noto/NotoSansSymbols2-Regular.ttf",
+            ]
+        };
+        candidates
+            .iter()
+            .filter_map(|p| FontHandle::load(std::path::Path::new(p)).ok())
+            .map(|h| h.font)
+            .collect()
+    })
 }
 
 /// Altura de linha = 1,25 × tamanho (igual ao modelo do núcleo).
 pub const LINE_SPACING: f32 = 1.25;
 
-fn glyph_ids<'a>(font: &'a FontArc, line: &'a str) -> impl Iterator<Item = GlyphId> + 'a {
-    line.chars().map(move |c| font.glyph_id(c))
+/// Percorre os glifos de uma linha chamando `visit(fonte, glifo, x, escala)`
+/// com o avanço (e o kerning entre glifos da mesma fonte) já aplicados.
+/// Retorna a largura da linha.
+fn layout_line(
+    f: &FontHandle,
+    line: &str,
+    size: f32,
+    mut visit: impl FnMut(&FontArc, GlyphId, f32, f32),
+) -> f32 {
+    let mut pen = 0.0;
+    let mut prev: Option<(*const FontArc, GlyphId)> = None;
+    for c in line.chars() {
+        let (font, id) = f.resolve(c);
+        let s = scale_of(font, size);
+        if let Some((pf, pid)) = prev {
+            if std::ptr::eq(pf, font) {
+                pen += font.kern_unscaled(pid, id) * s;
+            }
+        }
+        visit(font, id, pen, s);
+        pen += font.h_advance_unscaled(id) * s;
+        prev = Some((font as *const FontArc, id));
+    }
+    pen
 }
 
 fn line_width(f: &FontHandle, line: &str, size: f32) -> f32 {
-    let s = f.scale(size);
-    let mut w = 0.0;
-    let mut prev: Option<GlyphId> = None;
-    for id in glyph_ids(&f.font, line) {
-        if let Some(p) = prev {
-            w += f.font.kern_unscaled(p, id) * s;
-        }
-        w += f.font.h_advance_unscaled(id) * s;
-        prev = Some(id);
-    }
-    w
+    layout_line(f, line, size, |_, _, _, _| {})
 }
 
 /// Largura e altura do bloco de texto (multilinha).
@@ -101,18 +167,11 @@ pub fn draw_text(
     let mut pb = PathBuilder::new();
     for (li, line) in text.split('\n').enumerate() {
         let baseline = y + ascent + li as f32 * size * LINE_SPACING;
-        let mut pen = x;
-        let mut prev: Option<GlyphId> = None;
-        for id in glyph_ids(&f.font, line) {
-            if let Some(p) = prev {
-                pen += f.font.kern_unscaled(p, id) * s;
+        layout_line(f, line, size, |font, id, pen, gs| {
+            if let Some(outline) = font.outline(id) {
+                append_outline(&mut pb, &outline.curves, x + pen, baseline, gs);
             }
-            if let Some(outline) = f.font.outline(id) {
-                append_outline(&mut pb, &outline.curves, pen, baseline, s);
-            }
-            pen += f.font.h_advance_unscaled(id) * s;
-            prev = Some(id);
-        }
+        });
     }
     if let Some(path) = pb.finish() {
         let mut paint = tiny_skia::Paint::default();
@@ -233,5 +292,19 @@ mod tests {
         assert!(w2 > 0.0 && (h2 - 50.0).abs() < 0.01);
         let (cx, cy) = caret_position(&font, "a\n", 10.0, 10.0, 20.0);
         assert_eq!((cx, cy), (10.0, 35.0));
+    }
+
+    #[test]
+    fn missing_glyphs_use_a_fallback_font() {
+        let Some(font) = default_system_font() else {
+            return;
+        };
+        if font.font.glyph_id('↑').0 != 0 || fallback_fonts().is_empty() {
+            return; // a fonte principal já tem setas, ou não há reserva no sistema
+        }
+        let (f, id) = font.resolve('↑');
+        assert_ne!(id.0, 0, "seta deveria vir de uma fonte de reserva");
+        assert!(!std::ptr::eq(f, &font.font));
+        assert_eq!(font.resolve('a').1, font.font.glyph_id('a'));
     }
 }

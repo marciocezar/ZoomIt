@@ -138,11 +138,88 @@ unsafe extern "C" {
     pub fn CGContextRelease(ctx: *mut CGContext);
     pub fn CGContextDrawImage(ctx: *mut CGContext, rect: CGRect, image: *mut CGImage);
     pub fn CGContextSetInterpolationQuality(ctx: *mut CGContext, q: i32);
+    pub fn CGDataProviderCreateWithData(
+        info: *mut c_void,
+        data: *const c_void,
+        size: usize,
+        release: Option<extern "C" fn(*mut c_void, *const c_void, usize)>,
+    ) -> *mut c_void;
+    pub fn CGDataProviderRelease(p: *mut c_void);
+    pub fn CGImageCreate(
+        width: usize,
+        height: usize,
+        bits_per_component: usize,
+        bits_per_pixel: usize,
+        bytes_per_row: usize,
+        space: CGColorSpaceRef,
+        bitmap_info: u32,
+        provider: *mut c_void,
+        decode: *const f64,
+        should_interpolate: bool,
+        intent: i32,
+    ) -> *mut CGImage;
+    pub fn CGImageCreateWithImageInRect(image: *mut CGImage, rect: CGRect) -> *mut CGImage;
     pub fn CGPreflightScreenCaptureAccess() -> bool;
     pub fn CGRequestScreenCaptureAccess() -> bool;
     pub fn CGDisplayCreateImage(display: u32) -> *mut CGImage;
     pub fn CGImageRelease(image: *mut CGImage);
     pub fn CGImageRetain(image: *mut CGImage) -> *mut CGImage;
+}
+
+/// `CMTime` (CoreMedia), passado por valor a `setMinimumFrameInterval:`.
+#[repr(C)]
+#[derive(Clone, Copy)]
+pub struct CMTime {
+    pub value: i64,
+    pub timescale: i32,
+    pub flags: u32,
+    pub epoch: i64,
+}
+
+unsafe impl objc2::Encode for CMTime {
+    const ENCODING: objc2::Encoding = objc2::Encoding::Struct(
+        "?",
+        &[
+            objc2::Encoding::LongLong,
+            objc2::Encoding::Int,
+            objc2::Encoding::UInt,
+            objc2::Encoding::LongLong,
+        ],
+    );
+}
+
+/// `kCVPixelFormatType_32BGRA`
+pub const kCVPixelFormatType_32BGRA: u32 = four_cc(b"BGRA");
+/// `kCVPixelBufferLock_ReadOnly`
+pub const kCVPixelBufferLock_ReadOnly: u64 = 1;
+
+#[link(name = "CoreMedia", kind = "framework")]
+unsafe extern "C" {
+    pub fn CMSampleBufferGetImageBuffer(sbuf: *mut c_void) -> *mut c_void;
+}
+
+#[link(name = "CoreVideo", kind = "framework")]
+unsafe extern "C" {
+    pub fn CVPixelBufferLockBaseAddress(pb: *mut c_void, flags: u64) -> i32;
+    pub fn CVPixelBufferUnlockBaseAddress(pb: *mut c_void, flags: u64) -> i32;
+    pub fn CVPixelBufferGetBaseAddress(pb: *mut c_void) -> *mut c_void;
+    pub fn CVPixelBufferGetBytesPerRow(pb: *mut c_void) -> usize;
+    pub fn CVPixelBufferGetWidth(pb: *mut c_void) -> usize;
+    pub fn CVPixelBufferGetHeight(pb: *mut c_void) -> usize;
+    pub fn CVPixelBufferGetPixelFormatType(pb: *mut c_void) -> u32;
+}
+
+#[link(name = "CoreFoundation", kind = "framework")]
+unsafe extern "C" {
+    pub fn CFRetain(p: *const c_void) -> *const c_void;
+    pub fn CFRelease(p: *const c_void);
+}
+
+unsafe extern "C" {
+    pub fn dispatch_queue_create(
+        label: *const std::ffi::c_char,
+        attr: *mut c_void,
+    ) -> *mut objc2::runtime::AnyObject;
 }
 
 #[link(name = "ScreenCaptureKit", kind = "framework")]

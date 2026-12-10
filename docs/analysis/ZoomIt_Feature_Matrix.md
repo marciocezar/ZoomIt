@@ -25,7 +25,7 @@ Legenda dos estados:
 | # | Funcionalidade | Atalho ref. (ZoomIt) | ZoomIt Win | ZoomIt Mac | RustZoom Windows | RustZoom macOS | RustZoom Linux |
 |---|---|---|---|---|---|---|---|
 | 1 | Zoom estático | Ctrl+1 | sim | sim | ✅ | 🟡 código, não executado | ✅ (Xvfb) |
-| 2 | Live Zoom | Ctrl+4 | sim | sim | ✅ (Magnification API) | 🗓️ | 🗓️ |
+| 2 | Live Zoom | Ctrl+4 | sim | sim | ✅ (Magnification API) | ✅ (SCStream) | 🗓️ |
 | 3 | Desenhar sem zoom | Ctrl+2 | sim | sim | ✅ | 🟡 código, não executado | ✅ (Xvfb) |
 | 4 | Desenhar com zoom | clique no zoom | sim | sim | ✅ | 🟡 código, não executado | 🟡 |
 | 5 | Caneta | arrastar | sim | sim | ✅ | 🟡 | ✅ (Xvfb) |
@@ -75,7 +75,8 @@ Cada linha traz: descrição, comportamento observado ou documentado na referên
 - **Descrição**: amplia continuamente, sem congelar a tela.
 - **Referência**: strings `MagSetFullscreenTransform`/`MagSetWindowTransform` (magnification.dll) e `Windows.Graphics.Capture` no binário.
 - **RustZoom Windows**: `MagSetFullscreenTransform` (Magnification API). Quem amplia é o DWM, então não há captura recursiva nem cópia de quadros pelo app. Ctrl+↑/↓ muda o nível e Esc sai (atalhos registrados só enquanto o Live Zoom está ativo). Ctrl+2 durante o Live Zoom congela a imagem ampliada para desenhar.
-- **Estado**: ✅ Windows · 🗓️ macOS (exige SCStream + janela excluída da captura).
+- **RustZoom macOS**: sem API pública de ampliação de tela, usa um `SCStream` (ScreenCaptureKit, BGRA) do monitor e uma janela sem borda que ignora o mouse, desenhando o recorte ampliado do último quadro a cada `live_refresh_ms`. A janela do RustZoom é excluída do filtro da captura (senão a lupa captura a si mesma: zoom infinito); como um app só de barra de menus não aparece em `SCShareableContent` sem janela, a janela é mostrada antes e procurada pelo `windowID`. Mesmos controles do Windows (Ctrl+↑/↓, Esc, Ctrl+2).
+- **Estado**: ✅ Windows · ✅ macOS (testado manualmente num Mac) · 🗓️ Linux.
 - **Teste**: smoke E2E e evidência `10_live_zoom_gdi.png`. CPU de cerca de 0,6% de um núcleo.
 - **Limitações**: enquanto está ativo, Esc é capturado globalmente. A Magnification API amplia a área de trabalho inteira.
 
