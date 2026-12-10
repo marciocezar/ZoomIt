@@ -200,7 +200,12 @@ impl BgraBitmap {
     }
 
     fn rect(&self) -> CGRect {
-        CGRect { x: 0.0, y: 0.0, w: self.width as f64, h: self.height as f64 }
+        CGRect {
+            x: 0.0,
+            y: 0.0,
+            w: self.width as f64,
+            h: self.height as f64,
+        }
     }
 
     /// Desenha `img` ocupando o bitmap inteiro (linha 0 = topo).
@@ -227,7 +232,12 @@ impl BgraBitmap {
             CGContextSetInterpolationQuality(cg, kCGInterpolationNone);
             CGContextDrawImage(
                 cg,
-                CGRect { x: dst.origin.x, y: dst.origin.y, w: dst.size.width, h: dst.size.height },
+                CGRect {
+                    x: dst.origin.x,
+                    y: dst.origin.y,
+                    w: dst.size.width,
+                    h: dst.size.height,
+                },
                 img,
             );
             CGImageRelease(img);

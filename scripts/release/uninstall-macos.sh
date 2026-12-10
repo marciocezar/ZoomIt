@@ -33,6 +33,33 @@ for svc in ScreenCapture Accessibility ListenEvent PostEvent Microphone AppleEve
   fi
 done
 
+# macOS 15+: a aprovação de Gravação de Tela também fica no replayd, fora do
+# banco TCC (o tccutil não limpa). Chaves = bundle id ou caminho do binário.
+APPROVALS="$HOME/Library/Group Containers/group.com.apple.replayd/ScreenCaptureApprovals.plist"
+if [ -f "$APPROVALS" ]; then
+  echo '> limpando aprovações de Gravação de Tela (replayd)'
+  if /usr/bin/python3 - "$APPROVALS" 2>/dev/null <<'PY'
+import plistlib, sys
+p = sys.argv[1]
+with open(p, "rb") as f:
+    d = plistlib.load(f)
+gone = [k for k in list(d) if "rustzoom" in k.lower()]
+for k in gone:
+    del d[k]
+if gone:
+    with open(p, "wb") as f:
+        plistlib.dump(d, f, fmt=plistlib.FMT_BINARY)
+print("  removidas: %d" % len(gone))
+PY
+  then
+    killall replayd 2>/dev/null || true   # relê o arquivo no próximo uso
+  else
+    echo '  sem acesso ao arquivo. Dê "Acesso Total ao Disco" ao Terminal'
+    echo '  (Ajustes › Privacidade e Segurança) e rode de novo, ou remova o'
+    echo '  RustZoom na lista de Gravação de Tela com o botão "−".'
+  fi
+fi
+
 LSREGISTER=/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister
 for app in /Applications/RustZoom.app "$HOME/Applications/RustZoom.app"; do
   if [ -d "$app" ]; then
@@ -44,11 +71,17 @@ done
 
 if [ "$PURGE" = 1 ]; then
   echo '> removendo configurações, log e caches'
-  rm -rf "$HOME/Library/Application Support/RustZoom" \
-         "$HOME/Library/Caches/$BUNDLE_ID" \
-         "$HOME/Library/Saved Application State/$BUNDLE_ID.savedState" \
-         "$HOME/Library/HTTPStorages/$BUNDLE_ID"
+  for d in "$HOME/Library/Application Support/RustZoom" \
+           "$HOME/Library/Caches/$BUNDLE_ID" \
+           "$HOME/Library/Saved Application State/$BUNDLE_ID.savedState" \
+           "$HOME/Library/HTTPStorages/$BUNDLE_ID" \
+           "$HOME/Library/Preferences/$BUNDLE_ID.plist"; do
+    [ -e "$d" ] || continue
+    if rm -rf "$d"; then echo "  removido: $d"; else echo "  FALHOU: $d"; fi
+  done
   defaults delete "$BUNDLE_ID" >/dev/null 2>&1 || true
+  [ -e "$HOME/Library/Application Support/RustZoom" ] \
+    && echo '  ! a pasta de configuração ainda existe (feche o RustZoom e rode de novo)'
 else
   echo '> configurações mantidas em ~/Library/Application Support/RustZoom (use --purge para apagar)'
 fi

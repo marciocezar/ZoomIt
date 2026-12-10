@@ -12,8 +12,8 @@ use super::{TIMER, clipboard, notify};
 use objc2::rc::Retained;
 use objc2::{MainThreadMarker, MainThreadOnly, define_class, msg_send, sel};
 use objc2_app_kit::{
-    NSApplication, NSBackingStoreType, NSCursor, NSEvent, NSEventModifierFlags,
-    NSView, NSWindow, NSWindowCollectionBehavior, NSWindowStyleMask,
+    NSApplication, NSBackingStoreType, NSCursor, NSEvent, NSEventModifierFlags, NSView, NSWindow,
+    NSWindowCollectionBehavior, NSWindowStyleMask,
 };
 use objc2_foundation::{NSObjectProtocol, NSPoint, NSRect, NSTimer};
 use rustzoom_core::geometry::Point;
