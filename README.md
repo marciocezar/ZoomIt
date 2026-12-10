@@ -1,0 +1,69 @@
+# RustZoom
+
+Ferramenta **pessoal e nativa** de zoom, anotação, captura, gravação e temporizador para apresentações técnicas, escrita em **Rust**.
+
+- **Windows x86_64:** aplicativo de bandeja, testado.
+- **macOS Apple Silicon:** aplicativo de barra de menus; compila, mas ainda não foi testado em um Mac.
+
+> Implementação independente, inspirada nas funcionalidades documentadas do Sysinternals ZoomIt. **Não** é um produto Microsoft nem uma versão oficial do ZoomIt. Nenhum código, ícone ou recurso do ZoomIt foi copiado. Sem telemetria; nada é enviado para a internet.
+
+| | Windows | macOS |
+|---|---|---|
+| Bandeja / barra de menus | ✅ | 🟡 |
+| Atalhos globais | ✅ | 🟡 |
+| Zoom estático (Ctrl+1) | ✅ | 🟡 |
+| Desenho, formas, texto, undo, quadros (Ctrl+2) | ✅ | 🟡 |
+| Temporizador (Ctrl+3) | ✅ | 🟡 |
+| Live Zoom (Ctrl+4) | ✅ | 🗓️ |
+| Gravação MP4 (Ctrl+5 / Ctrl+Shift+5) | ✅ | 🗓️ |
+| Recorte → clipboard/PNG (Ctrl+6 / Ctrl+Shift+6) | ✅ | 🟡 |
+| Preferências, iniciar com o sistema | ✅ | 🟡 |
+| OCR, DemoType, panorama, GIF | 🗓️ | 🗓️ |
+
+✅ implementado e testado · 🟡 implementado, **não testado em hardware real** · 🗓️ planejado. Detalhes em [docs/analysis/ZoomIt_Feature_Matrix.md](docs/analysis/ZoomIt_Feature_Matrix.md).
+
+## Início rápido (Windows)
+
+```powershell
+make doctor     # ou .\make.ps1 doctor
+make build
+make run        # ícone aparece na bandeja; Ctrl+1 para ampliar
+```
+
+Pacote instalável por usuário: `make package-windows` → `dist/RustZoom-0.1.0-windows-x86_64.zip` ([instalação](docs/development/Installation.md)).
+
+## Números medidos (Windows 11, 1920×1080)
+
+Executável de 1,3 MB · início em 207 ms · **0 ms de CPU** e 4 MB de memória privada em repouso · zoom em 47 ms · gravação 1080p a 30 fps · encerramento em 30 ms. Ver [Performance_Report](reports/Performance_Report.md).
+
+## Estrutura
+
+```text
+crates/rustzoom-core     lógica portátil: sessão, zoom, anotações, timer, atalhos, preferências
+crates/rustzoom-render   composição de pixels (tiny-skia), texto (ab_glyph), ícone, PNG
+apps/rustzoom            binário: src/win (Win32/COM/Media Foundation), src/mac (AppKit/SCK)
+installers/              instalador Windows por usuário; Info.plist do macOS
+scripts/                 setup, análise, build, testes, release
+docs/                    documentação (pt-BR)
+diagrams/                draw.io editáveis + PNG
+reports/                 relatórios com evidências
+```
+
+## Documentação
+
+| Para… | Leia |
+|---|---|
+| Usar | [Guia do usuário](docs/user-guide/RustZoom_User_Guide.md) · [Atalhos](docs/user-guide/RustZoom_Shortcuts.md) |
+| Entender a arquitetura | [Arquitetura](docs/architecture/Software_Architecture.md) · [Guia do código Rust](docs/architecture/Rust_Code_Guide.md) · [Fundamentos](docs/architecture/Fundamentos_Sistemas.md) |
+| APIs de cada SO | [Windows](docs/windows/Windows_APIs.md) · [macOS](docs/macos/macOS_APIs.md) · [Permissões macOS](docs/macos/Permissions.md) |
+| Cada funcionalidade | [docs/features/](docs/features/Zoom.md) |
+| Engenharia reversa | [Fundamentos](docs/reverse-engineering/Fundamentos_Engenharia_Reversa.md) · [Ghidra](docs/reverse-engineering/Ghidra.md) · [REA](docs/reverse-engineering/REA.md) |
+| Desenvolver | [Setup Windows](docs/development/Setup_Windows.md) · [Setup macOS](docs/development/Setup_macOS.md) · [Build/Debug/Release](docs/development/Build_Debug_Release.md) · [Makefile](docs/development/Makefile.md) · [Evolução](docs/development/Evolution_Guide.md) |
+| Testar | [Testes](docs/testing/Testing.md) · [Performance](docs/performance/Performance.md) · [Solução de problemas](docs/troubleshooting/Troubleshooting.md) |
+| Planejamento | [Requisitos](docs/requirements/Requirements.md) · [Roadmap](docs/Roadmap.md) · [PROGRESS](PROGRESS.md) · [CHANGELOG](CHANGELOG.md) |
+| Diagramas | [diagrams/](diagrams/README.md) |
+| Relatórios | [reports/](reports/README.md) |
+
+## Licença
+
+MIT. Veja [LICENSE](LICENSE).

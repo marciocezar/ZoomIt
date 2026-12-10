@@ -1,0 +1,72 @@
+﻿{
+    "exe":  "C:\\Users\\cezar\\_code\\RustZoom\\target\\release\\rustzoom.exe",
+    "exe_bytes":  1329664,
+    "cpus":  8,
+    "screen":  "1920x1080",
+    "date":  "2026-12-10T11:19:07",
+    "startup_input_idle_ms":  207,
+    "idle":  {
+                 "cpu_ms":  0,
+                 "wall_ms":  10017,
+                 "cpu_pct_one_core":  0,
+                 "cpu_pct_total":  0,
+                 "working_set_mb":  14.4,
+                 "private_mb":  4,
+                 "threads":  4,
+                 "handles":  203
+             },
+    "zoom_activation_ms":  {
+                               "samples":  [
+                                               71,
+                                               49,
+                                               44,
+                                               43,
+                                               47
+                                           ],
+                               "median":  47
+                           },
+    "static_zoom_moving_mouse":  {
+                                     "cpu_ms":  4125,
+                                     "wall_ms":  5022,
+                                     "cpu_pct_one_core":  82.1,
+                                     "cpu_pct_total":  10.27,
+                                     "working_set_mb":  49.3,
+                                     "private_mb":  28.1
+                                 },
+    "live_zoom_moving_mouse":  {
+                                   "cpu_ms":  31,
+                                   "wall_ms":  5025,
+                                   "cpu_pct_one_core":  0.6,
+                                   "cpu_pct_total":  0.08,
+                                   "working_set_mb":  22.5,
+                                   "private_mb":  6.7
+                               },
+    "recording_moving_mouse":  {
+                                   "cpu_ms":  4219,
+                                   "wall_ms":  6009,
+                                   "cpu_pct_one_core":  70.2,
+                                   "cpu_pct_total":  8.78,
+                                   "working_set_mb":  175.1,
+                                   "private_mb":  148.4
+                               },
+    "recording_result":  {
+                             "frames":  189,
+                             "seconds":  6.3,
+                             "size":  "1920x1080",
+                             "effective_fps":  30
+                         },
+    "after_use_idle":  {
+                           "cpu_ms":  0,
+                           "wall_ms":  5012,
+                           "cpu_pct_one_core":  0,
+                           "cpu_pct_total":  0,
+                           "working_set_mb":  55.5,
+                           "private_mb":  18.6
+                       },
+    "shutdown":  {
+                     "graceful":  true,
+                     "ms":  30,
+                     "exit_code":  0
+                 },
+    "orphan_processes":  0
+}

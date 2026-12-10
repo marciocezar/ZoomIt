@@ -1,0 +1,33 @@
+[workspace]
+resolver = "3"
+members = ["crates/rustzoom-core", "crates/rustzoom-render", "apps/rustzoom"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+authors = ["RustZoom contributors"]
+repository = ""
+rust-version = "1.85"
+
+[workspace.dependencies]
+rustzoom-core = { path = "crates/rustzoom-core" }
+rustzoom-render = { path = "crates/rustzoom-render" }
+serde = { version = "1", features = ["derive"] }
+toml = "1"
+tiny-skia = { version = "0.12", default-features = false, features = ["std", "simd"] }
+ab_glyph = "0.2"
+png = "0.18"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = true
+panic = "unwind"
+
+# Debug builds of the pixel pipeline are very slow; optimise the dependencies even in dev.
+[profile.dev.package."*"]
+opt-level = 2
+[profile.dev.package.rustzoom-render]
+opt-level = 2

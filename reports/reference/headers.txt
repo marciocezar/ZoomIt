@@ -1,0 +1,189 @@
+﻿
+Dump of file C:\_code\ZoomIt\ZoomIt64.exe
+
+PE signature found
+
+File Type: EXECUTABLE IMAGE
+
+FILE HEADER VALUES
+            8664 machine (x64)
+               7 number of sections
+        6AEB840E time date stamp Wed Nov  4 16:14:22 2026
+               0 file pointer to symbol table
+               0 number of symbols
+              F0 size of optional header
+             C22 characteristics
+                   Executable
+                   Application can handle large (>2GB) addresses
+                   CD - run from swapfile
+                   Net - run from swapfile
+
+OPTIONAL HEADER VALUES
+             20B magic # (PE32+)
+           14.44 linker version
+          1D9000 size of code
+         4088A00 size of initialized data
+               0 size of uninitialized data
+          1774A0 entry point (00000001401774A0)
+            1000 base of code
+       140000000 image base (0000000140000000 to 0000000144264FFF)
+            1000 section alignment
+             200 file alignment
+            6.00 operating system version
+            0.00 image version
+            6.00 subsystem version
+               0 Win32 version
+         4265000 size of image
+             400 size of headers
+         41A1193 checksum
+               2 subsystem (Windows GUI)
+            C160 DLL characteristics
+                   High Entropy Virtual Addresses
+                   Dynamic base
+                   NX compatible
+                   Control Flow Guard
+                   Terminal Server Aware
+          100000 size of stack reserve
+            1000 size of stack commit
+          100000 size of heap reserve
+            1000 size of heap commit
+               0 loader flags
+              10 number of directories
+               0 [       0] RVA [size] of Export Directory
+          7C649C [     208] RVA [size] of Import Directory
+          8C5000 [ 399D980] RVA [size] of Resource Directory
+          8B1000 [   126E4] RVA [size] of Exception Directory
+         4194200 [    2760] RVA [size] of Certificates Directory
+         4263000 [    1CD4] RVA [size] of Base Relocation Directory
+          796BA0 [      70] RVA [size] of Debug Directory
+               0 [       0] RVA [size] of Architecture Directory
+               0 [       0] RVA [size] of Global Pointer Directory
+          797200 [      28] RVA [size] of Thread Storage Directory
+          796A60 [     140] RVA [size] of Load Configuration Directory
+               0 [       0] RVA [size] of Bound Import Directory
+          1DA000 [    1070] RVA [size] of Import Address Table Directory
+               0 [       0] RVA [size] of Delay Import Directory
+               0 [       0] RVA [size] of COM Descriptor Directory
+               0 [       0] RVA [size] of Reserved Directory
+
+
+SECTION HEADER #1
+   .text name
+  1D8F5C virtual size
+    1000 virtual address (0000000140001000 to 00000001401D9F5B)
+  1D9000 size of raw data
+     400 file pointer to raw data (00000400 to 001D93FF)
+       0 file pointer to relocation table
+       0 file pointer to line numbers
+       0 number of relocations
+       0 number of line numbers
+60000020 flags
+         Code
+         Execute Read
+
+SECTION HEADER #2
+  .rdata name
+  5EFD50 virtual size
+  1DA000 virtual address (00000001401DA000 to 00000001407C9D4F)
+  5EFE00 size of raw data
+  1D9400 file pointer to raw data (001D9400 to 007C91FF)
+       0 file pointer to relocation table
+       0 file pointer to line numbers
+       0 number of relocations
+       0 number of line numbers
+40000040 flags
+         Initialized Data
+         Read Only
+
+  Debug Directories
+
+        Time Type        Size      RVA  Pointer
+    -------- ------- -------- -------- --------
+    6AEB840E cv            3C 007A6494   7A5894    Format: RSDS, {C90E5FD1-3DB8-4593-8A9D-6E6E9C53D3FB}, 1, C:\__w\1\s\x64\Release\ZoomIt64.pdb
+    6AEB840E feat          14 007A64D0   7A58D0    Counts: Pre-VC++ 11.00=0, C/C++=469, /GS=469, /sdl=44, guardN=398
+    6AEB840E coffgrp      4A4 007A64E4   7A58E4    4C544347 (LTCG)
+    6AEB840E dllchar        4 007A69B0   7A5DB0
+
+        00000001 extended DLL characteristics
+                   CET compatible
+
+SECTION HEADER #3
+   .data name
+   E683C virtual size
+  7CA000 virtual address (00000001407CA000 to 00000001408B083B)
+   18E00 size of raw data
+  7C9200 file pointer to raw data (007C9200 to 007E1FFF)
+       0 file pointer to relocation table
+       0 file pointer to line numbers
+       0 number of relocations
+       0 number of line numbers
+C0000040 flags
+         Initialized Data
+         Read Write
+
+SECTION HEADER #4
+  .pdata name
+   126E4 virtual size
+  8B1000 virtual address (00000001408B1000 to 00000001408C36E3)
+   12800 size of raw data
+  7E2000 file pointer to raw data (007E2000 to 007F47FF)
+       0 file pointer to relocation table
+       0 file pointer to line numbers
+       0 number of relocations
+       0 number of line numbers
+40000040 flags
+         Initialized Data
+         Read Only
+
+SECTION HEADER #5
+  _RDATA name
+      30 virtual size
+  8C4000 virtual address (00000001408C4000 to 00000001408C402F)
+     200 size of raw data
+  7F4800 file pointer to raw data (007F4800 to 007F49FF)
+       0 file pointer to relocation table
+       0 file pointer to line numbers
+       0 number of relocations
+       0 number of line numbers
+40000040 flags
+         Initialized Data
+         Read Only
+
+SECTION HEADER #6
+   .rsrc name
+ 399D980 virtual size
+  8C5000 virtual address (00000001408C5000 to 000000014426297F)
+ 399DA00 size of raw data
+  7F4A00 file pointer to raw data (007F4A00 to 041923FF)
+       0 file pointer to relocation table
+       0 file pointer to line numbers
+       0 number of relocations
+       0 number of line numbers
+40000040 flags
+         Initialized Data
+         Read Only
+
+SECTION HEADER #7
+  .reloc name
+    1CD4 virtual size
+ 4263000 virtual address (0000000144263000 to 0000000144264CD3)
+    1E00 size of raw data
+ 4192400 file pointer to raw data (04192400 to 041941FF)
+       0 file pointer to relocation table
+       0 file pointer to line numbers
+       0 number of relocations
+       0 number of line numbers
+42000040 flags
+         Initialized Data
+         Discardable
+         Read Only
+
+  Summary
+
+       E7000 .data
+       13000 .pdata
+      5F0000 .rdata
+        2000 .reloc
+     399E000 .rsrc
+      1D9000 .text
+        1000 _RDATA

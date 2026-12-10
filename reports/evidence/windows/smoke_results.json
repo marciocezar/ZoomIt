@@ -1,0 +1,70 @@
+﻿{
+    "Zoom: overlay aparece (Ctrl+1)":  {
+                                           "detail":  "latência até janela visível ~245 ms (inclui ~160 ms do Tap)",
+                                           "ok":  true
+                                       },
+    "Desenho: overlay continua ativo":  {
+                                            "detail":  "",
+                                            "ok":  true
+                                        },
+    "Ctrl+C copia imagem":  {
+                                "detail":  "1920x1080",
+                                "ok":  true
+                            },
+    "Ctrl+S salva PNG":  {
+                             "detail":  "<Imagens>\\RustZoom",
+                             "ok":  true
+                         },
+    "Esc encerra o zoom":  {
+                               "detail":  "",
+                               "ok":  true
+                           },
+    "Desenhar sem zoom (Ctrl+2)":  {
+                                       "detail":  "",
+                                       "ok":  true
+                                   },
+    "Esc encerra o desenho":  {
+                                  "detail":  "",
+                                  "ok":  true
+                              },
+    "Recorte copia região 400x200":  {
+                                         "detail":  "400x200",
+                                         "ok":  true
+                                     },
+    "Recorte fecha o overlay":  {
+                                    "detail":  "",
+                                    "ok":  true
+                                },
+    "Temporizador abre (Ctrl+3)":  {
+                                       "detail":  "",
+                                       "ok":  true
+                                   },
+    "Temporizador oculta com H":  {
+                                      "detail":  "",
+                                      "ok":  true
+                                  },
+    "Ctrl+3 reabre o temporizador":  {
+                                         "detail":  "",
+                                         "ok":  true
+                                     },
+    "Esc cancela o temporizador":  {
+                                       "detail":  "",
+                                       "ok":  true
+                                   },
+    "Live Zoom liga/desliga sem erro (processo vivo)":  {
+                                                            "detail":  "",
+                                                            "ok":  true
+                                                        },
+    "Indicador de gravação visível":  {
+                                          "detail":  "",
+                                          "ok":  true
+                                      },
+    "Gravação gera MP4":  {
+                              "detail":  "RustZoom_Rec_2026-12-10_11-01-11.mp4 2995 KB",
+                              "ok":  true
+                          },
+    "Processo continua vivo":  {
+                                   "detail":  "",
+                                   "ok":  true
+                               }
+}

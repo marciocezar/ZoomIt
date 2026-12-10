@@ -1,0 +1,12 @@
+﻿Arquivo        : C:\_code\ZoomIt\ZoomIt64.exe
+Tamanho        : 68774240 bytes
+SHA-256        : DF325E3EAEDFC33A0C51BA217F93A39E8D70CA2587466208004E5ED0C3D75C0B
+Produto        : Sysinternals ZoomIt
+Descrição      : Sysinternals Screen Magnifier
+Versão arquivo : 12.31
+Versão produto : 12.31
+Empresa        : Sysinternals - www.sysinternals.com
+Copyright      : Copyright © 2006-2026 Mark Russinovich
+Nome original  : ZoomIt.exe
+Assinatura     : Valid - CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US
+Coletado em    : 2026-12-10 11:16:19

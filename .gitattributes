@@ -1,0 +1,2 @@
+# Scripts de shell precisam de LF para rodar no macOS
+*.sh text eol=lf

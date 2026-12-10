@@ -1,0 +1,692 @@
+﻿
+Dump of file C:\_code\ZoomIt\ZoomIt64.exe
+
+File Type: EXECUTABLE IMAGE
+
+  Section contains the following imports:
+
+    COMCTL32.dll
+             1401DA068 Import Address Table
+             1407C6710 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                             Ordinal   412
+                             Ordinal   413
+                             Ordinal   410
+
+    VERSION.dll
+             1401DAD20 Import Address Table
+             1407C73C8 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                           7 GetFileVersionInfoSizeW
+                          10 VerQueryValueW
+                           8 GetFileVersionInfoW
+
+    WINMM.dll
+             1401DAD40 Import Address Table
+             1407C73E8 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                          86 timeBeginPeriod
+                          8B timeKillEvent
+                           8 PlaySoundW
+                          8C timeSetEvent
+                          87 timeEndPeriod
+
+    gdiplus.dll
+             1401DAE38 Import Address Table
+             1407C74E0 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                          BF GdipDrawPath
+                         23F GdipSetPenLineJoin
+                          15 GdipAddPathLineI
+                         259 GdipStartPathFigure
+                          92 GdipDeletePath
+                          73 GdipCreatePath
+                         23E GdipSetPenLineCap197819
+                          5F GdipCreateHBITMAPFromBitmap
+                          49 GdipCreateBitmapFromFile
+                          2E GdipBitmapUnlockBits
+                          BC GdipDrawLineI
+                          DC GdipFillEllipseI
+                         121 GdipGetImageGraphicsContext
+                          3D GdipClosePathFigure
+                          25 GdipBitmapApplyEffect
+                         209 GdipSetEffectParameters
+                          8D GdipDeleteEffect
+                          55 GdipCreateEffect
+                          2A GdipBitmapGetPixel
+                          2B GdipBitmapLockBits
+                         12C GdipGetImageWidth
+                         122 GdipGetImageHeight
+                         127 GdipGetImagePixelFormat
+                          C5 GdipDrawRectangleI
+                         275 GdiplusStartup
+                          BB GdipDrawLine
+                          E5 GdipFillRectangleI
+                          E0 GdipFillPolygon
+                          E4 GdipFillRectangle
+                          DB GdipFillEllipse
+                          32 GdipCloneBrush
+                          8A GdipDeleteBrush
+                          82 GdipCreateSolidFill
+                          9A GdipDrawArc
+                          AC GdipDrawEllipse
+                         23D GdipSetPenEndCap
+                         242 GdipSetPenStartCap
+                          94 GdipDeletePen
+                          7A GdipCreatePen1
+                         249 GdipSetSmoothingMode
+                          90 GdipDeleteGraphics
+                          5B GdipCreateFromHDC
+                         1F1 GdipSaveImageToStream
+                         11E GdipGetImageEncoders
+                          36 GdipCloneImage
+                          21 GdipAlloc
+                          4D GdipCreateBitmapFromHBITMAP
+                          98 GdipDisposeImage
+                          ED GdipFree
+                         11F GdipGetImageEncodersSize
+                         1F0 GdipSaveImageToFile
+                         274 GdiplusShutdown
+                          AD GdipDrawEllipseI
+                          50 GdipCreateBitmapFromScan0
+
+    MSIMG32.dll
+             1401DA7E8 Import Address Table
+             1407C6E90 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                           0 AlphaBlend
+
+    WTSAPI32.dll
+             1401DAD70 Import Address Table
+             1407C7418 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                          3A WTSUnRegisterSessionNotification
+                          2A WTSRegisterSessionNotification
+
+    KERNEL32.dll
+             1401DA1F8 Import Address Table
+             1407C68A0 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                         503 RtlUnwindEx
+                         38A InitializeSListHead
+                         2F1 GetStartupInfoW
+                         232 GetCurrentProcess
+                         5A4 SetUnhandledExceptionFilter
+                         5E6 UnhandledExceptionFilter
+                         504 RtlVirtualUnwind
+                         4FD RtlLookupFunctionEntry
+                         4F5 RtlCaptureContext
+                         1DB GetCPInfo
+                         195 FindFirstFileExW
+                         19A FindFirstFileW
+                          A8 CompareStringEx
+                         3D3 LCMapStringEx
+                         11C DecodePointer
+                         439 OutputDebugStringA
+                          94 CloseHandle
+                         43A OutputDebugStringW
+                         237 GetCurrentThreadId
+                         1C1 FormatMessageW
+                         3A0 IsDebuggerPresent
+                         27D GetLastError
+                         60F WaitForMultipleObjectsEx
+                         4D8 ReleaseSRWLockExclusive
+                           0 AcquireSRWLockExclusive
+                         610 WaitForSingleObject
+                         611 WaitForSingleObjectEx
+                         548 SetEvent
+                         4EC ResetEvent
+                          CD CreateEventExW
+                         564 SetLastError
+                         53E SetDefaultDllDirectories
+                         342 GetVersionExW
+                         3E6 LoadLibraryExW
+                         1F1 GetCommandLineW
+                         2F3 GetStdHandle
+                         3ED LocalAlloc
+                         2CD GetProcAddress
+                         3F2 LocalFree
+                         295 GetModuleHandleW
+                         26A GetFileType
+                         411 MulDiv
+                         64B WriteFile
+                          DA CreateFileW
+                         354 GlobalAlloc
+                         35F GlobalLock
+                         35B GlobalFree
+                         366 GlobalUnlock
+                         637 WideCharToMultiByte
+                         319 GetTempPathW
+                         27E GetLocalTime
+                          CE CreateEventW
+                         32D GetTickCount64
+                         5B4 Sleep
+                         103 CreateThread
+                         33C GetUserDefaultUILanguage
+                         60E WaitForMultipleObjects
+                         1B0 FindResourceW
+                         3EA LoadResource
+                         5B3 SizeofResource
+                         3FE LockResource
+                         412 MultiByteToWideChar
+                         3D1 LCIDToLocaleName
+                         280 GetLocaleInfoEx
+                         3A8 IsProcessorFeaturePresent
+                         470 QueryPerformanceCounter
+                         471 QueryPerformanceFrequency
+                         291 GetModuleFileNameW
+                         233 GetCurrentProcessId
+                         290 GetModuleFileNameA
+                          FC CreateSemaphoreExW
+                         4DA ReleaseSemaphore
+                         294 GetModuleHandleExW
+                         4D5 ReleaseMutex
+                         432 OpenSemaphoreW
+                         36C HeapAlloc
+                          E9 CreateMutexExW
+                         2D4 GetProcessHeap
+                         119 DebugBreak
+                         363 GlobalSize
+                         269 GetFileTime
+                          A6 CompareFileTime
+                         17C ExpandEnvironmentStringsW
+                          C9 CreateDirectoryW
+                          BC CopyFileW
+                         128 DeleteFileW
+                         25E GetFileAttributesExW
+                         3E7 LoadLibraryW
+                         676 lstrcpynW
+                         10C CreateToolhelp32Snapshot
+                         44E Process32FirstW
+                         450 Process32NextW
+                         42E OpenProcess
+                         5C4 TerminateProcess
+                         261 GetFileAttributesW
+                          6D Beep
+                          A9 CompareStringOrdinal
+                         593 SetThreadPriority
+                         236 GetCurrentThread
+                         340 GetVersion
+                         498 ReadFile
+                         18F FindClose
+                         1C0 FormatMessageA
+                         5DD TryAcquireSRWLockExclusive
+                         2A2 GetNativeSystemInfo
+                         259 GetExitCodeThread
+                         5BF SwitchToThread
+                         487 RaiseException
+                         4FF RtlPcToFileHeader
+                         552 SetFileInformationByHandle
+                          24 AreFileApisANSI
+                         264 GetFileInformationByHandleEx
+                         618 WakeAllConditionVariable
+                         5B6 SleepConditionVariableSRW
+                         2F8 GetStringTypeW
+                         37E InitOnceBeginInitialize
+                         37F InitOnceComplete
+                         1C7 FreeLibraryWhenCallbackReturns
+                         109 CreateThreadpoolWork
+                         5BC SubmitThreadpoolWork
+                          A1 CloseThreadpoolWork
+                         30A GetSystemTimeAsFileTime
+                         107 CreateThreadpoolTimer
+                         59D SetThreadpoolTimer
+                          9F CloseThreadpoolTimer
+                         108 CreateThreadpoolWait
+                         59F SetThreadpoolWait
+                          A0 CloseThreadpoolWait
+                         386 InitializeCriticalSectionAndSpinCount
+                         5D6 TlsAlloc
+                         5D8 TlsGetValue
+                         5D9 TlsSetValue
+                         5D7 TlsFree
+                         1C5 FreeLibrary
+                         179 ExitThread
+                         1C6 FreeLibraryAndExitThread
+                         178 ExitProcess
+                         204 GetConsoleCP
+                         1B4 FlsAlloc
+                         1B6 FlsGetValue
+                         1B7 FlsSetValue
+                         1B5 FlsFree
+                         390 InterlockedPushEntrySList
+                         23D GetDateFormatW
+                         331 GetTimeFormatW
+                          AA CompareStringW
+                         3D4 LCMapStringW
+                         281 GetLocaleInfoW
+                         3B0 IsValidLocale
+                         339 GetUserDefaultLCID
+                         16D EnumSystemLocalesW
+                         216 GetConsoleMode
+                         52B SetConsoleMode
+                         48F ReadConsoleInputW
+                         495 ReadConsoleW
+                         1B9 FlushFileBuffers
+                         21A GetConsoleOutputCP
+                         555 SetFilePointerEx
+                         268 GetFileSizeEx
+                         373 HeapReAlloc
+                         375 HeapSize
+                         333 GetTimeZoneInformation
+                         3AE IsValidCodePage
+                         1CC GetACP
+                         2B6 GetOEMCP
+                         1F0 GetCommandLineA
+                         253 GetEnvironmentStringsW
+                         1C4 FreeEnvironmentStringsW
+                         546 SetEnvironmentVariableW
+                         57F SetStdHandle
+                         64A WriteConsoleW
+                         542 SetEndOfFile
+                         502 RtlUnwind
+                         5E0 TrySubmitThreadpoolCallback
+                         59E SetThreadpoolTimerEx
+                         5A0 SetThreadpoolWaitEx
+                         1A6 FindNextFileW
+                         370 HeapFree
+                         145 EncodePointer
+
+    USER32.dll
+             1401DA868 Import Address Table
+             1407C6F10 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                         169 GetKeyNameTextW
+                         1E2 GetWindowDC
+                         1B3 GetPropW
+                          13 BringWindowToTop
+                         31E SetActiveWindow
+                         350 SetMessageExtraInfo
+                         188 GetMessageExtraInfo
+                          FE EnumDisplayMonitors
+                         2FD RegisterWindowMessageW
+                         395 ShowCursor
+                         3F0 WindowFromPoint
+                         173 GetLayeredWindowAttributes
+                         220 InsertMenuW
+                         253 LoadAcceleratorsW
+                         3B8 TranslateAcceleratorW
+                         250 IsZoomed
+                         2B8 PtInRect
+                         3B3 TrackMouseEvent
+                         33B SetFocus
+                          BA DialogBoxParamW
+                         224 InvalidateRect
+                         3C0 UnionRect
+                         338 SetDlgItemTextW
+                         151 GetDlgItemTextW
+                         290 MonitorFromWindow
+                         3E4 VkKeyScanW
+                         136 GetClipboardData
+                         230 IsClipboardFormatAvailable
+                         16A GetKeyState
+                         27F MapWindowPoints
+                         1DD GetWindow
+                         28E MonitorFromPoint
+                         142 GetCursorPos
+                         34C SetMenuInfo
+                         24A IsWindowEnabled
+                          F7 EnumChildWindows
+                         14D GetDlgCtrlID
+                         131 GetClassNameW
+                         2FE ReleaseCapture
+                         125 GetCapture
+                         320 SetCapture
+                         361 SetRectEmpty
+                         291 MoveWindow
+                         2DB RedrawWindow
+                         383 SetWindowRgn
+                          EF EnableWindow
+                         1EB GetWindowLongW
+                         380 SetWindowLongW
+                         29B OffsetRect
+                          4E ClipCursor
+                         134 GetClipCursor
+                         33D SetForegroundWindow
+                         343 SetLayeredWindowAttributes
+                         12B GetClassInfoW
+                         28B MessageBoxW
+                         2AF PostQuitMessage
+                         1C9 GetSystemMetrics
+                         27D MapVirtualKeyW
+                         31D SendNotifyMessageW
+                         25B LoadIconW
+                         3AA SystemParametersInfoW
+                         1C5 GetSysColor
+                         1F2 GetWindowRect
+                         147 GetDesktopWindow
+                         133 GetClientRect
+                          F4 EndPaint
+                          11 BeginPaint
+                         117 FrameRect
+                         110 FillRect
+                         382 SetWindowPos
+                         3D1 UpdateLayeredWindow
+                         28F MonitorFromRect
+                         18D GetMonitorInfoW
+                          DE DrawTextW
+                         39A ShowWindow
+                         1F9 GetWindowTextW
+                         35F SetPropW
+                         2EB RegisterHotKey
+                         3C7 UnregisterHotKey
+                          6A CreateDialogParamW
+                         192 GetParent
+                         37B SetWindowDisplayAffinity
+                         2E0 RegisterClassW
+                         1EA GetWindowLongPtrW
+                          A7 DefWindowProcW
+                         37F SetWindowLongPtrW
+                         1FA GetWindowThreadProcessId
+                          B5 DestroyWindow
+                          BD DispatchMessageW
+                         3BA TranslateMessage
+                         251 KillTimer
+                         3BF UnhookWindowsHookEx
+                         18B GetMessageW
+                         372 SetTimer
+                         38C SetWindowsHookExW
+                          76 CreateWindowExW
+                         32E SetCursorPos
+                         114 FindWindowW
+                          28 ChangeDisplaySettingsExW
+                         102 EnumDisplaySettingsW
+                         24E IsWindowVisible
+                          4D ClientToScreen
+                         2AA PeekMessageW
+                         315 SendInput
+                         191 GetOpenClipboardWindow
+                         248 IsWindow
+                         15A GetForegroundWindow
+                          1F CallNextHookEx
+                         2B1 PostThreadMessageW
+                         13B GetClipboardSequenceNumber
+                         121 GetAsyncKeyState
+                          4F CloseClipboard
+                          E8 EmptyClipboard
+                         10B EqualRect
+                         23E IsRectEmpty
+                         29C OpenClipboard
+                          5A CopyImage
+                         328 SetClipboardData
+                         2E2 RegisterClipboardFormatW
+                         143 GetDC
+                         2FF ReleaseDC
+                         20C InflateRect
+                         234 IsDlgButtonChecked
+                         2DF RegisterClassExW
+                          42 CheckDlgButton
+                         360 SetRect
+                          B2 DestroyMenu
+                         31B SendMessageW
+                          F2 EndDialog
+                         387 SetWindowTextW
+                          B8 DialogBoxIndirectParamW
+                         259 LoadCursorW
+                         32C SetCursor
+                         14E GetDlgItem
+                         1C6 GetSysColorBrush
+                         2AE PostMessageW
+                         3B4 TrackPopupMenu
+                           C AppendMenuW
+                          72 CreatePopupMenu
+                          D4 DrawFrameControl
+                         278 MapDialogRect
+                         292 MsgWaitForMultipleObjects
+                         3D4 UpdateWindow
+                         30C ScreenToClient
+                           4 AdjustWindowRectEx
+
+    GDI32.dll
+             1401DA0A0 Import Address Table
+             1407C6748 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                          43 CreateFontIndirectW
+                         37B SetBkColor
+                          13 BitBlt
+                         224 GdiFlush
+                          34 CreateDCW
+                         2CE GetStockObject
+                          54 CreateRectRgnIndirect
+                          22 CombineRgn
+                         33D RoundRect
+                          4F CreatePen
+                          37 CreateDIBSection
+                         2F9 LineTo
+                         18C DeleteDC
+                         197 Ellipse
+                         39F SetStretchBltMode
+                         37F SetBrushOrgEx
+                         3B0 StretchBlt
+                          53 CreateRectRgn
+                         332 Rectangle
+                         2E7 GetTextMetricsW
+                         2DF GetTextExtentPoint32W
+                         329 Polygon
+                          29 CreateBitmap
+                         283 GetCurrentObject
+                         39C SetROP2
+                         3A3 SetTextColor
+                         37C SetBkMode
+                          30 CreateCompatibleBitmap
+                         374 SelectObject
+                          31 CreateCompatibleDC
+                          44 CreateFontW
+                         18F DeleteObject
+                         28A GetDIBits
+                         2BD GetObjectW
+                         3AF StartPage
+                         199 EndDoc
+                         28B GetDeviceCaps
+                         391 SetMapMode
+                         3AD StartDocW
+                          5A CreateSolidBrush
+                         30D MoveToEx
+                         19C EndPage
+
+    COMDLG32.dll
+             1401DA088 Import Address Table
+             1407C6730 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                          15 PrintDlgW
+                           3 ChooseFontW
+
+    ADVAPI32.dll
+             1401DA000 Import Address Table
+             1407C66A8 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                         269 RegDeleteValueW
+                         285 RegOpenKeyW
+                         25D RegCreateKeyW
+                         265 RegDeleteKeyW
+                         264 RegDeleteKeyValueW
+                         29C RegSetKeyValueW
+                         25A RegCreateKeyExW
+                         28F RegQueryValueExW
+                         277 RegGetValueW
+                         251 RegCloseKey
+                         29F RegSetValueExW
+                         282 RegOpenKeyExW
+
+    SHELL32.dll
+             1401DA820 Import Address Table
+             1407C6EC8 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                          A1 SHCreateItemFromParsingName
+                         159 SHGetKnownFolderItem
+                         15A SHGetKnownFolderPath
+                         1BC Shell_NotifyIconW
+                         1B0 ShellExecuteW
+
+    ole32.dll
+             1401DAFF0 Import Address Table
+             1407C7698 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                          AC CreateStreamOnHGlobal
+                         1DF RoGetAgileReference
+                          55 CoGetObjectContext
+                          3F CoGetApartmentType
+                          29 CoCreateFreeThreadedMarshaler
+                         1D2 PropVariantClear
+                          91 CoUninitialize
+                          8C CoTaskMemFree
+                          50 CoGetInterfaceAndReleaseStream
+                          7D CoReleaseMarshalData
+                          6B CoMarshalInterThreadInterfaceInStream
+                          60 CoInitialize
+                          61 CoInitializeEx
+                          2B CoCreateInstance
+                          8B CoTaskMemAlloc
+
+    api-ms-win-shcore-stream-winrt-l1-1-0.dll
+             1401DAE28 Import Address Table
+             1407C74D0 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                           2 CreateStreamOverRandomAccessStream
+
+    api-ms-win-core-winrt-error-l1-1-0.dll
+             1401DADE0 Import Address Table
+             1407C7488 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                           4 RoFailFastWithErrorContext
+                           0 GetRestrictedErrorInfo
+                          10 RoTransformError
+                          12 SetRestrictedErrorInfo
+
+    MFPlat.DLL
+             1401DA7A8 Import Address Table
+             1407C6E50 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                          C9 MFShutdown
+                          CB MFStartup
+                          23 MFCopyImage
+                          46 MFCreateMediaType
+                          2A MFCreateAttributes
+
+    MFReadWrite.dll
+             1401DA7D8 Import Address Table
+             1407C6E80 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                           5 MFCreateSourceReaderFromMediaSource
+
+    api-ms-win-core-synch-l1-2-0.dll
+             1401DADB0 Import Address Table
+             1407C7458 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                          38 WaitOnAddress
+                          3B WakeByAddressSingle
+                          2E SleepConditionVariableCS
+                          17 InitializeConditionVariable
+                          3C WakeConditionVariable
+
+    api-ms-win-core-synch-l1-1-0.dll
+             1401DAD88 Import Address Table
+             1407C7430 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                          11 EnterCriticalSection
+                          1A InitializeCriticalSectionEx
+                           F DeleteCriticalSection
+                          1D LeaveCriticalSection
+
+    UxTheme.dll
+             1401DACF8 Import Address Table
+             1407C73A0 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                           D DrawThemeBackground
+                          4D OpenThemeData
+                          51 SetWindowTheme
+                           9 CloseThemeData
+
+    SHLWAPI.dll
+             1401DA850 Import Address Table
+             1407C6EF8 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                          AE SHCreateStreamOnFileEx
+                             Ordinal   219
+
+    MF.dll
+             1401DA798 Import Address Table
+             1407C6E40 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                          4F MFEnumDeviceSources
+
+    OLEAUT32.dll
+             1401DA7F8 Import Address Table
+             1407C6EA0 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                             Ordinal   200
+                             Ordinal     6
+                             Ordinal     7
+                             Ordinal   201
+
+    api-ms-win-core-winrt-error-l1-1-1.dll
+             1401DAE08 Import Address Table
+             1407C74B0 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                           B RoOriginateLanguageException
+
+    api-ms-win-core-winrt-l1-1-0.dll
+             1401DAE18 Import Address Table
+             1407C74C0 Import Name Table
+                     0 time date stamp
+                     0 Index of first forwarder reference
+
+                           1 RoGetActivationFactory
+
+  Summary
+
+       E7000 .data
+       13000 .pdata
+      5F0000 .rdata
+        2000 .reloc
+     399E000 .rsrc
+      1D9000 .text
+        1000 _RDATA

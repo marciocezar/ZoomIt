@@ -1,0 +1,108 @@
+//! FFI mínimo para frameworks C do macOS que o RustZoom usa diretamente.
+//!
+//! - **Carbon** (`RegisterEventHotKey`): atalhos globais sem pedir a permissão
+//!   de Acessibilidade nem de Monitoramento de Entrada — é a mesma API usada
+//!   por muitos utilitários de barra de menus.
+//! - **CoreGraphics**: permissão de Gravação de Tela e captura de fallback.
+//! - **ScreenCaptureKit / ServiceManagement**: só precisam ser *linkados*; as
+//!   classes são usadas pelo runtime Objective-C (`AnyClass::get`).
+
+#![allow(non_upper_case_globals, dead_code)]
+
+use std::ffi::c_void;
+
+pub type OSStatus = i32;
+pub type EventTargetRef = *mut c_void;
+pub type EventHandlerRef = *mut c_void;
+pub type EventHandlerCallRef = *mut c_void;
+pub type EventRef = *mut c_void;
+pub type EventHotKeyRef = *mut c_void;
+pub type EventHandlerUPP = extern "C" fn(EventHandlerCallRef, EventRef, *mut c_void) -> OSStatus;
+
+#[repr(C)]
+#[derive(Clone, Copy)]
+pub struct EventTypeSpec {
+    pub event_class: u32,
+    pub event_kind: u32,
+}
+
+#[repr(C)]
+#[derive(Clone, Copy, Default)]
+pub struct EventHotKeyID {
+    pub signature: u32,
+    pub id: u32,
+}
+
+pub const fn four_cc(s: &[u8; 4]) -> u32 {
+    ((s[0] as u32) << 24) | ((s[1] as u32) << 16) | ((s[2] as u32) << 8) | s[3] as u32
+}
+
+pub const kEventClassKeyboard: u32 = four_cc(b"keyb");
+pub const kEventHotKeyPressed: u32 = 5;
+pub const kEventParamDirectObject: u32 = four_cc(b"----");
+pub const typeEventHotKeyID: u32 = four_cc(b"hkid");
+pub const eventHotKeyExistsErr: OSStatus = -9878;
+
+// Modificadores Carbon
+pub const cmdKey: u32 = 1 << 8;
+pub const shiftKey: u32 = 1 << 9;
+pub const optionKey: u32 = 1 << 11;
+pub const controlKey: u32 = 1 << 12;
+
+#[link(name = "Carbon", kind = "framework")]
+unsafe extern "C" {
+    pub fn GetApplicationEventTarget() -> EventTargetRef;
+    pub fn InstallEventHandler(
+        target: EventTargetRef,
+        handler: EventHandlerUPP,
+        num_types: u32,
+        list: *const EventTypeSpec,
+        user_data: *mut c_void,
+        out_ref: *mut EventHandlerRef,
+    ) -> OSStatus;
+    pub fn RegisterEventHotKey(
+        key_code: u32,
+        modifiers: u32,
+        id: EventHotKeyID,
+        target: EventTargetRef,
+        options: u32,
+        out_ref: *mut EventHotKeyRef,
+    ) -> OSStatus;
+    pub fn UnregisterEventHotKey(r: EventHotKeyRef) -> OSStatus;
+    pub fn GetEventParameter(
+        event: EventRef,
+        name: u32,
+        desired_type: u32,
+        actual_type: *mut u32,
+        buffer_size: usize,
+        actual_size: *mut usize,
+        data: *mut c_void,
+    ) -> OSStatus;
+}
+
+/// Tipo opaco `CGImage` com a codificação Objective-C correta, para poder
+/// passá-lo a `msg_send!` (o objc2 verifica codificações em debug).
+#[repr(C)]
+pub struct CGImage {
+    _priv: [u8; 0],
+}
+
+unsafe impl objc2::RefEncode for CGImage {
+    const ENCODING_REF: objc2::Encoding =
+        objc2::Encoding::Pointer(&objc2::Encoding::Struct("CGImage", &[]));
+}
+
+#[link(name = "CoreGraphics", kind = "framework")]
+unsafe extern "C" {
+    pub fn CGPreflightScreenCaptureAccess() -> bool;
+    pub fn CGRequestScreenCaptureAccess() -> bool;
+    pub fn CGDisplayCreateImage(display: u32) -> *mut CGImage;
+    pub fn CGImageRelease(image: *mut CGImage);
+    pub fn CGImageRetain(image: *mut CGImage) -> *mut CGImage;
+}
+
+#[link(name = "ScreenCaptureKit", kind = "framework")]
+unsafe extern "C" {}
+
+#[link(name = "ServiceManagement", kind = "framework")]
+unsafe extern "C" {}

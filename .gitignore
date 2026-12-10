@@ -1,0 +1,6 @@
+/target
+/dist
+*.log
+# Capturas de teste mostram a área de trabalho local: não versionar
+/reports/evidence/windows/*.png
+/reports/evidence/windows/last_recording.txt
