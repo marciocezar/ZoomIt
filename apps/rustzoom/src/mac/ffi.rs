@@ -92,8 +92,52 @@ unsafe impl objc2::RefEncode for CGImage {
         objc2::Encoding::Pointer(&objc2::Encoding::Struct("CGImage", &[]));
 }
 
+/// Tipo opaco `CGContext` (mesma ideia de [`CGImage`]).
+#[repr(C)]
+pub struct CGContext {
+    _priv: [u8; 0],
+}
+
+unsafe impl objc2::RefEncode for CGContext {
+    const ENCODING_REF: objc2::Encoding =
+        objc2::Encoding::Pointer(&objc2::Encoding::Struct("CGContext", &[]));
+}
+
+pub type CGColorSpaceRef = *mut c_void;
+
+#[repr(C)]
+#[derive(Clone, Copy)]
+pub struct CGRect {
+    pub x: f64,
+    pub y: f64,
+    pub w: f64,
+    pub h: f64,
+}
+
+/// `kCGImageAlphaPremultipliedFirst | kCGBitmapByteOrder32Little`: BGRA
+/// pré-multiplicado na memória — exatamente o layout do `rustzoom-render`.
+pub const BGRA_PREMULTIPLIED: u32 = 2 | (2 << 12);
+/// `kCGInterpolationNone`
+pub const kCGInterpolationNone: i32 = 1;
+
 #[link(name = "CoreGraphics", kind = "framework")]
 unsafe extern "C" {
+    pub fn CGColorSpaceCreateDeviceRGB() -> CGColorSpaceRef;
+    pub fn CGColorSpaceRelease(cs: CGColorSpaceRef);
+    pub fn CGBitmapContextCreate(
+        data: *mut c_void,
+        width: usize,
+        height: usize,
+        bits_per_component: usize,
+        bytes_per_row: usize,
+        space: CGColorSpaceRef,
+        bitmap_info: u32,
+    ) -> *mut CGContext;
+    pub fn CGBitmapContextGetData(ctx: *mut CGContext) -> *mut c_void;
+    pub fn CGBitmapContextCreateImage(ctx: *mut CGContext) -> *mut CGImage;
+    pub fn CGContextRelease(ctx: *mut CGContext);
+    pub fn CGContextDrawImage(ctx: *mut CGContext, rect: CGRect, image: *mut CGImage);
+    pub fn CGContextSetInterpolationQuality(ctx: *mut CGContext, q: i32);
     pub fn CGPreflightScreenCaptureAccess() -> bool;
     pub fn CGRequestScreenCaptureAccess() -> bool;
     pub fn CGDisplayCreateImage(display: u32) -> *mut CGImage;

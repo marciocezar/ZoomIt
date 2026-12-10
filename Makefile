@@ -42,7 +42,7 @@ endif
 .PHONY: help doctor doctor-windows doctor-macos setup-windows setup-macos \
         reference-info rea-check ghidra-check \
         build build-windows build-macos check-macos run test smoke-windows lint fmt fmt-check \
-        package-windows package-macos release checksums docs diagrams icons clean
+        package-windows package-macos install-macos uninstall-macos release checksums docs diagrams icons clean
 
 help:
 	@echo 'RustZoom $(VERSION) - host detectado: $(HOST)'
@@ -54,6 +54,7 @@ help:
 	@echo 'Execucao:     run'
 	@echo 'Qualidade:    test | smoke-windows (E2E, usa mouse/teclado) | lint | fmt | fmt-check'
 	@echo 'Pacotes:      package-windows | package-macos'
+	@echo 'Mac local:    install-macos [RESET=1] | uninstall-macos [PURGE=1]'
 	@echo 'Release:      release | checksums'
 	@echo 'Docs:         docs | diagrams | icons'
 	@echo 'Limpeza:      clean'
@@ -129,6 +130,15 @@ package-windows:
 
 package-macos:
 	$(NEED_MAC)sh scripts/release/package-macos.sh $(VERSION)
+
+# Remove a versão anterior, assina com o certificado de desenvolvimento (se
+# houver) e instala em /Applications. RESET=1 zera a permissão de Gravação de Tela.
+install-macos:
+	$(NEED_MAC)sh scripts/release/install-macos.sh $(VERSION) $(if $(RESET),--reset,)
+
+# Remove o app e zera as permissões (TCC). PURGE=1 apaga também settings/log.
+uninstall-macos:
+	$(NEED_MAC)sh scripts/release/uninstall-macos.sh $(if $(PURGE),--purge,)
 
 ifeq ($(HOST),windows)
 release: fmt-check lint test package-windows checksums

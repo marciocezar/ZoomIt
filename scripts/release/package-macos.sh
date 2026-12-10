@@ -46,7 +46,9 @@ if [ "$IDENTITY" = "-" ]; then
   codesign --force --sign - "$APP"
 else
   echo "> codesign com '$IDENTITY' (hardened runtime)"
-  codesign --force --options runtime --timestamp --sign "$IDENTITY" "$APP"
+  # Carimbo de tempo da Apple só é exigido (e só funciona online) para notarizar.
+  if [ -n "${NOTARY_PROFILE:-}" ]; then TS=--timestamp; else TS=--timestamp=none; fi
+  codesign --force --options runtime $TS --sign "$IDENTITY" "$APP"
 fi
 codesign --verify --strict --verbose=2 "$APP"
 

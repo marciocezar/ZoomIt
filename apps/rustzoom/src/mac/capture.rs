@@ -5,24 +5,25 @@
 //! 2. Fallback: `CGDisplayCreateImage` (descontinuada, mas útil em macOS 12–13).
 //!
 //! O resultado é sempre convertido para BGRA pré-multiplicado (o formato do
-//! `rustzoom-render`) desenhando a imagem num `NSBitmapImageRep` com
-//! `AlphaFirst | ThirtyTwoBitLittleEndian`.
+//! `rustzoom-render`) desenhando a imagem num `CGBitmapContext` com
+//! `PremultipliedFirst | ByteOrder32Little` (ver [`BgraBitmap`]).
 //!
 //! Nenhuma permissão é contornada: se o usuário não concedeu acesso, a função
 //! pede a permissão (uma vez, via `CGRequestScreenCaptureAccess`) e retorna erro.
 
 use super::ffi::{
-    CGDisplayCreateImage, CGImage, CGImageRelease, CGImageRetain, CGPreflightScreenCaptureAccess,
-    CGRequestScreenCaptureAccess,
+    BGRA_PREMULTIPLIED, CGBitmapContextCreate, CGBitmapContextCreateImage, CGBitmapContextGetData,
+    CGColorSpaceCreateDeviceRGB, CGColorSpaceRelease, CGContext, CGContextDrawImage,
+    CGContextRelease, CGContextSetInterpolationQuality, CGDisplayCreateImage, CGImage,
+    CGImageRelease, CGImageRetain, CGPreflightScreenCaptureAccess, CGRect,
+    CGRequestScreenCaptureAccess, kCGInterpolationNone,
 };
 use block2::RcBlock;
 use objc2::rc::Retained;
 use objc2::runtime::{AnyClass, AnyObject};
-use objc2::{AnyThread, MainThreadMarker, msg_send};
-use objc2_app_kit::{
-    NSBitmapFormat, NSBitmapImageRep, NSDeviceRGBColorSpace, NSEvent, NSGraphicsContext, NSScreen,
-};
-use objc2_foundation::{NSArray, NSPoint, NSRect, NSSize, NSString};
+use objc2::{MainThreadMarker, msg_send};
+use objc2_app_kit::{NSEvent, NSGraphicsContext, NSScreen};
+use objc2_foundation::{NSArray, NSPoint, NSRect, NSString};
 use rustzoom_render::Image;
 use std::sync::mpsc;
 use std::time::Duration;
@@ -161,54 +162,96 @@ fn sck_capture(info: &ScreenInfo) -> Result<*mut CGImage, String> {
     Ok(img)
 }
 
-/// Desenha um CGImage num bitmap BGRA do tamanho pedido.
-fn cgimage_to_image(img: *mut CGImage, w: usize, h: usize) -> Result<Image, String> {
-    unsafe {
-        let src: Option<Retained<NSBitmapImageRep>> =
-            msg_send![NSBitmapImageRep::alloc(), initWithCGImage: img];
-        let src = src.ok_or("NSBitmapImageRep(initWithCGImage) falhou")?;
-        let dst = new_bgra_rep(w, h).ok_or("falha ao criar bitmap BGRA")?;
-        let ctx = NSGraphicsContext::graphicsContextWithBitmapImageRep(&dst)
-            .ok_or("contexto gráfico indisponível")?;
-        NSGraphicsContext::saveGraphicsState_class();
-        NSGraphicsContext::setCurrentContext(Some(&ctx));
-        src.drawInRect(NSRect::new(
-            NSPoint::new(0.0, 0.0),
-            NSSize::new(w as f64, h as f64),
-        ));
-        ctx.flushGraphics();
-        NSGraphicsContext::restoreGraphicsState_class();
-        let ptr = dst.bitmapData();
-        let len = w * h * 4;
-        let bgra = std::slice::from_raw_parts(ptr, len).to_vec();
-        let mut out = Image {
-            width: w as u32,
-            height: h as u32,
-            bgra,
+/// Bitmap BGRA pré-multiplicado (CoreGraphics), com o mesmo layout de memória
+/// do `rustzoom-render`.
+///
+/// Atenção: `NSBitmapImageRep` **descarta** a flag `ThirtyTwoBitLittleEndian`
+/// e acaba guardando ARGB — o alfa (255) era lido como azul e as cores das
+/// anotações saíam trocadas. Por isso usamos `CGBitmapContext` diretamente.
+pub struct BgraBitmap {
+    ctx: *mut CGContext,
+    pub width: usize,
+    pub height: usize,
+}
+
+impl BgraBitmap {
+    pub fn new(width: usize, height: usize) -> Option<Self> {
+        unsafe {
+            let cs = CGColorSpaceCreateDeviceRGB();
+            let ctx = CGBitmapContextCreate(
+                std::ptr::null_mut(),
+                width,
+                height,
+                8,
+                width * 4,
+                cs,
+                BGRA_PREMULTIPLIED,
+            );
+            CGColorSpaceRelease(cs);
+            (!ctx.is_null()).then_some(Self { ctx, width, height })
+        }
+    }
+
+    pub fn data_mut(&mut self) -> &mut [u8] {
+        unsafe {
+            let p = CGBitmapContextGetData(self.ctx) as *mut u8;
+            std::slice::from_raw_parts_mut(p, self.width * self.height * 4)
+        }
+    }
+
+    fn rect(&self) -> CGRect {
+        CGRect { x: 0.0, y: 0.0, w: self.width as f64, h: self.height as f64 }
+    }
+
+    /// Desenha `img` ocupando o bitmap inteiro (linha 0 = topo).
+    pub fn draw_image(&mut self, img: *mut CGImage) {
+        unsafe { CGContextDrawImage(self.ctx, self.rect(), img) };
+    }
+
+    /// Instantâneo imutável do conteúdo atual (liberar com `CGImageRelease`).
+    pub fn to_cgimage(&self) -> *mut CGImage {
+        unsafe { CGBitmapContextCreateImage(self.ctx) }
+    }
+
+    /// Desenha o bitmap no contexto gráfico atual (dentro de `drawRect:`).
+    pub fn present(&self, dst: NSRect) {
+        let Some(gc) = NSGraphicsContext::currentContext() else {
+            return;
         };
-        out.force_opaque();
-        Ok(out)
+        let cg: *mut CGContext = unsafe { msg_send![&*gc, CGContext] };
+        let img = self.to_cgimage();
+        if cg.is_null() || img.is_null() {
+            return;
+        }
+        unsafe {
+            CGContextSetInterpolationQuality(cg, kCGInterpolationNone);
+            CGContextDrawImage(
+                cg,
+                CGRect { x: dst.origin.x, y: dst.origin.y, w: dst.size.width, h: dst.size.height },
+                img,
+            );
+            CGImageRelease(img);
+        }
     }
 }
 
-/// `NSBitmapImageRep` BGRA pré-multiplicado (mesmo layout de memória do render).
-pub fn new_bgra_rep(w: usize, h: usize) -> Option<Retained<NSBitmapImageRep>> {
-    unsafe {
-        NSBitmapImageRep::initWithBitmapDataPlanes_pixelsWide_pixelsHigh_bitsPerSample_samplesPerPixel_hasAlpha_isPlanar_colorSpaceName_bitmapFormat_bytesPerRow_bitsPerPixel(
-            NSBitmapImageRep::alloc(),
-            std::ptr::null_mut(),
-            w as isize,
-            h as isize,
-            8,
-            4,
-            true,
-            false,
-            NSDeviceRGBColorSpace,
-            NSBitmapFormat::AlphaFirst | NSBitmapFormat::ThirtyTwoBitLittleEndian,
-            (w * 4) as isize,
-            32,
-        )
+impl Drop for BgraBitmap {
+    fn drop(&mut self) {
+        unsafe { CGContextRelease(self.ctx) };
     }
+}
+
+/// Desenha um CGImage num bitmap BGRA do tamanho pedido.
+fn cgimage_to_image(img: *mut CGImage, w: usize, h: usize) -> Result<Image, String> {
+    let mut bmp = BgraBitmap::new(w, h).ok_or("falha ao criar bitmap BGRA")?;
+    bmp.draw_image(img);
+    let mut out = Image {
+        width: w as u32,
+        height: h as u32,
+        bgra: bmp.data_mut().to_vec(),
+    };
+    out.force_opaque();
+    Ok(out)
 }
 
 /// Foto do monitor como BGRA opaco.

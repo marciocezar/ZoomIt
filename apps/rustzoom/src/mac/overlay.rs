@@ -1,18 +1,18 @@
 //! Overlay de tela cheia no macOS: `NSWindow` sem borda no nível de proteção
 //! de tela, com uma `NSView` própria que
-//! - apresenta o quadro BGRA do `rustzoom-render` via `NSBitmapImageRep`;
+//! - apresenta o quadro BGRA do `rustzoom-render` via `CGBitmapContext`;
 //! - converte `NSEvent`s em `InputEvent`s do núcleo compartilhado.
 //!
 //! Coordenadas: o AppKit usa pontos com origem embaixo à esquerda; o núcleo
 //! usa pixels físicos com origem no topo. A conversão multiplica pelo
 //! `backingScaleFactor` (Retina) e inverte o eixo Y.
 
-use super::capture::{ScreenInfo, new_bgra_rep};
+use super::capture::{BgraBitmap, ScreenInfo};
 use super::{TIMER, clipboard, notify};
 use objc2::rc::Retained;
 use objc2::{MainThreadMarker, MainThreadOnly, define_class, msg_send, sel};
 use objc2_app_kit::{
-    NSApplication, NSBackingStoreType, NSBitmapImageRep, NSCursor, NSEvent, NSEventModifierFlags,
+    NSApplication, NSBackingStoreType, NSCursor, NSEvent, NSEventModifierFlags,
     NSView, NSWindow, NSWindowCollectionBehavior, NSWindowStyleMask,
 };
 use objc2_foundation::{NSObjectProtocol, NSPoint, NSRect, NSTimer};
@@ -45,7 +45,7 @@ pub struct MacOverlay {
     view: Retained<OverlayView>,
     info: ScreenInfo,
     content: Content,
-    rep: Retained<NSBitmapImageRep>,
+    bitmap: BgraBitmap,
     tick: Option<Retained<NSTimer>>,
     cursor_hidden: bool,
     pub capture_dir: std::path::PathBuf,
@@ -422,13 +422,10 @@ fn draw() {
                 target.data()
             }
         };
-        let dst = ov.rep.bitmapData();
-        if !dst.is_null() {
-            let n = bytes.len().min(ov.info.width_px * ov.info.height_px * 4);
-            unsafe { std::ptr::copy_nonoverlapping(bytes.as_ptr(), dst, n) };
-        }
-        let bounds = ov.view.bounds();
-        ov.rep.drawInRect(bounds);
+        let dst = ov.bitmap.data_mut();
+        let n = bytes.len().min(dst.len());
+        dst[..n].copy_from_slice(&bytes[..n]);
+        ov.bitmap.present(ov.view.bounds());
     });
     if sound {
         super::play_alert();
@@ -537,7 +534,7 @@ pub fn open(
     play_sound: bool,
 ) -> Result<(), String> {
     close();
-    let rep = new_bgra_rep(info.width_px, info.height_px).ok_or("falha ao alocar bitmap")?;
+    let bitmap = BgraBitmap::new(info.width_px, info.height_px).ok_or("falha ao alocar bitmap")?;
     let frame = info.frame;
     let window: Retained<OverlayWindow> = unsafe {
         msg_send![
@@ -572,7 +569,7 @@ pub fn open(
             view: view.clone(),
             info,
             content,
-            rep,
+            bitmap,
             tick: None,
             cursor_hidden: false,
             capture_dir,
