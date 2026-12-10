@@ -1,0 +1,32 @@
+[Desktop Entry]
+Type=Application
+Name=RustZoom
+GenericName=Zoom e anotação de tela
+Comment=Zoom, anotação, captura e temporizador para apresentações
+Exec=rustzoom
+Icon=rustzoom
+Terminal=false
+Categories=Utility;Graphics;
+Keywords=zoom;lupa;anotação;captura;screenshot;apresentação;
+StartupNotify=false
+Actions=Zoom;Draw;Snip;Timer;Quit;
+
+[Desktop Action Zoom]
+Name=Zoom
+Exec=rustzoom --action zoom
+
+[Desktop Action Draw]
+Name=Desenhar
+Exec=rustzoom --action draw
+
+[Desktop Action Snip]
+Name=Recortar região
+Exec=rustzoom --action snip
+
+[Desktop Action Timer]
+Name=Temporizador
+Exec=rustzoom --action timer
+
+[Desktop Action Quit]
+Name=Encerrar
+Exec=rustzoom --action quit

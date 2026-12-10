@@ -1,17 +1,19 @@
 //! # rustzoom-render
 //!
-//! Compositor em software, compartilhado por Windows e macOS.
+//! Compositor em software, compartilhado por Windows, macOS e Linux.
 //!
 //! ## Formato de pixel
 //!
-//! Os dois sistemas entregam capturas de tela em **BGRA 8 bits** (Windows: DIB
-//! de 32 bits; macOS: CGImage little-endian / `kCVPixelFormatType_32BGRA`).
+//! Os três sistemas entregam capturas de tela em **BGRA 8 bits** (Windows: DIB
+//! de 32 bits; macOS: CGImage little-endian / `kCVPixelFormatType_32BGRA`;
+//! Linux/X11: `ZPixmap` de 32 bpp com visual TrueColor `0xFF0000/0xFF00/0xFF`
+//! em ordem LSBFirst = bytes B,G,R,X — outros layouts são convertidos pelo backend).
 //! O tiny-skia trabalha em "RGBA pré-multiplicado", mas redimensionar e compor
 //! é simétrico em relação aos canais R e B. Por isso guardamos os bytes
 //! **BGRA diretamente** nos `Pixmap`s e apenas trocamos R↔B ao criar cores de
 //! pincel ([`paint_color`]). Isso evita converter ~8 MiB por quadro numa tela
 //! 1080p e permite entregar o buffer direto à API de desenho do sistema
-//! (`SetDIBitsToDevice` / `CGImage`).
+//! (`SetDIBitsToDevice` / `CGImage` / `XPutImage`).
 //!
 //! ## Cache
 //!

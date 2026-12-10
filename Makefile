@@ -3,6 +3,7 @@
 # Funciona em dois hosts:
 #   - Windows (GNU Make 4.x; as receitas rodam no PowerShell)
 #   - macOS   (make do Xcode CLT ou GNU Make; as receitas rodam no /bin/sh)
+#   - Linux   (GNU Make; as receitas rodam no /bin/sh)
 # Sem GNU Make no Windows, use o wrapper equivalente:  .\make.ps1 <alvo>
 #
 # Alvos que exigem um host específico falham com mensagem clara em vez de
@@ -26,35 +27,43 @@ ifeq ($(OS),Windows_NT)
   PSF := powershell.exe -NoProfile -ExecutionPolicy Bypass -File
   PYTHON ?= python
   NEED_MAC = $(error Este alvo exige um Mac (macOS). Host atual: Windows)
+  NEED_LINUX = $(error Este alvo exige Linux. Host atual: Windows)
   NEED_WIN =
 else
   UNAME_S := $(shell uname -s)
   ifeq ($(UNAME_S),Darwin)
     HOST := macos
+  else ifeq ($(UNAME_S),Linux)
+    HOST := linux
   else
     HOST := other
   endif
   PYTHON ?= python3
   NEED_WIN = $(error Este alvo exige Windows. Host atual: $(UNAME_S))
   NEED_MAC = $(if $(filter macos,$(HOST)),,$(error Este alvo exige um Mac (macOS). Host atual: $(UNAME_S)))
+  NEED_LINUX = $(if $(filter linux,$(HOST)),,$(error Este alvo exige Linux. Host atual: $(UNAME_S)))
 endif
 
-.PHONY: help doctor doctor-windows doctor-macos setup-windows setup-macos \
+.PHONY: help doctor doctor-windows doctor-macos doctor-linux setup-windows setup-macos \
         reference-info rea-check ghidra-check \
-        build build-windows build-macos check-macos run test smoke-windows lint fmt fmt-check \
-        package-windows package-macos install-macos uninstall-macos release checksums docs diagrams icons clean
+        build build-windows build-macos build-linux check-macos check-linux run test \
+        smoke-windows smoke-linux selftest-linux test-linux-docker lint fmt fmt-check \
+        package-windows package-macos package-linux install-macos uninstall-macos \
+        install-linux uninstall-linux release checksums docs diagrams icons clean
 
 help:
 	@echo 'RustZoom $(VERSION) - host detectado: $(HOST)'
 	@echo ''
-	@echo 'Diagnostico:  doctor | doctor-windows | doctor-macos'
+	@echo 'Diagnostico:  doctor | doctor-windows | doctor-macos | doctor-linux'
 	@echo 'Setup:        setup-windows | setup-macos'
 	@echo 'Analise:      reference-info [ZOOMIT=caminho] | rea-check | ghidra-check'
-	@echo 'Build:        build | build-windows | build-macos | check-macos (type-check cruzado)'
+	@echo 'Build:        build | build-windows | build-macos | build-linux | check-macos | check-linux (type-check cruzado)'
 	@echo 'Execucao:     run'
 	@echo 'Qualidade:    test | smoke-windows (E2E, usa mouse/teclado) | lint | fmt | fmt-check'
-	@echo 'Pacotes:      package-windows | package-macos'
+	@echo 'Linux:        smoke-linux (E2E em Xvfb) | selftest-linux | test-linux-docker (qualquer host com Docker)'
+	@echo 'Pacotes:      package-windows | package-macos | package-linux (tar.gz + .deb)'
 	@echo 'Mac local:    install-macos [RESET=1] | uninstall-macos [PURGE=1]'
+	@echo 'Linux local:  install-linux [AUTOSTART=1] | uninstall-linux [PURGE=1]'
 	@echo 'Release:      release | checksums'
 	@echo 'Docs:         docs | diagrams | icons'
 	@echo 'Limpeza:      clean'
@@ -62,6 +71,8 @@ help:
 # ---------------------------------------------------------------- diagnóstico
 ifeq ($(HOST),windows)
 doctor: doctor-windows
+else ifeq ($(HOST),linux)
+doctor: doctor-linux
 else
 doctor: doctor-macos
 endif
@@ -71,6 +82,9 @@ doctor-windows:
 
 doctor-macos:
 	$(NEED_MAC)sh scripts/setup/doctor-macos.sh
+
+doctor-linux:
+	$(NEED_LINUX)sh scripts/setup/doctor-linux.sh
 
 # ---------------------------------------------------------------------- setup
 setup-windows:
@@ -99,11 +113,22 @@ build-windows:
 build-macos:
 	$(NEED_MAC)cargo build --release --workspace --target aarch64-apple-darwin
 
+build-linux:
+	$(NEED_LINUX)cargo build --release --workspace
+
 # Verificação de tipos do backend macOS a partir de qualquer host (não linka,
 # não executa; NÃO substitui o teste em um Mac real).
 check-macos:
 	cargo check -p rustzoom --target aarch64-apple-darwin
 	cargo clippy -p rustzoom --target aarch64-apple-darwin -- -D warnings
+
+# Verificação de tipos do backend Linux a partir de qualquer host (requer
+# `rustup target add x86_64-unknown-linux-gnu`; não linka nem executa).
+# Para compilar, testar e rodar o E2E de verdade fora do Linux: test-linux-docker.
+LINUX_TARGET ?= x86_64-unknown-linux-gnu
+check-linux:
+	cargo check -p rustzoom --all-targets --target $(LINUX_TARGET)
+	cargo clippy -p rustzoom --all-targets --target $(LINUX_TARGET) -- -D warnings
 
 run:
 	cargo run --release -p rustzoom
@@ -114,6 +139,19 @@ test:
 
 smoke-windows:
 	$(NEED_WIN)$(PSF) scripts/test/windows-smoke.ps1
+
+# E2E num servidor X virtual (Xvfb): não toca na sua sessão gráfica.
+smoke-linux:
+	$(NEED_LINUX)cargo build -p rustzoom
+	sh scripts/test/linux-smoke.sh $${CARGO_TARGET_DIR:-target}/debug/rustzoom
+
+# Confere empiricamente o formato de pixel do servidor X atual (PutImage -> GetImage).
+selftest-linux:
+	$(NEED_LINUX)cargo run -p rustzoom -- --selftest-pixels
+
+# clippy + testes + build + pacotes + E2E em Xvfb dentro de um container Debian.
+test-linux-docker:
+	sh scripts/test/linux-docker.sh
 
 lint:
 	cargo clippy --workspace --all-targets -- -D warnings
@@ -131,6 +169,9 @@ package-windows:
 package-macos:
 	$(NEED_MAC)sh scripts/release/package-macos.sh $(VERSION)
 
+package-linux:
+	$(NEED_LINUX)sh scripts/release/package-linux.sh $(VERSION)
+
 # Remove a versão anterior, assina com o certificado de desenvolvimento (se
 # houver) e instala em /Applications. RESET=1 zera a permissão de Gravação de Tela.
 install-macos:
@@ -140,8 +181,18 @@ install-macos:
 uninstall-macos:
 	$(NEED_MAC)sh scripts/release/uninstall-macos.sh $(if $(PURGE),--purge,)
 
+# Instala em ~/.local (sem sudo), com .desktop e ícones. AUTOSTART=1 inicia com a sessão.
+install-linux:
+	$(NEED_LINUX)sh scripts/release/install-linux.sh $(VERSION) $(if $(AUTOSTART),--autostart,)
+
+# Remove a instalação por usuário. PURGE=1 apaga também ~/.config/RustZoom.
+uninstall-linux:
+	$(NEED_LINUX)sh scripts/release/uninstall-linux.sh $(if $(PURGE),--purge,)
+
 ifeq ($(HOST),windows)
 release: fmt-check lint test package-windows checksums
+else ifeq ($(HOST),linux)
+release: fmt-check lint test package-linux checksums
 else
 release: fmt-check lint test package-macos checksums
 endif

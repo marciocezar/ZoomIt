@@ -8,6 +8,7 @@ Fontes:
 - **ZoomIt macOS**: README do repositório oficial `microsoft/Zoomit-Mac`, consultado em 2026-12-10. É um app Swift para macOS 14 ou superior, com ScreenCaptureKit, AVAssetWriter e Vision. Não foi executado (sem Mac disponível). Na coluna, "sim" significa que o README cita a funcionalidade.
 - **RustZoom Windows**: testado neste host (Windows 11, 1920×1080). Evidências em [Windows_Test_Report](../../reports/Windows_Test_Report.md).
 - **RustZoom macOS**: código escrito e verificado com `cargo check`/`clippy --target aarch64-apple-darwin`. **Nada foi executado em um Mac.** Por isso, nenhum item macOS aparece como "testado".
+- **RustZoom Linux**: compilado e testado num container Debian 12 (aarch64) com **Xvfb**: `scripts/test/linux-smoke.sh` dirige o app com xdotool e confere as cores na tela, no PNG e no clipboard (27 verificações). "✅ (Xvfb)" significa testado assim, **não** num desktop Linux real: bandeja, Wayland, HiDPI e multi-monitor ainda precisam de validação em hardware. Detalhes em [Linux_APIs](../linux/Linux_APIs.md).
 
 Legenda dos estados:
 
@@ -21,41 +22,41 @@ Legenda dos estados:
 
 ## Resumo
 
-| # | Funcionalidade | Atalho ref. (ZoomIt) | ZoomIt Win | ZoomIt Mac | RustZoom Windows | RustZoom macOS |
-|---|---|---|---|---|---|---|
-| 1 | Zoom estático | Ctrl+1 | sim | sim | ✅ | 🟡 código, não executado |
-| 2 | Live Zoom | Ctrl+4 | sim | sim | ✅ (Magnification API) | 🗓️ |
-| 3 | Desenhar sem zoom | Ctrl+2 | sim | sim | ✅ | 🟡 código, não executado |
-| 4 | Desenhar com zoom | clique no zoom | sim | sim | ✅ | 🟡 código, não executado |
-| 5 | Caneta | arrastar | sim | sim | ✅ | 🟡 |
-| 6 | Marca-texto | Shift+cor | sim | sim | ✅ (Multiply; fraco sobre fundo escuro) | 🟡 |
-| 7 | Linha | Shift+arrastar | sim | sim | ✅ | 🟡 |
-| 8 | Retângulo | Ctrl+arrastar | sim | sim | ✅ | 🟡 |
-| 9 | Elipse | Tab+arrastar | sim | sim | ✅ | 🟡 |
-| 10 | Seta | Ctrl+Shift+arrastar | sim | sim | ✅ | 🟡 |
-| 11 | Texto | T | sim | sim | ✅ | 🟡 |
-| 12 | Whiteboard | W | sim | "sketch pads" | ✅ | 🟡 |
-| 13 | Blackboard | K | sim | "sketch pads" | ✅ | 🟡 |
-| 14 | Desfazer | Ctrl+Z | sim | sim | ✅ | 🟡 |
-| 15 | Apagar anotações | E | sim | sim | ✅ | 🟡 |
-| 15b | Borracha | — (RustZoom: D) | não documentado | — | ✅ (remove o traço sob o cursor) | 🟡 |
-| 16 | Captura de tela (copiar/salvar) | Ctrl+C / Ctrl+S no zoom | sim | sim | ✅ | 🟡 |
-| 17 | Captura de região (snip) | Ctrl+6 / Ctrl+Shift+6 | sim | sim | ✅ | 🟡 |
-| 18 | Salvar PNG | Ctrl+S | sim | sim | ✅ | 🟡 |
-| 19 | Copiar para clipboard | Ctrl+C | sim | sim | ✅ (CF_DIB + "PNG") | 🟡 (NSPasteboard PNG) |
-| 20 | Gravação de tela | Ctrl+5 | sim (MP4) | sim | ✅ (MP4 H.264, Media Foundation) | 🗓️ |
-| 20b | Gravação de região | Ctrl+Shift+5 | sim | sim | ✅ | 🗓️ |
-| 21 | Temporizador | Ctrl+3 | sim | sim | ✅ | 🟡 |
-| 22 | Atalhos globais | — | sim | sim | ✅ (RegisterHotKey) | 🟡 (Carbon RegisterEventHotKey) |
-| 23 | Configurações | — | sim | sim | ✅ (janela Win32 nativa + TOML) | 🟡 (TOML no TextEdit + recarregar) |
-| 24 | Inicialização automática | — | sim | sim | ✅ (HKCU\…\Run) | 🟡 (SMAppService; exige .app) |
-| 25 | Bandeja / barra de menus | — | sim | sim | ✅ | 🟡 (NSStatusItem) |
-| 26 | OCR (copiar texto) | Ctrl+Option+6 (Mac) | sim (Windows.Media.Ocr) | sim (Vision) | 🗓️ | 🗓️ |
-| 27 | DemoType | Ctrl+7 | sim | só no build Homebrew | 🗓️ | 🗓️ |
-| 28 | Captura panorâmica | Ctrl+8 | sim (versões recentes) | sim | 🗓️ | 🗓️ |
-| 29 | Gravação GIF | — | sim | não citado | 🗓️ | 🗓️ |
-| 30 | Webcam na gravação | — | sim (versões recentes) | sim (PiP) | ➖ | ➖ |
-| 31 | Áudio na gravação | — | sim (microfone) | sim (sistema + microfone) | 🗓️ | 🗓️ |
+| # | Funcionalidade | Atalho ref. (ZoomIt) | ZoomIt Win | ZoomIt Mac | RustZoom Windows | RustZoom macOS | RustZoom Linux |
+|---|---|---|---|---|---|---|---|
+| 1 | Zoom estático | Ctrl+1 | sim | sim | ✅ | 🟡 código, não executado | ✅ (Xvfb) |
+| 2 | Live Zoom | Ctrl+4 | sim | sim | ✅ (Magnification API) | 🗓️ | 🗓️ |
+| 3 | Desenhar sem zoom | Ctrl+2 | sim | sim | ✅ | 🟡 código, não executado | ✅ (Xvfb) |
+| 4 | Desenhar com zoom | clique no zoom | sim | sim | ✅ | 🟡 código, não executado | 🟡 |
+| 5 | Caneta | arrastar | sim | sim | ✅ | 🟡 | ✅ (Xvfb) |
+| 6 | Marca-texto | Shift+cor | sim | sim | ✅ (Multiply; fraco sobre fundo escuro) | 🟡 | 🟡 |
+| 7 | Linha | Shift+arrastar | sim | sim | ✅ | 🟡 | 🟡 |
+| 8 | Retângulo | Ctrl+arrastar | sim | sim | ✅ | 🟡 | 🟡 |
+| 9 | Elipse | Tab+arrastar | sim | sim | ✅ | 🟡 | 🟡 |
+| 10 | Seta | Ctrl+Shift+arrastar | sim | sim | ✅ | 🟡 | 🟡 |
+| 11 | Texto | T | sim | sim | ✅ | 🟡 | 🟡 |
+| 12 | Whiteboard | W | sim | "sketch pads" | ✅ | 🟡 | 🟡 |
+| 13 | Blackboard | K | sim | "sketch pads" | ✅ | 🟡 | 🟡 |
+| 14 | Desfazer | Ctrl+Z | sim | sim | ✅ | 🟡 | ✅ (Xvfb) |
+| 15 | Apagar anotações | E | sim | sim | ✅ | 🟡 | 🟡 |
+| 15b | Borracha | — (RustZoom: D) | não documentado | — | ✅ (remove o traço sob o cursor) | 🟡 | 🟡 |
+| 16 | Captura de tela (copiar/salvar) | Ctrl+C / Ctrl+S no zoom | sim | sim | ✅ | 🟡 | ✅ (Xvfb; Ctrl+S) |
+| 17 | Captura de região (snip) | Ctrl+6 / Ctrl+Shift+6 | sim | sim | ✅ | 🟡 | ✅ (Xvfb) |
+| 18 | Salvar PNG | Ctrl+S | sim | sim | ✅ | 🟡 | ✅ (Xvfb) |
+| 19 | Copiar para clipboard | Ctrl+C | sim | sim | ✅ (CF_DIB + "PNG") | 🟡 (NSPasteboard PNG) | ✅ (Xvfb; arboard PNG) |
+| 20 | Gravação de tela | Ctrl+5 | sim (MP4) | sim | ✅ (MP4 H.264, Media Foundation) | 🗓️ | ✅ X11 (ffmpeg x11grab) · 🗓️ Wayland |
+| 20b | Gravação de região | Ctrl+Shift+5 | sim | sim | ✅ | 🗓️ | ✅ X11 · 🗓️ Wayland |
+| 21 | Temporizador | Ctrl+3 | sim | sim | ✅ | 🟡 | 🟡 (abre e desenha no Xvfb) |
+| 22 | Atalhos globais | — | sim | sim | ✅ (RegisterHotKey) | 🟡 (Carbon RegisterEventHotKey) | ✅ X11 (XGrabKey) · Wayland: `rustzoom --action` |
+| 23 | Configurações | — | sim | sim | ✅ (janela Win32 nativa + TOML) | 🟡 (TOML no TextEdit + recarregar) | 🟡 (TOML via xdg-open + recarregar) |
+| 24 | Inicialização automática | — | sim | sim | ✅ (HKCU\…\Run) | 🟡 (SMAppService; exige .app) | 🟡 (~/.config/autostart) |
+| 25 | Bandeja / barra de menus | — | sim | sim | ✅ | 🟡 (NSStatusItem) | 🟡 (StatusNotifierItem; sem host no Xvfb) |
+| 26 | OCR (copiar texto) | Ctrl+Option+6 (Mac) | sim (Windows.Media.Ocr) | sim (Vision) | 🗓️ | 🗓️ | 🗓️ |
+| 27 | DemoType | Ctrl+7 | sim | só no build Homebrew | 🗓️ | 🗓️ | 🗓️ |
+| 28 | Captura panorâmica | Ctrl+8 | sim (versões recentes) | sim | 🗓️ | 🗓️ | 🗓️ |
+| 29 | Gravação GIF | — | sim | não citado | 🗓️ | 🗓️ | 🗓️ |
+| 30 | Webcam na gravação | — | sim (versões recentes) | sim (PiP) | ➖ | ➖ | ➖ |
+| 31 | Áudio na gravação | — | sim (microfone) | sim (sistema + microfone) | 🗓️ | 🗓️ | 🗓️ |
 
 ## Detalhamento
 
@@ -115,6 +116,12 @@ Cada linha traz: descrição, comportamento observado ou documentado na referên
 - **macOS**: `NSStatusItem` com ícone template; preferências por TOML aberto no TextEdit e item "Recarregar preferências"; login item via `SMAppService`.
 - **Estado**: ✅ Windows · 🟡 macOS.
 - **Limitações**: interface só em pt-BR. O tema segue o do sistema; não há tema próprio.
+
+### Linux
+- **Atalhos**: `XGrabKey` na janela raiz (4 variações de Caps/Num Lock; `BadAccess` = conflito). No Wayland, os atalhos do ambiente chamam `rustzoom --action <ação>` (socket Unix local).
+- **Captura**: `GetImage` na raiz (X11) ou portal Screenshot (Wayland). **Overlay**: janela X11 + `PutImage`; formato de pixel verificado por `rustzoom --selftest-pixels`.
+- **Clipboard**: `arboard` (PNG). **Gravação**: `ffmpeg -f x11grab` + libx264 (só X11). **Bandeja**: StatusNotifierItem (`ksni`).
+- **Planejado**: Live Zoom, gravação no Wayland (portal ScreenCast/PipeWire), portal GlobalShortcuts, MIT-SHM.
 
 ### Diferenças de teclas no Mac (referência)
 No ZoomIt para Mac, o nível de zoom muda com Option+↑/↓, e salvar/copiar usa Command+S/C. No RustZoom macOS, `Mods::primary()` aceita Ctrl **ou** Command para Z/C/S, e os atalhos globais padrão são os mesmos Ctrl+1…6 (Control no Mac).

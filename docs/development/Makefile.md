@@ -1,6 +1,6 @@
 # Makefile e wrappers
 
-O `Makefile` funciona no Windows (GNU Make; as receitas rodam no PowerShell 64-bit) e no macOS (`/bin/sh`). Sem GNU Make no Windows, `.\make.ps1 <alvo>` oferece os mesmos alvos.
+O `Makefile` funciona no Windows (GNU Make; as receitas rodam no PowerShell 64-bit), no macOS e no Linux (`/bin/sh`). Sem GNU Make no Windows, `.\make.ps1 <alvo>` oferece os mesmos alvos.
 
 | Alvo | Host | O que faz de verdade |
 |---|---|---|
@@ -8,20 +8,28 @@ O `Makefile` funciona no Windows (GNU Make; as receitas rodam no PowerShell 64-b
 | `doctor` | ambos | `doctor-windows` ou `doctor-macos`, conforme o host |
 | `doctor-windows` | Windows | `scripts/setup/doctor-windows.ps1`: SO, Rust, MSVC, SDK, ferramentas, referência. Sai com 1 se faltar algo obrigatório |
 | `doctor-macos` | macOS | `scripts/setup/doctor-macos.sh` |
+| `doctor-linux` | Linux | `scripts/setup/doctor-linux.sh`: sessão X11/Wayland, cargo, linker, ffmpeg, bandeja, fontes |
 | `setup-windows` / `setup-macos` | respectivo | Componentes/targets do rustup; só explica como instalar o resto |
 | `reference-info` | Windows | Hash, versão, assinatura e `dumpbin` do `ZoomIt64.exe` → `reports/reference/` (`ZOOMIT=` muda o caminho) |
 | `rea-check` / `ghidra-check` | Windows | Detecção somente leitura; sai com 1 se ausente |
 | `build` | ambos | `cargo build --release --workspace` |
 | `build-windows` | Windows | Build com `--target x86_64-pc-windows-msvc` |
 | `build-macos` | macOS | Build com `--target aarch64-apple-darwin` |
+| `build-linux` | Linux | `cargo build --release --workspace` |
 | `check-macos` | ambos | `cargo check` + `clippy -D warnings` para aarch64-apple-darwin (**não** linka nem executa) |
+| `check-linux` | qualquer | `cargo check` + `clippy -D warnings` para `LINUX_TARGET` (padrão x86_64-unknown-linux-gnu; **não** linka nem executa) |
+| `test-linux-docker` | qualquer com Docker | Container Debian: clippy, testes, build, E2E em Xvfb, `.tar.gz`/`.deb` e instalação por usuário |
 | `run` | ambos | `cargo run --release -p rustzoom` |
 | `test` | ambos | `cargo test --workspace` |
 | `smoke-windows` | Windows | Teste E2E (move o mouse e o teclado) |
+| `smoke-linux` | Linux | E2E num Xvfb próprio (`scripts/test/linux-smoke.sh`); não toca na sua sessão |
+| `selftest-linux` | Linux | `rustzoom --selftest-pixels`: confere R/G/B no servidor X atual |
 | `lint` | ambos | `cargo clippy --workspace --all-targets -- -D warnings` |
 | `fmt` / `fmt-check` | ambos | rustfmt |
 | `package-windows` | Windows | ZIP com exe e instalador por usuário |
 | `package-macos` | macOS | `.app` + `.icns` + codesign + ZIP + DMG (+ notarização opcional) |
+| `package-linux` | Linux | `dist/RustZoom-<v>-linux-<arch>.tar.gz` (binário, .desktop, ícones, install.sh) e `.deb` se houver `dpkg-deb` |
+| `install-linux` / `uninstall-linux` | Linux | Instala em `~/.local` (sem sudo; `AUTOSTART=1`) / remove (`PURGE=1` apaga `~/.config/RustZoom`) |
 | `release` | ambos | fmt-check + lint + test + package do host + checksums |
 | `checksums` | ambos | `dist/SHA256SUMS.txt` |
 | `docs` | ambos | `cargo doc` + verificação de links e PNGs (`scripts/build/check_docs.py`) |

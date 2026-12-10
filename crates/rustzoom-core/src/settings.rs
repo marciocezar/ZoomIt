@@ -169,6 +169,8 @@ impl Default for DrawSettings {
             width: 5.0,
             font_family: if cfg!(target_os = "macos") {
                 "Helvetica".into()
+            } else if cfg!(target_os = "linux") {
+                "DejaVu Sans".into()
             } else {
                 "Segoe UI".into()
             },
@@ -231,7 +233,8 @@ impl Default for TimerSettings {
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct GeneralSettings {
-    /// Iniciar junto com o sistema (Windows: chave Run do usuário; macOS: Login Item).
+    /// Iniciar junto com o sistema (Windows: chave Run do usuário; macOS: Login Item;
+    /// Linux: `~/.config/autostart/rustzoom.desktop`).
     pub start_with_os: bool,
     /// Idioma da interface. Somente `pt-BR` está implementado nesta versão.
     pub language: String,
@@ -358,10 +361,12 @@ pub fn config_dir() -> PathBuf {
             .join("Application Support")
             .join("RustZoom")
     } else {
+        // Linux e outros Unix: `$XDG_CONFIG_HOME/RustZoom` (padrão `~/.config/RustZoom`).
         std::env::var_os("XDG_CONFIG_HOME")
             .map(PathBuf::from)
+            .filter(|p| p.is_absolute())
             .unwrap_or_else(|| home().join(".config"))
-            .join("rustzoom")
+            .join("RustZoom")
     }
 }
 

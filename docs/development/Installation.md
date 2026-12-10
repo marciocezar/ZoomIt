@@ -50,3 +50,33 @@ open dist/RustZoom-0.1.0-macos-arm64.dmg   # arraste RustZoom para Aplicativos
 Desinstalar: encerre o app pelo menu, apague `/Applications/RustZoom.app` e, se quiser, `~/Library/Application Support/RustZoom`. Para remover a decisão de permissão: `tccutil reset ScreenCapture dev.rustzoom.RustZoom`.
 
 > O empacotamento macOS **não foi executado** (requer um Mac).
+
+## Linux
+
+Por usuário, sem sudo (binário em `~/.local/bin`, atalho no menu de aplicativos, ícones):
+
+```sh
+make install-linux                 # do código-fonte; AUTOSTART=1 inicia com a sessão
+# ou, a partir do pacote:
+tar xzf RustZoom-0.1.0-linux-x86_64.tar.gz
+sh RustZoom-0.1.0-linux-x86_64/install.sh [--autostart]
+```
+
+Debian/Ubuntu: `sudo apt install ./rustzoom_0.1.0_amd64.deb` (instala em `/usr/bin`).
+
+Opcionais: `ffmpeg` (gravação), `xclip`/`wl-clipboard` (recuo do clipboard) e, no GNOME, a extensão
+"AppIndicator and KStatusNotifierItem Support" para o ícone da bandeja.
+
+**Wayland:** associe nos atalhos do ambiente (GNOME: Configurações › Teclado › Atalhos personalizados)
+`rustzoom --action zoom`, `--action draw`, `--action snip`, `--action timer` etc. Veja `rustzoom --help`.
+
+### Desinstalar
+
+```sh
+make uninstall-linux               # PURGE=1 apaga também ~/.config/RustZoom
+# ou: sh RustZoom-0.1.0-linux-x86_64/uninstall.sh [--purge]
+```
+
+Capturas (`~/Imagens/RustZoom`) e gravações (`~/Vídeos/RustZoom`) nunca são apagadas.
+
+> O pacote e a instalação foram testados num container Debian 12 (aarch64); ainda não num desktop real.

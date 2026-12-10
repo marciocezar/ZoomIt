@@ -20,6 +20,7 @@ pub enum Action {
 pub enum Platform {
     Windows,
     MacOs,
+    Linux,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -78,12 +79,18 @@ impl Action {
                 Implemented
             }
             (Action::LiveZoom | Action::Record | Action::RecordRegion, Platform::MacOs) => Planned,
+            // Linux: gravação via ffmpeg (x11grab, somente sessões X11). O Live
+            // Zoom exige um ampliador no compositor e fica planejado.
+            (Action::Record | Action::RecordRegion, Platform::Linux) => Implemented,
+            (Action::LiveZoom, Platform::Linux) => Planned,
         }
     }
 
     pub fn current_platform() -> Platform {
         if cfg!(target_os = "macos") {
             Platform::MacOs
+        } else if cfg!(target_os = "linux") {
+            Platform::Linux
         } else {
             Platform::Windows
         }
@@ -115,5 +122,24 @@ mod tests {
             Action::Record.availability(Platform::MacOs),
             Availability::Planned
         );
+        assert_eq!(
+            Action::LiveZoom.availability(Platform::Linux),
+            Availability::Planned
+        );
+    }
+
+    #[test]
+    fn linux_core_features_are_available() {
+        for a in [
+            Action::Zoom,
+            Action::Draw,
+            Action::Timer,
+            Action::Snip,
+            Action::SnipSave,
+            Action::Record,
+            Action::RecordRegion,
+        ] {
+            assert_eq!(a.availability(Platform::Linux), Availability::Implemented);
+        }
     }
 }
