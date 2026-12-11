@@ -149,10 +149,26 @@ def mac_identity():
         return os.environ["SIGN_IDENTITY"]
     r = subprocess.run(["security", "find-identity", "-v", "-p", "codesigning"],
                        text=True, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
-    for line in r.stdout.splitlines():
-        if '"Apple Development:' in line or '"Developer ID Application:' in line:
-            return line.split()[1]
+    # Só "Developer ID Application" + notarização passa no Gatekeeper de outros
+    # Macs; "Apple Development" é para uso local e o DMG baixado é bloqueado
+    # ("a Apple não pôde verificar se está livre de malware").
+    for kind in ('"Developer ID Application:', '"Apple Development:'):
+        for line in r.stdout.splitlines():
+            if kind in line:
+                return line.split()[1]
     return "-"
+
+
+def warn_gatekeeper(identity):
+    lines = subprocess.run(["security", "find-identity", "-v", "-p", "codesigning"],
+                           text=True, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL).stdout
+    devid = any(identity in l and '"Developer ID Application:' in l for l in lines.splitlines())
+    if devid and os.environ.get("NOTARY_PROFILE"):
+        return
+    print("! AVISO: o DMG não será notarizado (requer certificado Developer ID e NOTARY_PROFILE).\n"
+          "  Em outros Macs o Gatekeeper vai bloquear com a mensagem de \"malware\";\n"
+          "  o usuário terá de usar Ajustes > Privacidade e Segurança > \"Abrir mesmo assim\".",
+          flush=True)
 
 
 def docker_ready():
@@ -181,7 +197,9 @@ def build_packages(version, with_linux):
              "scripts/release/package-windows.ps1", "-Version", version])
         out.append(("XoomIt-%s-windows-x86_64.zip" % version, "XoomIt-windows-x86_64.zip"))
     elif host == "Darwin":
-        env = dict(os.environ, SIGN_IDENTITY=mac_identity())
+        ident = mac_identity()
+        warn_gatekeeper(ident)
+        env = dict(os.environ, SIGN_IDENTITY=ident)
         run(["sh", "scripts/release/package-macos.sh", version], env=env)
         out.append(("XoomIt-%s-macos-arm64.dmg" % version, "XoomIt-macos-arm64.dmg"))
     elif host == "Linux":
