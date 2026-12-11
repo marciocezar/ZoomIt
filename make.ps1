@@ -15,7 +15,7 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 Set-Location $PSScriptRoot
-$Version = '0.1.0'
+$Version = '0.2.0'
 
 function Invoke-Step([string]$exe, [string[]]$argv) {
     & $exe @argv

@@ -4,8 +4,8 @@
 1 24 "xoomit.manifest"
 
 1 VERSIONINFO
-FILEVERSION 0,1,0,0
-PRODUCTVERSION 0,1,0,0
+FILEVERSION 0,2,0,0
+PRODUCTVERSION 0,2,0,0
 FILEOS 0x40004
 FILETYPE 0x1
 BEGIN
@@ -15,11 +15,11 @@ BEGIN
     BEGIN
       VALUE "CompanyName", "XoomIt (projeto pessoal)"
       VALUE "FileDescription", "XoomIt - zoom, anotacao e captura de tela"
-      VALUE "FileVersion", "0.1.0"
+      VALUE "FileVersion", "0.2.0"
       VALUE "InternalName", "xoomit"
       VALUE "OriginalFilename", "xoomit.exe"
       VALUE "ProductName", "XoomIt"
-      VALUE "ProductVersion", "0.1.0"
+      VALUE "ProductVersion", "0.2.0"
       VALUE "LegalCopyright", "Implementacao independente. Nao afiliado a Microsoft/Sysinternals."
     END
   END

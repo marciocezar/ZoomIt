@@ -6,7 +6,7 @@
 set -eu
 [ "$(uname -s)" = Linux ] || { echo 'install-linux exige Linux.'; exit 1; }
 cd "$(dirname "$0")/../.."
-VERSION=0.1.0
+VERSION=0.2.0
 EXTRA=
 for a in "$@"; do
   case "$a" in

@@ -3,7 +3,7 @@
   Gera o pacote Windows: dist\XoomIt-<versão>-windows-x86_64.zip
   Conteúdo: xoomit.exe, install.ps1, uninstall.ps1, README.txt, LICENSE.txt
 #>
-param([string]$Version = '0.1.0')
+param([string]$Version = '0.2.0')
 $ErrorActionPreference = 'Stop'
 $root = Resolve-Path (Join-Path $PSScriptRoot '..\..')
 Set-Location $root

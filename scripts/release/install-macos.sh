@@ -17,7 +17,7 @@ set -eu
 [ "$(uname -s)" = Darwin ] || { echo 'install-macos exige macOS.'; exit 1; }
 cd "$(dirname "$0")/../.."
 
-VERSION=0.1.0
+VERSION=0.2.0
 RESET=0
 for a in "$@"; do
   case "$a" in

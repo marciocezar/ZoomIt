@@ -7,7 +7,7 @@
 #                   envia para notarização e grampeia (exige Developer ID)
 #   NO_DMG=1        não gera o .dmg
 set -eu
-VERSION=${1:-0.1.0}
+VERSION=${1:-0.2.0}
 [ "$(uname -s)" = Darwin ] || { echo 'package-macos exige macOS.'; exit 1; }
 cd "$(dirname "$0")/../.."
 ROOT=$(pwd)

@@ -1,0 +1,32 @@
+{
+  "XoomIt-linux-aarch64.tar.gz": {
+    "date": "2026-12-11",
+    "sha256": "e7f2ec9d5758e121206307082d2f47940b83daabba90b9533a23c40d1df9629d",
+    "size": 2157571,
+    "version": "0.2.0"
+  },
+  "XoomIt-linux-x86_64.tar.gz": {
+    "date": "2026-12-11",
+    "sha256": "ad2aadcef565fd0b21a7ed11179e3b22ae08b8bfc21939863568d0fd42e8d56f",
+    "size": 2254466,
+    "version": "0.2.0"
+  },
+  "XoomIt-macos-arm64.dmg": {
+    "date": "2026-12-11",
+    "sha256": "cd129e921a823e7c5f470e2bbc9b1361736e4e341977fccd1eda8bcdf5f19db0",
+    "size": 1115986,
+    "version": "0.2.0"
+  },
+  "xoomit_amd64.deb": {
+    "date": "2026-12-11",
+    "sha256": "88f312ab84ff2964190c6c015377ba9a66021a61eacb89b8fa8f6017e6c5b85f",
+    "size": 1645424,
+    "version": "0.2.0"
+  },
+  "xoomit_arm64.deb": {
+    "date": "2026-12-11",
+    "sha256": "8d0a221824eaa0fc13223ccea6674d46d2404b0a658b2e969f7fc4d67c1a94cf",
+    "size": 1484688,
+    "version": "0.2.0"
+  }
+}

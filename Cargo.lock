@@ -1794,7 +1794,7 @@ checksum = "083a6e8d274c0502e7dc9b37f9bc26fdaf666efc9002c38815ea50d19a179aac"
 
 [[package]]
 name = "xoomit"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "arboard",
  "block2",
@@ -1814,7 +1814,7 @@ dependencies = [
 
 [[package]]
 name = "xoomit-core"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "serde",
  "toml",
@@ -1822,7 +1822,7 @@ dependencies = [
 
 [[package]]
 name = "xoomit-render"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "ab_glyph",
  "png",

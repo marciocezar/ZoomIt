@@ -4,6 +4,8 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/); 
 
 ## [Não lançado]
 
+## [0.2.0] — 2026-12-11
+
 ### Adicionado
 
 - **macOS:** Live Zoom (Ctrl+4) via ScreenCaptureKit (`SCStream`), com Ctrl+↑/↓, Esc e Ctrl+2 para congelar e desenhar.

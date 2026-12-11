@@ -8,7 +8,7 @@
 #   NO_DEB=1    não gera o .deb
 #   NO_BUILD=1  usa o binário já compilado em target/release
 set -eu
-VERSION=${1:-0.1.0}
+VERSION=${1:-0.2.0}
 [ "$(uname -s)" = Linux ] || { echo 'package-linux exige um host Linux (ou: make test-linux-docker).'; exit 1; }
 cd "$(dirname "$0")/../.."
 ROOT=$(pwd)

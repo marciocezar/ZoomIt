@@ -9,7 +9,7 @@
 # Alvos que exigem um host específico falham com mensagem clara em vez de
 # fingir sucesso (ex.: `make package-macos` no Windows).
 
-VERSION := 0.1.0
+VERSION := 0.2.0
 ZOOMIT  ?= ZoomIt64.exe   # na raiz do repositório
 
 ifeq ($(OS),Windows_NT)
