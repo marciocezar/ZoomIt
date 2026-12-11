@@ -1,6 +1,6 @@
 # PROGRESS — XoomIt
 
-Última atualização: 2026-12-10 (versão 0.1.0)
+Última atualização: 2026-12-11 (versão 0.1.0)
 
 ## Fases
 
@@ -16,18 +16,17 @@
 | 8. Screenshot | ✅ | Clipboard, PNG, recorte |
 | 9. Timer | ✅ | Testado |
 | 10. Recording | ✅ Windows | MP4 1080p30; sem áudio |
-| 11. macOS backend | 🟡 | Zoom, desenho, recorte, timer, menu bar, hotkeys, clipboard, permissões: **compila, não testado**. Live Zoom e gravação planejados |
-| 11b. Linux backend | 🟡 | Bandeja SNI, atalhos X11, captura (X11/portal), overlay, zoom, desenho, recorte, clipboard, timer, gravação ffmpeg (X11), autostart, `--action` (Wayland). **E2E 27/27 em Xvfb** (container Debian aarch64) + pacotes `.tar.gz`/`.deb`; não testado num desktop real. Live Zoom planejado |
-| 12. Configurações | ✅ Windows / 🟡 macOS | Janela nativa no Windows; TOML no macOS |
-| 13. Testes | ✅ Windows / ⏳ macOS | 57 unitários + E2E 17/17 + performance |
-| 14. Instaladores | ✅ Windows / 🟡 macOS | ZIP + instalador por usuário; script `.app`/DMG pronto, não executado |
+| 11. macOS backend | ✅ | Zoom, Live Zoom (ScreenCaptureKit), desenho, recorte, timer, menu bar, hotkeys, clipboard, permissões: testado num Mac real (2026-12-11). Gravação planejada |
+| 11b. Linux backend | ✅ | Bandeja SNI, atalhos X11, captura (X11/portal), overlay, zoom, desenho, recorte, clipboard, timer, gravação ffmpeg (X11), autostart, `--action` (Wayland). **E2E 27/27 em Xvfb** (container Debian aarch64) + pacotes `.tar.gz`/`.deb`; testado num desktop real (2026-12-11). Live Zoom e gravação no Wayland planejados |
+| 12. Configurações | ✅ | Janela nativa no Windows; TOML no macOS e no Linux |
+| 13. Testes | ✅ | Unitários + E2E Windows 17/17 e Linux 27/27 (Xvfb) + performance; validação manual no Mac e no desktop Linux |
+| 14. Instaladores | ✅ | Windows: ZIP + instalador por usuário · macOS: `make install-macos`, `.app`/ZIP/DMG · Linux: `.tar.gz`/`.deb`, `make install-linux` |
 | 15. Documentação | ✅ | pt-BR completa + 20 diagramas + relatórios |
 | 16. Release | ✅ Windows | `make release` OK; checksums |
 
 ## Pendências
 
-1. **Validar no Mac** (Apple Silicon): [roteiro](docs/testing/Testing.md#roteiro-de-validação-macos-a-executar-em-um-mac).
-1. **Validar num desktop Linux real** (X11 e Wayland, GNOME e KDE): [roteiro](docs/testing/Testing.md#roteiro-de-validação-linux-desktop-real).
+1. Gravação MP4 no macOS e no Wayland; Live Zoom no Linux.
 2. Testar multi-monitor e escalas de DPI diferentes no Windows.
 3. Reduzir a CPU do zoom estático durante o pan (82% de um núcleo).
 4. Reiniciar o Claude Code e usar o MCP do REA para confirmar as hipóteses de [REA_Ghidra_Investigation](reports/REA_Ghidra_Investigation.md).

@@ -1,6 +1,6 @@
 # Setup do ambiente — Linux
 
-> Validado num container Debian 12 (aarch64) com Xvfb (`make test-linux-docker`). Ainda **não** foi executado num desktop Linux real. Registre o resultado em `reports/Linux_Test_Report.md` na primeira execução ([roteiro](../testing/Testing.md#roteiro-de-validação-linux-desktop-real)).
+> Validado num desktop Linux real (2026-12-11) e num container Debian 12 com Xvfb (`make test-linux-docker`). `make setup-linux DEPS=1` foi conferido em Debian, Fedora e Arch.
 
 ## Requisitos
 

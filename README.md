@@ -3,25 +3,25 @@
 Ferramenta **pessoal e nativa** de zoom, anotação, captura, gravação e temporizador para apresentações técnicas, escrita em **Rust**.
 
 - **Windows x86_64:** aplicativo de bandeja, testado.
-- **macOS Apple Silicon:** aplicativo de barra de menus; o zoom já abre num Mac real, o restante ainda não foi validado.
-- **Linux (X11; Wayland via XWayland):** aplicativo de bandeja; testado de ponta a ponta em Xvfb (container Debian), ainda não num desktop real.
+- **macOS Apple Silicon:** aplicativo de barra de menus, testado.
+- **Linux (X11; Wayland via XWayland):** aplicativo de bandeja, testado (desktop e E2E automatizado em Xvfb).
 
 > Implementação independente, inspirada nas funcionalidades documentadas do Sysinternals ZoomIt. **Não** é um produto Microsoft nem uma versão oficial do ZoomIt. Nenhum código, ícone ou recurso do ZoomIt foi copiado. Sem telemetria; nada é enviado para a internet.
 
 | | Windows | macOS | Linux |
 |---|---|---|---|
-| Bandeja / barra de menus | ✅ | 🟡 | 🟡 StatusNotifierItem |
-| Atalhos globais | ✅ | 🟡 | ✅ X11 (Xvfb) · Wayland: `xoomit --action` |
-| Zoom estático (Ctrl+1) | ✅ | 🟡 | ✅ (Xvfb) |
-| Desenho, formas, texto, undo, quadros (Ctrl+2) | ✅ | 🟡 | ✅ caneta/cores/undo (Xvfb) · 🟡 resto |
-| Temporizador (Ctrl+3) | ✅ | 🟡 | 🟡 |
+| Bandeja / barra de menus | ✅ | ✅ | ✅ StatusNotifierItem |
+| Atalhos globais | ✅ | ✅ | ✅ X11 · Wayland: `xoomit --action` |
+| Zoom estático (Ctrl+1) | ✅ | ✅ | ✅ |
+| Desenho, formas, texto, undo, quadros (Ctrl+2) | ✅ | ✅ | ✅ |
+| Temporizador (Ctrl+3) | ✅ | ✅ | ✅ |
 | Live Zoom (Ctrl+4) | ✅ | ✅ ScreenCaptureKit | 🗓️ |
-| Gravação MP4 (Ctrl+5 / Ctrl+Shift+5) | ✅ | 🗓️ | ✅ X11 com ffmpeg (Xvfb) · 🗓️ Wayland |
-| Recorte → clipboard/PNG (Ctrl+6 / Ctrl+Shift+6) | ✅ | 🟡 | ✅ (Xvfb) |
-| Preferências, iniciar com o sistema | ✅ | 🟡 | 🟡 TOML + autostart |
+| Gravação MP4 (Ctrl+5 / Ctrl+Shift+5) | ✅ | 🗓️ | ✅ X11 com ffmpeg · 🗓️ Wayland |
+| Recorte → clipboard/PNG (Ctrl+6 / Ctrl+Shift+6) | ✅ | ✅ | ✅ |
+| Preferências, iniciar com o sistema | ✅ | ✅ TOML | ✅ TOML + autostart |
 | OCR, DemoType, panorama, GIF | 🗓️ | 🗓️ | 🗓️ |
 
-✅ implementado e testado (no Linux: em Xvfb) · 🟡 implementado, **não testado em hardware real** · 🗓️ planejado. Detalhes em [docs/analysis/ZoomIt_Feature_Matrix.md](docs/analysis/ZoomIt_Feature_Matrix.md).
+✅ implementado e testado (Windows, Mac e desktop Linux reais em 2026-12-11; Linux também por E2E automatizado em Xvfb) · 🗓️ planejado. Detalhes em [docs/analysis/ZoomIt_Feature_Matrix.md](docs/analysis/ZoomIt_Feature_Matrix.md).
 
 ## Início rápido (Windows)
 
@@ -33,9 +33,20 @@ make run        # ícone aparece na bandeja; Ctrl+1 para ampliar
 
 Pacote instalável por usuário: `make package-windows` → `dist/XoomIt-0.1.0-windows-x86_64.zip` ([instalação](docs/development/Installation.md)).
 
+## Início rápido (macOS)
+
+```sh
+make setup-macos      # rustfmt, clippy, target aarch64-apple-darwin
+make doctor
+make install-macos    # compila, assina e instala em /Applications (RESET=1 zera a permissão de Gravação de Tela)
+```
+
+Pacote: `make package-macos` → `.app`, ZIP e DMG em `dist/`. Permissões: [Permissões macOS](docs/macos/Permissions.md).
+
 ## Início rápido (Linux)
 
 ```sh
+make setup-linux DEPS=1  # rustfmt/clippy + pacotes do sistema (apt, dnf ou pacman; usa sudo)
 make doctor           # sessão X11/Wayland, ffmpeg, bandeja, fontes
 make install-linux    # compila e instala em ~/.local (AUTOSTART=1 para iniciar com a sessão)
 xoomit --help       # no Wayland: associe `xoomit --action zoom` etc. aos atalhos do ambiente
