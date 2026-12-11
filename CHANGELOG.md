@@ -18,20 +18,20 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/); 
 
 - **Linux (X11; Wayland via XWayland):**
   - app de bandeja StatusNotifierItem (`ksni`), com menu de ações e estado de gravação;
-  - atalhos globais configuráveis (`XGrabKey`, detecção de conflito) e `rustzoom --action <ação>` por socket Unix (atalhos no Wayland, scripts, instância única);
+  - atalhos globais configuráveis (`XGrabKey`, detecção de conflito) e `xoomit --action <ação>` por socket Unix (atalhos no Wayland, scripts, instância única);
   - captura por `GetImage` (X11) ou portal Screenshot (Wayland), multi-monitor (RandR);
   - overlay X11 com zoom, desenho, texto com teclas mortas (pt-BR), recorte e temporizador;
-  - clipboard PNG (`arboard`, recuo `wl-copy`/`xclip`), PNG em `~/Imagens/RustZoom`;
+  - clipboard PNG (`arboard`, recuo `wl-copy`/`xclip`), PNG em `~/Imagens/XoomIt`;
   - gravação MP4 via `ffmpeg -f x11grab` (X11);
-  - iniciar com a sessão (`~/.config/autostart`), configuração em `~/.config/RustZoom`;
-  - `rustzoom --selftest-pixels` (verificação empírica do formato de pixel);
+  - iniciar com a sessão (`~/.config/autostart`), configuração em `~/.config/XoomIt`;
+  - `xoomit --selftest-pixels` (verificação empírica do formato de pixel);
   - `make check-linux`, `smoke-linux`, `test-linux-docker`, `package-linux` (`.tar.gz` + `.deb`), `install-linux`, `uninstall-linux`, `doctor-linux`.
 
 ## [0.1.0] — 2026-12-10
 
 ### Adicionado
 
-- Workspace Rust (`rustzoom-core`, `rustzoom-render`, `rustzoom`), edition 2024.
+- Workspace Rust (`xoomit-core`, `xoomit-render`, `xoomit`), edition 2024.
 - **Windows:**
   - bandeja do sistema;
   - instância única;

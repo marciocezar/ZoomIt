@@ -1,6 +1,6 @@
 # Anotações: modelo e texto
 
-## Modelo de dados (`rustzoom-core::annotation`)
+## Modelo de dados (`xoomit-core::annotation`)
 
 ```rust
 enum Item { Stroke(Stroke), Text(TextItem) }

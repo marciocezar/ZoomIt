@@ -1117,44 +1117,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "cf54715a573b99ac80df0bc206da022bcd442c974952c7b9720069370852e21f"
 
 [[package]]
-name = "rustzoom"
-version = "0.1.0"
-dependencies = [
- "arboard",
- "block2",
- "embed-resource",
- "ksni",
- "libc",
- "objc2",
- "objc2-app-kit",
- "objc2-foundation",
- "png",
- "rustzoom-core",
- "rustzoom-render",
- "windows",
- "x11rb",
- "zbus",
-]
-
-[[package]]
-name = "rustzoom-core"
-version = "0.1.0"
-dependencies = [
- "serde",
- "toml",
-]
-
-[[package]]
-name = "rustzoom-render"
-version = "0.1.0"
-dependencies = [
- "ab_glyph",
- "png",
- "rustzoom-core",
- "tiny-skia",
-]
-
-[[package]]
 name = "scopeguard"
 version = "1.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1829,6 +1791,44 @@ name = "xcursor"
 version = "0.3.12"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "083a6e8d274c0502e7dc9b37f9bc26fdaf666efc9002c38815ea50d19a179aac"
+
+[[package]]
+name = "xoomit"
+version = "0.1.0"
+dependencies = [
+ "arboard",
+ "block2",
+ "embed-resource",
+ "ksni",
+ "libc",
+ "objc2",
+ "objc2-app-kit",
+ "objc2-foundation",
+ "png",
+ "windows",
+ "x11rb",
+ "xoomit-core",
+ "xoomit-render",
+ "zbus",
+]
+
+[[package]]
+name = "xoomit-core"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "toml",
+]
+
+[[package]]
+name = "xoomit-render"
+version = "0.1.0"
+dependencies = [
+ "ab_glyph",
+ "png",
+ "tiny-skia",
+ "xoomit-core",
+]
 
 [[package]]
 name = "zbus"

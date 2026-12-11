@@ -1,4 +1,4 @@
-# PROGRESS — RustZoom
+# PROGRESS — XoomIt
 
 Última atualização: 2026-12-10 (versão 0.1.0)
 
@@ -37,10 +37,10 @@
 
 | Mudança | Reversão |
 |---|---|
-| Projeto movido de `C:\Users\cezar\_code\RustZoom` para a raiz do repositório `C:\_code\ZoomIt` (2026-12-10, a pedido do usuário) | — |
+| Projeto movido de `C:\Users\cezar\_code\XoomIt` para a raiz do repositório `C:\_code\ZoomIt` (2026-12-10, a pedido do usuário) | — |
 | `rustup target add aarch64-apple-darwin` (rust-std para o type-check cruzado) | `rustup target remove aarch64-apple-darwin` |
-| `%APPDATA%\RustZoom\` (settings.toml, rustzoom.log) criado ao rodar o app | Apagar a pasta |
-| Capturas de teste em `Imagens\RustZoom` e gravações em `Vídeos\RustZoom` | Apagar os arquivos `RustZoom_*`, se desejado |
+| `%APPDATA%\XoomIt\` (settings.toml, xoomit.log) criado ao rodar o app | Apagar a pasta |
+| Capturas de teste em `Imagens\XoomIt` e gravações em `Vídeos\XoomIt` | Apagar os arquivos `XoomIt_*`, se desejado |
 
 | JDK 25, Ghidra 12.2 e REA 7.1.0 em `C:\Users\cezar\tools` (autorizado) | Apagar as pastas |
 | `mcpServers.rea` em `~\.claude.json` e skill `reverse-engineer-anything` (autorizado) | Ver [REA.md](docs/reverse-engineering/REA.md#reversão) |

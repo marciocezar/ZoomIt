@@ -8,7 +8,7 @@ make diagrams     # valida o XML e exporta cada .drawio → png/ (CLI do draw.io
 
 Depois de editar um `.drawio`, rode `make diagrams` de novo. `make docs` falha se algum diagrama não tiver PNG.
 
-Cores: azul = núcleo compartilhado (`rustzoom-core`/`rustzoom-render`) · verde = Windows · vermelho = macOS (compila; **não testado em Mac**) · tracejado = planejado · cinza = SO/externo · amarelo = arquivos.
+Cores: azul = núcleo compartilhado (`xoomit-core`/`xoomit-render`) · verde = Windows · vermelho = macOS (compila; **não testado em Mac**) · tracejado = planejado · cinza = SO/externo · amarelo = arquivos.
 
 | # | Diagrama | PNG |
 |---|---|---|

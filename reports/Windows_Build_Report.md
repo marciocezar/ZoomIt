@@ -2,7 +2,7 @@
 
 ## Objetivo
 
-Registrar como o RustZoom 0.1.0 é compilado, verificado e empacotado no Windows x86_64.
+Registrar como o XoomIt 0.1.0 é compilado, verificado e empacotado no Windows x86_64.
 
 ## Ambiente
 
@@ -23,7 +23,7 @@ Registrar como o RustZoom 0.1.0 é compilado, verificado e empacotado no Windows
 | `make lint` (`clippy --workspace --all-targets -D warnings`) | OK, 0 avisos |
 | `make test` | OK: 46 + 11 testes |
 | `make check-macos` | OK (ver [macOS_Build_Report](macOS_Build_Report.md)) |
-| `make package-windows` | OK → `dist/RustZoom-0.1.0-windows-x86_64.zip` |
+| `make package-windows` | OK → `dist/XoomIt-0.1.0-windows-x86_64.zip` |
 | `make checksums` | OK → `dist/SHA256SUMS.txt` |
 | `make reference-info` | OK → `reports/reference/*` (494 imports) |
 | `make build-macos` (no Windows) | Falha intencional: "Este alvo exige um Mac (macOS)" |
@@ -32,7 +32,7 @@ Registrar como o RustZoom 0.1.0 é compilado, verificado e empacotado no Windows
 
 | Item | Valor |
 |---|---|
-| `rustzoom.exe` | 1 329 664 bytes (release: LTO thin, codegen-units 1, strip) |
+| `xoomit.exe` | 1 329 664 bytes (release: LTO thin, codegen-units 1, strip) |
 | Crates no grafo (Windows, dependências normais) | 55 |
 | Recursos embutidos | ícone, manifest (`asInvoker`, PerMonitorV2, Common Controls v6), VERSIONINFO 0.1.0 |
 | Pacote ZIP | ≈613 KB (exe + install.ps1 + uninstall.ps1 + README.txt + LICENSE.txt) |

@@ -1,6 +1,6 @@
 #!/bin/sh
-# Remove a instalação por usuário do RustZoom. --purge apaga também
-# ~/.config/RustZoom (settings.toml e log).
+# Remove a instalação por usuário do XoomIt. --purge apaga também
+# ~/.config/XoomIt (settings.toml e log).
 #
 # Uso: sh scripts/release/uninstall-linux.sh [--purge]
 set -eu

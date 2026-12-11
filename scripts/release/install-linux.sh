@@ -1,5 +1,5 @@
 #!/bin/sh
-# Compila (release), monta o pacote e instala o RustZoom para o usuário atual
+# Compila (release), monta o pacote e instala o XoomIt para o usuário atual
 # em ~/.local (sem sudo), encerrando a versão anterior antes.
 #
 # Uso: sh scripts/release/install-linux.sh [versão] [--autostart]
@@ -16,4 +16,4 @@ for a in "$@"; do
   esac
 done
 NO_DEB=1 sh scripts/release/package-linux.sh "$VERSION"
-sh "dist/RustZoom-$VERSION-linux-$(uname -m)/install.sh" $EXTRA
+sh "dist/XoomIt-$VERSION-linux-$(uname -m)/install.sh" $EXTRA

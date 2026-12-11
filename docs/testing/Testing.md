@@ -2,14 +2,14 @@
 
 | Camada | Onde | Como rodar | Host |
 |---|---|---|---|
-| Unitários do núcleo (46) | `crates/rustzoom-core/src/*` (`#[cfg(test)]`) | `make test` | qualquer |
-| Unitários de render (11) | `crates/rustzoom-render/src/lib.rs` | `make test` | qualquer |
+| Unitários do núcleo (46) | `crates/xoomit-core/src/*` (`#[cfg(test)]`) | `make test` | qualquer |
+| Unitários de render (11) | `crates/xoomit-render/src/lib.rs` | `make test` | qualquer |
 | Lint / tipos | clippy `-D warnings` | `make lint`, `make check-macos` | qualquer |
 | E2E Windows | `scripts/test/windows-smoke.ps1` | `make smoke-windows` | Windows, sessão interativa |
 | Desempenho Windows | `scripts/test/windows-perf.ps1` | `powershell -File scripts/test/windows-perf.ps1` | Windows, sessão interativa |
-| Verificação de vídeo | `apps/rustzoom/examples/mp4_frame.rs` | `cargo run --release -p rustzoom --example mp4_frame -- <mp4> <seg> <png>` | Windows |
+| Verificação de vídeo | `apps/xoomit/examples/mp4_frame.rs` | `cargo run --release -p xoomit --example mp4_frame -- <mp4> <seg> <png>` | Windows |
 | macOS | roteiro manual abaixo | — | **Mac real (pendente)** |
-| Unitários Linux (pixels, keysyms, IPC, portal, gravação, bandeja) | `apps/rustzoom/src/linux/*` | `make test` (pixels/keysyms rodam em qualquer host) | qualquer |
+| Unitários Linux (pixels, keysyms, IPC, portal, gravação, bandeja) | `apps/xoomit/src/linux/*` | `make test` (pixels/keysyms rodam em qualquer host) | qualquer |
 | Tipos Linux (cruzado) | clippy `-D warnings` | `make check-linux` | qualquer |
 | E2E Linux | `scripts/test/linux-smoke.sh` (Xvfb + xdotool + ImageMagick) | `make smoke-linux` (Linux) ou `make test-linux-docker` (qualquer host com Docker) | Linux / container |
 
@@ -37,9 +37,9 @@ O script inicia o app, injeta teclado e mouse com `SendInput` e verifica 17 iten
 Sobe um Xvfb próprio (`:97`), pinta um fundo conhecido (`#3366CC` com um quadrado amarelo), inicia o app com HOME, configuração e socket isolados e verifica 27 itens:
 
 - `--selftest-pixels`: R/G/B/branco via `PutImage` → `GetImage`;
-- instância única, socket e `~/.config/RustZoom/settings.toml`;
+- instância única, socket e `~/.config/XoomIt/settings.toml`;
 - Ctrl+2 por atalho global: traço vermelho `#E61E1E` e verde `#14AA28` **na tela**, fundo intacto (sem troca R↔B), Ctrl+S (PNG com as mesmas cores), Ctrl+Z e Esc;
-- `rustzoom --action snip`: recorte 200×100 no clipboard como `image/png`, com a cor certa;
+- `xoomit --action snip`: recorte 200×100 no clipboard como `image/png`, com a cor certa;
 - Ctrl+1 + roda: o quadrado amarelo do centro passa a cobrir (680,360);
 - Ctrl+3 (temporizador);
 - Ctrl+5 e Ctrl+Shift+5 com ffmpeg: MP4 H.264 1280×720 e 400×200;
@@ -50,12 +50,12 @@ Sobe um Xvfb próprio (`:97`), pinta um fundo conhecido (`#3366CC` com um quadra
 ## Roteiro de validação Linux (desktop real)
 
 1. `make doctor && make test && make install-linux`.
-2. `rustzoom --selftest-pixels` → `resultado: OK`.
+2. `xoomit --selftest-pixels` → `resultado: OK`.
 3. **X11** (Xfce, Cinnamon, KDE em X11): ícone na bandeja; Ctrl+1/2/3/5/6 funcionam com qualquer janela em foco; o menu do ícone abre cada ação.
 4. Desenho completo: Shift (linha), Ctrl (retângulo), Tab (elipse), Ctrl+Shift (seta), marca-texto, T com acentos (´ ~ ^ ç em ABNT2 e US-Intl), W/K, E, D.
-5. Ctrl+C no zoom → colar no GIMP/LibreOffice; Ctrl+S → `~/Imagens/RustZoom`.
+5. Ctrl+C no zoom → colar no GIMP/LibreOffice; Ctrl+S → `~/Imagens/XoomIt`.
 6. Dois monitores (escalas diferentes): zoom e recorte no monitor do cursor.
-7. **Wayland** (GNOME e KDE): atalhos personalizados com `rustzoom --action ...`; captura pelo portal (permissão na 1.ª vez); overlay em tela cheia com foco; clipboard; gravação deve avisar que exige X11.
+7. **Wayland** (GNOME e KDE): atalhos personalizados com `xoomit --action ...`; captura pelo portal (permissão na 1.ª vez); overlay em tela cheia com foco; clipboard; gravação deve avisar que exige X11.
 8. GNOME sem a extensão AppIndicator: notificação "Bandeja indisponível" e o app continua por `--action`.
 9. Iniciar com a sessão (menu) → reiniciar a sessão → o app sobe.
 
@@ -68,7 +68,7 @@ Registre os resultados em `reports/Linux_Test_Report.md`.
 3. Abrir o app: ícone na barra de menus, sem ícone no Dock.
 4. Control+1 → pedido de Gravação de Tela. Conceder, reabrir e testar de novo: zoom 2× nítido em Retina.
 5. Roda/setas, clique+arrastar, Shift/Control/Tab/Control+Shift, cores, T com acentos, ⌘Z, E, W/K.
-6. ⌘C → colar no Preview (Arquivo › Novo da Área de Transferência); ⌘S → PNG em ~/Pictures/RustZoom.
+6. ⌘C → colar no Preview (Arquivo › Novo da Área de Transferência); ⌘S → PNG em ~/Pictures/XoomIt.
 7. Control+6 / Control+Shift+6.
 8. Control+3: Espaço, ↑↓, H, Control+3, Esc; som ao terminar.
 9. Monitor externo com escala diferente: zoom no monitor do cursor.

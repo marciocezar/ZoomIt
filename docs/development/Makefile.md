@@ -19,17 +19,17 @@ O `Makefile` funciona no Windows (GNU Make; as receitas rodam no PowerShell 64-b
 | `check-macos` | ambos | `cargo check` + `clippy -D warnings` para aarch64-apple-darwin (**não** linka nem executa) |
 | `check-linux` | qualquer | `cargo check` + `clippy -D warnings` para `LINUX_TARGET` (padrão x86_64-unknown-linux-gnu; **não** linka nem executa) |
 | `test-linux-docker` | qualquer com Docker | Container Debian: clippy, testes, build, E2E em Xvfb, `.tar.gz`/`.deb` e instalação por usuário |
-| `run` | ambos | `cargo run --release -p rustzoom` |
+| `run` | ambos | `cargo run --release -p xoomit` |
 | `test` | ambos | `cargo test --workspace` |
 | `smoke-windows` | Windows | Teste E2E (move o mouse e o teclado) |
 | `smoke-linux` | Linux | E2E num Xvfb próprio (`scripts/test/linux-smoke.sh`); não toca na sua sessão |
-| `selftest-linux` | Linux | `rustzoom --selftest-pixels`: confere R/G/B no servidor X atual |
+| `selftest-linux` | Linux | `xoomit --selftest-pixels`: confere R/G/B no servidor X atual |
 | `lint` | ambos | `cargo clippy --workspace --all-targets -- -D warnings` |
 | `fmt` / `fmt-check` | ambos | rustfmt |
 | `package-windows` | Windows | ZIP com exe e instalador por usuário |
 | `package-macos` | macOS | `.app` + `.icns` + codesign + ZIP + DMG (+ notarização opcional) |
-| `package-linux` | Linux | `dist/RustZoom-<v>-linux-<arch>.tar.gz` (binário, .desktop, ícones, install.sh) e `.deb` se houver `dpkg-deb` |
-| `install-linux` / `uninstall-linux` | Linux | Instala em `~/.local` (sem sudo; `AUTOSTART=1`) / remove (`PURGE=1` apaga `~/.config/RustZoom`) |
+| `package-linux` | Linux | `dist/XoomIt-<v>-linux-<arch>.tar.gz` (binário, .desktop, ícones, install.sh) e `.deb` se houver `dpkg-deb` |
+| `install-linux` / `uninstall-linux` | Linux | Instala em `~/.local` (sem sudo; `AUTOSTART=1`) / remove (`PURGE=1` apaga `~/.config/XoomIt`) |
 | `release` | ambos | fmt-check + lint + test + package do host + checksums |
 | `checksums` | ambos | `dist/SHA256SUMS.txt` |
 | `docs` | ambos | `cargo doc` + verificação de links e PNGs (`scripts/build/check_docs.py`) |

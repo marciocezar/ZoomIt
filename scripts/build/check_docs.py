@@ -1,4 +1,4 @@
-"""Verifica a documentação Markdown do RustZoom.
+"""Verifica a documentação Markdown do XoomIt.
 
 - Todo link relativo `[texto](caminho)` precisa apontar para um arquivo existente.
 - Todo diagrama `diagrams/drawio/*.drawio` precisa ter o PNG exportado.

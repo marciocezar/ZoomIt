@@ -1,6 +1,6 @@
 # Backend Linux — APIs, decisões e limitações
 
-Código: [`apps/rustzoom/src/linux/`](../../apps/rustzoom/src/linux/). Como no Windows e no macOS, toda a lógica de zoom, desenho, recorte e temporizador vem de `rustzoom-core` e `rustzoom-render`; o backend só faz a ponte com o sistema.
+Código: [`apps/xoomit/src/linux/`](../../apps/xoomit/src/linux/). Como no Windows e no macOS, toda a lógica de zoom, desenho, recorte e temporizador vem de `xoomit-core` e `xoomit-render`; o backend só faz a ponte com o sistema.
 
 ## Peças
 
@@ -15,9 +15,9 @@ Código: [`apps/rustzoom/src/linux/`](../../apps/rustzoom/src/linux/). Como no W
 | Clipboard | `clipboard.rs` | PNG via `arboard` (X11 e `wlr-data-control`); recuo `wl-copy`/`xclip` | `arboard` |
 | Gravação | `recorder.rs` | `ffmpeg -f x11grab … libx264`, parada com `q` no stdin | (processo externo) |
 | Avisos | `portal.rs` | `org.freedesktop.Notifications` | `zbus` |
-| Controle externo | `ipc.rs` | socket Unix `$XDG_RUNTIME_DIR/rustzoom.sock` (0600); `rustzoom --action …` | — |
-| Início com a sessão | `mod.rs` | `~/.config/autostart/rustzoom.desktop` | — |
-| Configuração | núcleo | `$XDG_CONFIG_HOME/RustZoom/settings.toml` (padrão `~/.config/RustZoom`) | — |
+| Controle externo | `ipc.rs` | socket Unix `$XDG_RUNTIME_DIR/xoomit.sock` (0600); `xoomit --action …` | — |
+| Início com a sessão | `mod.rs` | `~/.config/autostart/xoomit.desktop` | — |
+| Configuração | núcleo | `$XDG_CONFIG_HOME/XoomIt/settings.toml` (padrão `~/.config/XoomIt`) | — |
 
 Todas as dependências são Rust puro: não há `libX11`, `libxcb`, `libdbus` nem GTK para instalar, e o binário compila com `cargo check --target x86_64-unknown-linux-gnu` em qualquer host. Elas só entram no build com `cfg(target_os = "linux")`.
 
@@ -33,7 +33,7 @@ O renderizador guarda **BGRA** pré-multiplicado. No Xorg/XWayland típico, o vi
 
 `pixels.rs` lê o layout real do servidor (`pixmap_formats`, máscaras do visual e `image_byte_order`) e converte qualquer outro layout de 32 bpp: servidor big-endian, máscaras RGB invertidas etc. Layouts de 16 bpp são recusados com uma mensagem clara. Há testes unitários com um pixel vermelho para cada variante, que também rodam no Windows e no macOS.
 
-Verificação empírica no servidor real: `rustzoom --selftest-pixels` (ou `make selftest-linux`) desenha faixas vermelha/verde/azul/branca numa janela com `PutImage`, lê de volta com `GetImage` e compara os canais. Num container Debian com Xvfb a saída foi:
+Verificação empírica no servidor real: `xoomit --selftest-pixels` (ou `make selftest-linux`) desenha faixas vermelha/verde/azul/branca numa janela com `PutImage`, lê de volta com `GetImage` e compara os canais. Num container Debian com Xvfb a saída foi:
 
 ```text
 layout: 32 bpp, R=0xff0000 G=0x00ff00 B=0x0000ff, LSBFirst (BGRX nativo)
@@ -48,7 +48,7 @@ O E2E (`scripts/test/linux-smoke.sh`) também confere as cores **na tela e nos a
 
 | | X11 (Xorg) | Wayland (GNOME, KDE, Sway, Hyprland… via XWayland) |
 |---|---|---|
-| Atalhos globais | ✅ `GrabKey` | ⚠️ `GrabKey` só funciona com uma janela X11 em foco. **Use os atalhos do ambiente** chamando `rustzoom --action zoom` etc. |
+| Atalhos globais | ✅ `GrabKey` | ⚠️ `GrabKey` só funciona com uma janela X11 em foco. **Use os atalhos do ambiente** chamando `xoomit --action zoom` etc. |
 | Captura | ✅ `GetImage` (imediato) | ✅ portal Screenshot (pode pedir permissão na 1.ª vez; ~100–500 ms). Escala HiDPI compensada (`crop_scaled`) |
 | Overlay | ✅ override-redirect + `GrabKeyboard/GrabPointer` | ✅ janela normal com `_NET_WM_STATE_FULLSCREEN`+`ABOVE`; o compositor dá o foco |
 | Clipboard | ✅ | ✅ (`wlr-data-control` ou seleção do XWayland, sincronizada pelo compositor) |
@@ -56,7 +56,7 @@ O E2E (`scripts/test/linux-smoke.sh`) também confere as cores **na tela e nos a
 | Gravação | ✅ ffmpeg x11grab | 🗓️ x11grab não vê janelas Wayland; planejado: portal ScreenCast + PipeWire |
 | Live Zoom | 🗓️ | 🗓️ |
 
-Exemplo (GNOME): Configurações → Teclado → Atalhos personalizados → nome "RustZoom zoom", comando `rustzoom --action zoom`, atalho Ctrl+1. Ações: `zoom`, `draw`, `timer`, `snip`, `snip-save`, `record`, `record-region`, `show-timer`, `reload`, `quit` (`rustzoom --help`).
+Exemplo (GNOME): Configurações → Teclado → Atalhos personalizados → nome "XoomIt zoom", comando `xoomit --action zoom`, atalho Ctrl+1. Ações: `zoom`, `draw`, `timer`, `snip`, `snip-save`, `record`, `record-region`, `show-timer`, `reload`, `quit` (`xoomit --help`).
 
 Atalhos globais pelo portal `GlobalShortcuts`, que existe no KDE 6 e no GNOME 48+, estão planejados. Assim o usuário não precisaria configurar os atalhos à mão.
 

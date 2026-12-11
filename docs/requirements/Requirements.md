@@ -1,4 +1,4 @@
-# Requisitos — RustZoom 0.1.0
+# Requisitos — XoomIt 0.1.0
 
 Rastreabilidade: cada requisito aponta para o estado real em [ZoomIt_Feature_Matrix](../analysis/ZoomIt_Feature_Matrix.md).
 

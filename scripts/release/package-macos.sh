@@ -1,5 +1,5 @@
 #!/bin/sh
-# Gera dist/RustZoom.app, dist/RustZoom-<versão>-macos-arm64.zip e (opcional) .dmg
+# Gera dist/XoomIt.app, dist/XoomIt-<versão>-macos-arm64.zip e (opcional) .dmg
 #
 # Variáveis de ambiente:
 #   SIGN_IDENTITY   identidade do codesign (padrão "-": assinatura ad hoc local)
@@ -13,31 +13,31 @@ cd "$(dirname "$0")/../.."
 ROOT=$(pwd)
 TARGET=aarch64-apple-darwin
 
-echo "> cargo build --release -p rustzoom --target $TARGET"
-cargo build --release -p rustzoom --target "$TARGET"
+echo "> cargo build --release -p xoomit --target $TARGET"
+cargo build --release -p xoomit --target "$TARGET"
 
-APP="$ROOT/dist/RustZoom.app"
+APP="$ROOT/dist/XoomIt.app"
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
-cp "target/$TARGET/release/rustzoom" "$APP/Contents/MacOS/rustzoom"
+cp "target/$TARGET/release/xoomit" "$APP/Contents/MacOS/xoomit"
 sed "s/@VERSION@/$VERSION/g" installers/macos/Info.plist > "$APP/Contents/Info.plist"
 plutil -lint "$APP/Contents/Info.plist"
 
 # Ícone .icns a partir dos PNGs originais de assets/icons.
-ICONSET="$ROOT/dist/RustZoom.iconset"
+ICONSET="$ROOT/dist/XoomIt.iconset"
 rm -rf "$ICONSET"; mkdir -p "$ICONSET"
 I=assets/icons
-cp $I/rustzoom_16.png   "$ICONSET/icon_16x16.png"
-cp $I/rustzoom_32.png   "$ICONSET/icon_16x16@2x.png"
-cp $I/rustzoom_32.png   "$ICONSET/icon_32x32.png"
-cp $I/rustzoom_64.png   "$ICONSET/icon_32x32@2x.png"
-cp $I/rustzoom_128.png  "$ICONSET/icon_128x128.png"
-cp $I/rustzoom_256.png  "$ICONSET/icon_128x128@2x.png"
-cp $I/rustzoom_256.png  "$ICONSET/icon_256x256.png"
-cp $I/rustzoom_512.png  "$ICONSET/icon_256x256@2x.png"
-cp $I/rustzoom_512.png  "$ICONSET/icon_512x512.png"
-cp $I/rustzoom_1024.png "$ICONSET/icon_512x512@2x.png"
-iconutil -c icns "$ICONSET" -o "$APP/Contents/Resources/RustZoom.icns"
+cp $I/xoomit_16.png   "$ICONSET/icon_16x16.png"
+cp $I/xoomit_32.png   "$ICONSET/icon_16x16@2x.png"
+cp $I/xoomit_32.png   "$ICONSET/icon_32x32.png"
+cp $I/xoomit_64.png   "$ICONSET/icon_32x32@2x.png"
+cp $I/xoomit_128.png  "$ICONSET/icon_128x128.png"
+cp $I/xoomit_256.png  "$ICONSET/icon_128x128@2x.png"
+cp $I/xoomit_256.png  "$ICONSET/icon_256x256.png"
+cp $I/xoomit_512.png  "$ICONSET/icon_256x256@2x.png"
+cp $I/xoomit_512.png  "$ICONSET/icon_512x512.png"
+cp $I/xoomit_1024.png "$ICONSET/icon_512x512@2x.png"
+iconutil -c icns "$ICONSET" -o "$APP/Contents/Resources/XoomIt.icns"
 rm -rf "$ICONSET"
 
 IDENTITY=${SIGN_IDENTITY:--}
@@ -52,7 +52,7 @@ else
 fi
 codesign --verify --strict --verbose=2 "$APP"
 
-ZIP="$ROOT/dist/RustZoom-$VERSION-macos-arm64.zip"
+ZIP="$ROOT/dist/XoomIt-$VERSION-macos-arm64.zip"
 rm -f "$ZIP"
 ditto -c -k --keepParent "$APP" "$ZIP"
 
@@ -64,12 +64,12 @@ if [ -n "${NOTARY_PROFILE:-}" ]; then
 fi
 
 if [ "${NO_DMG:-0}" != 1 ]; then
-  DMG="$ROOT/dist/RustZoom-$VERSION-macos-arm64.dmg"
+  DMG="$ROOT/dist/XoomIt-$VERSION-macos-arm64.dmg"
   STAGE="$ROOT/dist/dmg-stage"
   rm -rf "$STAGE" "$DMG"; mkdir -p "$STAGE"
   cp -R "$APP" "$STAGE/"
   ln -s /Applications "$STAGE/Applications"
-  hdiutil create -volname "RustZoom $VERSION" -srcfolder "$STAGE" -ov -format UDZO "$DMG"
+  hdiutil create -volname "XoomIt $VERSION" -srcfolder "$STAGE" -ov -format UDZO "$DMG"
   rm -rf "$STAGE"
   echo "DMG: $DMG"
 fi

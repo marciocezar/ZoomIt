@@ -2,10 +2,10 @@
 
 > Este guia descreve o procedimento esperado. **Ele ainda não foi executado em um Mac**; registre o resultado em `reports/macOS_Build_Report.md` na primeira execução.
 
-Diretório do projeto no Mac: `/Users/marcio/_learn/RustZoom`. Clone o repositório para lá:
+Diretório do projeto no Mac: `/Users/marcio/_learn/XoomIt`. Clone o repositório para lá:
 
 ```sh
-git clone git@github.com:marciocezar/ZoomIt.git /Users/marcio/_learn/RustZoom
+git clone git@github.com:marciocezar/ZoomIt.git /Users/marcio/_learn/XoomIt
 ```
 
 ## Requisitos
@@ -21,22 +21,22 @@ git clone git@github.com:marciocezar/ZoomIt.git /Users/marcio/_learn/RustZoom
 ## Passos
 
 ```sh
-cd /Users/marcio/_learn/RustZoom
+cd /Users/marcio/_learn/XoomIt
 make doctor         # diagnóstico (só leitura)
 make setup-macos    # rustfmt, clippy, target aarch64-apple-darwin
 make test           # núcleo + render (devem passar como no Windows)
 make build-macos
 make run            # roda o binário solto; o Terminal recebe a permissão de Gravação de Tela
-make package-macos  # dist/RustZoom.app (+ .zip e .dmg)
+make package-macos  # dist/XoomIt.app (+ .zip e .dmg)
 ```
 
-Depois de instalar o `RustZoom.app` em `/Applications`, conceda a permissão Gravação de Tela ao **RustZoom** (veja [Permissões](../macos/Permissions.md)).
+Depois de instalar o `XoomIt.app` em `/Applications`, conceda a permissão Gravação de Tela ao **XoomIt** (veja [Permissões](../macos/Permissions.md)).
 
 ## Assinatura: os quatro níveis
 
 | Nível | Como | Uso |
 |---|---|---|
-| Build de desenvolvimento | `cargo run` / `target/.../rustzoom` | Testes rápidos; a permissão de tela vai para o Terminal |
+| Build de desenvolvimento | `cargo run` / `target/.../xoomit` | Testes rápidos; a permissão de tela vai para o Terminal |
 | Assinado localmente (ad hoc) | `make package-macos` (padrão `SIGN_IDENTITY=-`) | Uso pessoal neste Mac |
 | Distribuível | `SIGN_IDENTITY="Developer ID Application: ..." make package-macos` | Outros Macs; exige conta Apple Developer |
 | Notarizado | adicionalmente `NOTARY_PROFILE=<perfil> make package-macos` (`notarytool` + `stapler`) | Abre sem avisos do Gatekeeper |

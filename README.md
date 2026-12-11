@@ -1,4 +1,4 @@
-# RustZoom
+# XoomIt
 
 Ferramenta **pessoal e nativa** de zoom, anotação, captura, gravação e temporizador para apresentações técnicas, escrita em **Rust**.
 
@@ -11,7 +11,7 @@ Ferramenta **pessoal e nativa** de zoom, anotação, captura, gravação e tempo
 | | Windows | macOS | Linux |
 |---|---|---|---|
 | Bandeja / barra de menus | ✅ | 🟡 | 🟡 StatusNotifierItem |
-| Atalhos globais | ✅ | 🟡 | ✅ X11 (Xvfb) · Wayland: `rustzoom --action` |
+| Atalhos globais | ✅ | 🟡 | ✅ X11 (Xvfb) · Wayland: `xoomit --action` |
 | Zoom estático (Ctrl+1) | ✅ | 🟡 | ✅ (Xvfb) |
 | Desenho, formas, texto, undo, quadros (Ctrl+2) | ✅ | 🟡 | ✅ caneta/cores/undo (Xvfb) · 🟡 resto |
 | Temporizador (Ctrl+3) | ✅ | 🟡 | 🟡 |
@@ -31,17 +31,17 @@ make build
 make run        # ícone aparece na bandeja; Ctrl+1 para ampliar
 ```
 
-Pacote instalável por usuário: `make package-windows` → `dist/RustZoom-0.1.0-windows-x86_64.zip` ([instalação](docs/development/Installation.md)).
+Pacote instalável por usuário: `make package-windows` → `dist/XoomIt-0.1.0-windows-x86_64.zip` ([instalação](docs/development/Installation.md)).
 
 ## Início rápido (Linux)
 
 ```sh
 make doctor           # sessão X11/Wayland, ffmpeg, bandeja, fontes
 make install-linux    # compila e instala em ~/.local (AUTOSTART=1 para iniciar com a sessão)
-rustzoom --help       # no Wayland: associe `rustzoom --action zoom` etc. aos atalhos do ambiente
+xoomit --help       # no Wayland: associe `xoomit --action zoom` etc. aos atalhos do ambiente
 ```
 
-Pacotes: `make package-linux` → `dist/RustZoom-0.1.0-linux-<arch>.tar.gz` e `.deb`. Sem Linux à mão: `make test-linux-docker` roda clippy, testes, E2E em Xvfb e os pacotes num container. Detalhes e limitações (Wayland, Live Zoom): [Linux_APIs](docs/linux/Linux_APIs.md).
+Pacotes: `make package-linux` → `dist/XoomIt-0.1.0-linux-<arch>.tar.gz` e `.deb`. Sem Linux à mão: `make test-linux-docker` roda clippy, testes, E2E em Xvfb e os pacotes num container. Detalhes e limitações (Wayland, Live Zoom): [Linux_APIs](docs/linux/Linux_APIs.md).
 
 ## Números medidos (Windows 11, 1920×1080)
 
@@ -50,9 +50,9 @@ Executável de 1,3 MB · início em 207 ms · **0 ms de CPU** e 4 MB de memória
 ## Estrutura
 
 ```text
-crates/rustzoom-core     lógica portátil: sessão, zoom, anotações, timer, atalhos, preferências
-crates/rustzoom-render   composição de pixels (tiny-skia), texto (ab_glyph), ícone, PNG
-apps/rustzoom            binário: src/win (Win32/COM/Media Foundation), src/mac (AppKit/SCK), src/linux (X11/SNI/portais)
+crates/xoomit-core     lógica portátil: sessão, zoom, anotações, timer, atalhos, preferências
+crates/xoomit-render   composição de pixels (tiny-skia), texto (ab_glyph), ícone, PNG
+apps/xoomit            binário: src/win (Win32/COM/Media Foundation), src/mac (AppKit/SCK), src/linux (X11/SNI/portais)
 installers/              instalador Windows por usuário; Info.plist do macOS; .desktop e install.sh do Linux
 scripts/                 setup, análise, build, testes, release
 docs/                    documentação (pt-BR)
@@ -64,7 +64,7 @@ reports/                 relatórios com evidências
 
 | Para… | Leia |
 |---|---|
-| Usar | [Guia do usuário](docs/user-guide/RustZoom_User_Guide.md) · [Atalhos](docs/user-guide/RustZoom_Shortcuts.md) |
+| Usar | [Guia do usuário](docs/user-guide/XoomIt_User_Guide.md) · [Atalhos](docs/user-guide/XoomIt_Shortcuts.md) |
 | Entender a arquitetura | [Arquitetura](docs/architecture/Software_Architecture.md) · [Guia do código Rust](docs/architecture/Rust_Code_Guide.md) · [Fundamentos](docs/architecture/Fundamentos_Sistemas.md) |
 | APIs de cada SO | [Windows](docs/windows/Windows_APIs.md) · [macOS](docs/macos/macOS_APIs.md) · [Permissões macOS](docs/macos/Permissions.md) · [Linux](docs/linux/Linux_APIs.md) |
 | Cada funcionalidade | [docs/features/](docs/features/Zoom.md) |

@@ -24,7 +24,7 @@ function Stop-NeedMac { throw "O alvo '$Target' exige um Mac (macOS). Host atual
 
 switch ($Target) {
     'help' {
-        Write-Host "RustZoom $Version - wrapper PowerShell (host: windows)"
+        Write-Host "XoomIt $Version - wrapper PowerShell (host: windows)"
         Write-Host 'doctor | doctor-windows | setup-windows | reference-info | rea-check | ghidra-check'
         Write-Host 'build | build-windows | check-macos | run | test | smoke-windows | lint | fmt | fmt-check'
         Write-Host 'package-windows | release | checksums | docs | diagrams | icons | clean'
@@ -38,10 +38,10 @@ switch ($Target) {
     'build' { Invoke-Step cargo @('build', '--release', '--workspace') }
     'build-windows' { Invoke-Step cargo @('build', '--release', '--workspace', '--target', 'x86_64-pc-windows-msvc') }
     'check-macos' {
-        Invoke-Step cargo @('check', '-p', 'rustzoom', '--target', 'aarch64-apple-darwin')
-        Invoke-Step cargo @('clippy', '-p', 'rustzoom', '--target', 'aarch64-apple-darwin', '--', '-D', 'warnings')
+        Invoke-Step cargo @('check', '-p', 'xoomit', '--target', 'aarch64-apple-darwin')
+        Invoke-Step cargo @('clippy', '-p', 'xoomit', '--target', 'aarch64-apple-darwin', '--', '-D', 'warnings')
     }
-    'run' { Invoke-Step cargo @('run', '--release', '-p', 'rustzoom') }
+    'run' { Invoke-Step cargo @('run', '--release', '-p', 'xoomit') }
     'test' { Invoke-Step cargo @('test', '--workspace') }
     'smoke-windows' { Invoke-Script scripts/test/windows-smoke.ps1 }
     'lint' { Invoke-Step cargo @('clippy', '--workspace', '--all-targets', '--', '-D', 'warnings') }
@@ -57,7 +57,7 @@ switch ($Target) {
         Invoke-Step python @('scripts/build/check_docs.py')
     }
     'diagrams' { Invoke-Script scripts/build/export-diagrams.ps1 }
-    'icons' { Invoke-Step cargo @('run', '--release', '-p', 'rustzoom-render', '--example', 'make_icons') }
+    'icons' { Invoke-Step cargo @('run', '--release', '-p', 'xoomit-render', '--example', 'make_icons') }
     'clean' {
         Invoke-Step cargo @('clean')
         if (Test-Path dist) { Remove-Item -Recurse -Force dist }

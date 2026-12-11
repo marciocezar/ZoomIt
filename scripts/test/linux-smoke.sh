@@ -3,7 +3,7 @@
 # sessão gráfica do usuário. Usa xdotool para teclado/mouse e ImageMagick
 # para conferir as CORES do que aparece na tela e do que é salvo/copiado.
 #
-# Uso:  sh scripts/test/linux-smoke.sh [caminho/do/rustzoom]
+# Uso:  sh scripts/test/linux-smoke.sh [caminho/do/xoomit]
 # Requer: Xvfb xdotool xclip imagemagick dbus (dbus-run-session)
 #
 # Cores esperadas = paleta do núcleo: R = vermelho #E61E1E, G = verde #14AA28.
@@ -11,7 +11,7 @@
 # fundo #3366CC como #CC6633.
 set -eu
 
-BIN=$(cd "$(dirname "${1:-target/debug/rustzoom}")" && pwd)/$(basename "${1:-target/debug/rustzoom}")
+BIN=$(cd "$(dirname "${1:-target/debug/xoomit}")" && pwd)/$(basename "${1:-target/debug/xoomit}")
 WORK=$(mktemp -d)
 DISP=:${SMOKE_DISPLAY:-97}
 PASS=0
@@ -65,9 +65,9 @@ dbus-run-session -- "$BIN" >"$WORK/stdout.txt" 2>&1 &
 APP=$!
 sleep 2
 check "processo em execução" "kill -0 $APP"
-check "socket de controle criado" "[ -S '$XDG_RUNTIME_DIR/rustzoom.sock' ]"
+check "socket de controle criado" "[ -S '$XDG_RUNTIME_DIR/xoomit.sock' ]"
 check "segunda instância recusada" "! '$BIN' >/dev/null 2>&1"
-check "settings.toml criado em ~/.config/RustZoom" "[ -f '$XDG_CONFIG_HOME/RustZoom/settings.toml' ]"
+check "settings.toml criado em ~/.config/XoomIt" "[ -f '$XDG_CONFIG_HOME/XoomIt/settings.toml' ]"
 
 echo "== 3. Ctrl+2 (atalho global X11): desenhar em vermelho e salvar"
 xdotool key ctrl+2
@@ -86,7 +86,7 @@ shot "$WORK/draw2.png"
 check "traço verde (tecla G) ($(pixel "$WORK/draw2.png" 200 200))" "[ '$(pixel "$WORK/draw2.png" 200 200)' = '$GREEN' ]"
 xdotool key ctrl+s
 sleep 1
-SAVED=$(ls "$HOME"/Pictures/RustZoom/*.png 2>/dev/null | head -1 || true)
+SAVED=$(ls "$HOME"/Pictures/XoomIt/*.png 2>/dev/null | head -1 || true)
 check "Ctrl+S salvou PNG" "[ -n '$SAVED' ]"
 if [ -n "$SAVED" ]; then
     check "PNG salvo: vermelho ($(pixel "$SAVED" 250 100))" "[ '$(pixel "$SAVED" 250 100)' = '$RED' ]"
@@ -101,7 +101,7 @@ sleep 0.5
 shot "$WORK/after.png"
 check "Esc fechou o overlay" "[ '$(pixel "$WORK/after.png" 250 100)' = '$BG' ]"
 
-echo "== 4. rustzoom --action snip: recorte para o clipboard"
+echo "== 4. xoomit --action snip: recorte para o clipboard"
 "$BIN" --action snip
 sleep 1
 xdotool mousemove 50 50 mousedown 1 mousemove 150 100 mousemove 250 150 mouseup 1
@@ -140,7 +140,7 @@ if command -v ffmpeg >/dev/null && command -v ffprobe >/dev/null; then
     sleep 3
     xdotool key ctrl+5
     sleep 4
-    REC=$(ls "$HOME"/Videos/RustZoom/*.mp4 2>/dev/null | head -1 || true)
+    REC=$(ls "$HOME"/Videos/XoomIt/*.mp4 2>/dev/null | head -1 || true)
     check "MP4 da tela gravado" "[ -n '$REC' ]"
     if [ -n "$REC" ]; then
         DIM=$(ffprobe -v error -select_streams v:0 -show_entries stream=codec_name,width,height -of csv=p=0 "$REC")
@@ -152,7 +152,7 @@ if command -v ffmpeg >/dev/null && command -v ffprobe >/dev/null; then
     sleep 3
     xdotool key ctrl+shift+5
     sleep 4
-    REC2=$(ls -t "$HOME"/Videos/RustZoom/*.mp4 2>/dev/null | head -1 || true)
+    REC2=$(ls -t "$HOME"/Videos/XoomIt/*.mp4 2>/dev/null | head -1 || true)
     if [ -n "$REC2" ] && [ "$REC2" != "$REC" ]; then
         DIM=$(ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of csv=p=0 "$REC2")
         check "MP4 da região 400x200, dimensões pares ($DIM)" "[ '$DIM' = '400,200' ]"
@@ -167,8 +167,8 @@ echo "== 6. encerramento por --action quit"
 "$BIN" --action quit
 sleep 1
 check "processo encerrado" "! kill -0 $APP 2>/dev/null"
-check "socket removido" "[ ! -e '$XDG_RUNTIME_DIR/rustzoom.sock' ]"
-LOG="$XDG_CONFIG_HOME/RustZoom/rustzoom.log"
+check "socket removido" "[ ! -e '$XDG_RUNTIME_DIR/xoomit.sock' ]"
+LOG="$XDG_CONFIG_HOME/XoomIt/xoomit.log"
 check "log sem ERROR" "! grep -q 'ERROR' '$LOG'"
 check "log sem erro X11 assíncrono" "! grep -q 'erro assíncrono' '$LOG'"
 

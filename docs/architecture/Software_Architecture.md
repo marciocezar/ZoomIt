@@ -1,8 +1,8 @@
-# Arquitetura de software — RustZoom 0.1.0
+# Arquitetura de software — XoomIt 0.1.0
 
 ## 1. Contexto
 
-O RustZoom é um utilitário pessoal para apresentações técnicas. Ele amplia a tela, desenha sobre ela, captura imagens, grava vídeo e mostra um temporizador. Roda em segundo plano, na bandeja do Windows ou na barra de menus do macOS, e é acionado por atalhos globais.
+O XoomIt é um utilitário pessoal para apresentações técnicas. Ele amplia a tela, desenha sobre ela, captura imagens, grava vídeo e mostra um temporizador. Roda em segundo plano, na bandeja do Windows ou na barra de menus do macOS, e é acionado por atalhos globais.
 
 É uma **implementação independente** inspirada no comportamento documentado do Sysinternals ZoomIt. Nenhum código, recurso ou ícone do ZoomIt foi copiado. A análise do executável de referência se limitou a metadados públicos (imports, versão, assinatura) para entender quais APIs do sistema resolvem cada problema ([Reference_Analysis](../../reports/Reference_Analysis.md)).
 
@@ -24,7 +24,7 @@ Requisitos completos: [Requirements](../requirements/Requirements.md).
 ## 3. Visão geral
 
 ```text
-┌──────────────────────────── apps/rustzoom (binário) ─────────────────────────────┐
+┌──────────────────────────── apps/xoomit (binário) ─────────────────────────────┐
 │  main.rs ──► win::run()  (cfg windows)        ──► mac::run()  (cfg macos)          │
 │  win/: tray, hotkeys, overlay, capture,          mac/: status item, hotkeys Carbon,│
 │        live_zoom, recorder, clipboard,                 overlay NSWindow, capture   │
@@ -32,7 +32,7 @@ Requisitos completos: [Requirements](../requirements/Requirements.md).
 └───────────────┬──────────────────────────────────────────────┬────────────────────┘
                 │ InputEvent / Response / Request               │ Image BGRA
 ┌───────────────▼───────────────┐              ┌────────────────▼───────────────────┐
-│ crates/rustzoom-core          │              │ crates/rustzoom-render              │
+│ crates/xoomit-core          │              │ crates/xoomit-render              │
 │ geometry · color · zoom       │◄─────────────│ Compositor (tiny-skia)              │
 │ annotation (Canvas, undo)     │   lê estado  │ text (ab_glyph) · icon · PNG        │
 │ session (máquina de estados)  │              │ render_timer                        │
@@ -45,11 +45,11 @@ Diagramas: [C2 containers](../../diagrams/png/02-c2-containers.png), [C3 compone
 
 ### 3.1 Por que três crates (e não sete)
 
-O prompt original sugeria `rustzoom-capture`, `-hotkeys`, `-settings`, `-platform` etc. Pelo princípio KISS, o código foi agrupado pela **dependência de SO**:
+O prompt original sugeria `xoomit-capture`, `-hotkeys`, `-settings`, `-platform` etc. Pelo princípio KISS, o código foi agrupado pela **dependência de SO**:
 
-- `rustzoom-core`: lógica pura, testável em qualquer host. Depende de serde e toml.
-- `rustzoom-render`: pixels. Depende de tiny-skia, ab_glyph e png; também é portável e testável.
-- `rustzoom` (app): tudo que toca o SO, em `win/` e `mac/`, separados por `#[cfg]`.
+- `xoomit-core`: lógica pura, testável em qualquer host. Depende de serde e toml.
+- `xoomit-render`: pixels. Depende de tiny-skia, ab_glyph e png; também é portável e testável.
+- `xoomit` (app): tudo que toca o SO, em `win/` e `mac/`, separados por `#[cfg]`.
 
 Captura, hotkeys e clipboard são finos demais em cada plataforma para justificar um crate próprio. Separá-los criaria traits sem uma segunda implementação útil.
 
@@ -64,8 +64,8 @@ Captura, hotkeys e clipboard são finos demais em cada plataforma para justifica
 | `Settings` | `core/settings.rs` | Preferências TOML, valores padrão, saneamento e detecção de conflitos de atalho |
 | `Action` | `core/actions.rs` | Catálogo das funções globais e disponibilidade por plataforma (implementado/planejado) |
 | `Compositor` | `render/lib.rs` | Compõe snapshot ampliado + anotações + UI (cursor da caneta, seleção) em um quadro BGRA |
-| Backend Windows | `apps/rustzoom/src/win/` | Bandeja, hotkeys, overlay, captura GDI, Magnification, Media Foundation, clipboard, preferências |
-| Backend macOS | `apps/rustzoom/src/mac/` | NSStatusItem, Carbon hotkeys, NSWindow overlay, ScreenCaptureKit, NSPasteboard |
+| Backend Windows | `apps/xoomit/src/win/` | Bandeja, hotkeys, overlay, captura GDI, Magnification, Media Foundation, clipboard, preferências |
+| Backend macOS | `apps/xoomit/src/mac/` | NSStatusItem, Carbon hotkeys, NSWindow overlay, ScreenCaptureKit, NSPasteboard |
 
 ## 5. Interfaces entre núcleo e plataforma
 
@@ -88,7 +88,7 @@ Cada backend só traduz eventos nativos (`WM_*` / `NSEvent`) para `InputEvent` e
 | Thread | Plataforma | Função |
 |---|---|---|
 | UI (principal) | ambas | Loop de mensagens, hotkeys, overlay, render, timers do SO |
-| `rustzoom-recorder` | Windows | Captura GDI + `IMFSinkWriter`. Sinal de parada por `AtomicBool`; ao terminar, avisa a UI por `PostMessageW(WM_APP+2)` |
+| `xoomit-recorder` | Windows | Captura GDI + `IMFSinkWriter`. Sinal de parada por `AtomicBool`; ao terminar, avisa a UI por `PostMessageW(WM_APP+2)` |
 | callback SCK | macOS | `SCScreenshotManager` responde em fila própria; o thread principal espera por canal com timeout de 3 s |
 
 Estado global por `thread_local! { RefCell<Option<App>> }`, acessado com `try_borrow_mut`. Isso evita pânico de reentrância quando uma chamada Win32 (ex.: `MessageBox`) bombeia mensagens durante um empréstimo. Ações que precisam rodar fora do empréstimo vão para a fila `After` do overlay.
@@ -101,7 +101,7 @@ Diagrama: [threading](../../diagrams/png/13-threading.png).
 - O overlay é destruído ao sair do modo, junto com o snapshot e os buffers (cerca de 30 MB a 1080p).
 - A gravação para e espera a thread (`stop_and_wait`) ao encerrar o app, para o MP4 ser finalizado.
 - `MagUninitialize` é chamado no encerramento se o Live Zoom foi usado.
-- Instância única via mutex nomeado `Local\dev.rustzoom.RustZoom.SingleInstance`.
+- Instância única via mutex nomeado `Local\dev.xoomit.XoomIt.SingleInstance`.
 
 ## 8. Segurança e privacidade
 

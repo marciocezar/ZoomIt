@@ -2,35 +2,35 @@
 
 ## Windows (por usuário, sem administrador)
 
-Pacote: `dist/RustZoom-0.1.0-windows-x86_64.zip` (gerado por `make package-windows`), com `rustzoom.exe`, `install.ps1`, `uninstall.ps1`, `README.txt` e `LICENSE.txt`.
+Pacote: `dist/XoomIt-0.1.0-windows-x86_64.zip` (gerado por `make package-windows`), com `xoomit.exe`, `install.ps1`, `uninstall.ps1`, `README.txt` e `LICENSE.txt`.
 
 ```powershell
-Expand-Archive RustZoom-0.1.0-windows-x86_64.zip RustZoom
-cd RustZoom
+Expand-Archive XoomIt-0.1.0-windows-x86_64.zip XoomIt
+cd XoomIt
 powershell -ExecutionPolicy Bypass -File install.ps1            # Menu Iniciar
 powershell -ExecutionPolicy Bypass -File install.ps1 -Autostart -Desktop -Launch
 ```
 
 | Opção | Efeito |
 |---|---|
-| `-InstallDir <pasta>` | Padrão: `%LOCALAPPDATA%\Programs\RustZoom` |
+| `-InstallDir <pasta>` | Padrão: `%LOCALAPPDATA%\Programs\XoomIt` |
 | `-Desktop` | Atalho na área de trabalho |
 | `-Autostart` | Iniciar com o Windows (HKCU\…\Run) |
 | `-NoStartMenu` | Sem atalho no Menu Iniciar |
 | `-NoRegister` | Não cria a entrada em Configurações › Aplicativos |
-| `-Launch` | Abre o RustZoom ao terminar |
+| `-Launch` | Abre o XoomIt ao terminar |
 
 O instalador **não** cria serviço, não pede administrador e não altera nada fora do perfil do usuário. Reinstalar por cima atualiza: a instância em execução daquela pasta é fechada antes da cópia.
 
-**Uso portátil:** basta executar `rustzoom.exe` de qualquer pasta.
+**Uso portátil:** basta executar `xoomit.exe` de qualquer pasta.
 
 ### Desinstalar
 
-Configurações › Aplicativos › RustZoom › Desinstalar, ou:
+Configurações › Aplicativos › XoomIt › Desinstalar, ou:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File "$env:LOCALAPPDATA\Programs\RustZoom\uninstall.ps1"
-# -RemoveSettings também apaga %APPDATA%\RustZoom (preferências e log)
+powershell -ExecutionPolicy Bypass -File "$env:LOCALAPPDATA\Programs\XoomIt\uninstall.ps1"
+# -RemoveSettings também apaga %APPDATA%\XoomIt (preferências e log)
 ```
 
 O desinstalador:
@@ -43,11 +43,11 @@ Capturas e gravações do usuário **nunca** são apagadas.
 ## macOS
 
 ```sh
-make package-macos            # dist/RustZoom.app, .zip e .dmg
-open dist/RustZoom-0.1.0-macos-arm64.dmg   # arraste RustZoom para Aplicativos
+make package-macos            # dist/XoomIt.app, .zip e .dmg
+open dist/XoomIt-0.1.0-macos-arm64.dmg   # arraste XoomIt para Aplicativos
 ```
 
-Desinstalar: encerre o app pelo menu, apague `/Applications/RustZoom.app` e, se quiser, `~/Library/Application Support/RustZoom`. Para remover a decisão de permissão: `tccutil reset ScreenCapture dev.rustzoom.RustZoom`.
+Desinstalar: encerre o app pelo menu, apague `/Applications/XoomIt.app` e, se quiser, `~/Library/Application Support/XoomIt`. Para remover a decisão de permissão: `tccutil reset ScreenCapture dev.xoomit.XoomIt`.
 
 > O empacotamento macOS **não foi executado** (requer um Mac).
 
@@ -58,25 +58,25 @@ Por usuário, sem sudo (binário em `~/.local/bin`, atalho no menu de aplicativo
 ```sh
 make install-linux                 # do código-fonte; AUTOSTART=1 inicia com a sessão
 # ou, a partir do pacote:
-tar xzf RustZoom-0.1.0-linux-x86_64.tar.gz
-sh RustZoom-0.1.0-linux-x86_64/install.sh [--autostart]
+tar xzf XoomIt-0.1.0-linux-x86_64.tar.gz
+sh XoomIt-0.1.0-linux-x86_64/install.sh [--autostart]
 ```
 
-Debian/Ubuntu: `sudo apt install ./rustzoom_0.1.0_amd64.deb` (instala em `/usr/bin`).
+Debian/Ubuntu: `sudo apt install ./xoomit_0.1.0_amd64.deb` (instala em `/usr/bin`).
 
 Opcionais: `ffmpeg` (gravação), `xclip`/`wl-clipboard` (recuo do clipboard) e, no GNOME, a extensão
 "AppIndicator and KStatusNotifierItem Support" para o ícone da bandeja.
 
 **Wayland:** associe nos atalhos do ambiente (GNOME: Configurações › Teclado › Atalhos personalizados)
-`rustzoom --action zoom`, `--action draw`, `--action snip`, `--action timer` etc. Veja `rustzoom --help`.
+`xoomit --action zoom`, `--action draw`, `--action snip`, `--action timer` etc. Veja `xoomit --help`.
 
 ### Desinstalar
 
 ```sh
-make uninstall-linux               # PURGE=1 apaga também ~/.config/RustZoom
-# ou: sh RustZoom-0.1.0-linux-x86_64/uninstall.sh [--purge]
+make uninstall-linux               # PURGE=1 apaga também ~/.config/XoomIt
+# ou: sh XoomIt-0.1.0-linux-x86_64/uninstall.sh [--purge]
 ```
 
-Capturas (`~/Imagens/RustZoom`) e gravações (`~/Vídeos/RustZoom`) nunca são apagadas.
+Capturas (`~/Imagens/XoomIt`) e gravações (`~/Vídeos/XoomIt`) nunca são apagadas.
 
 > O pacote e a instalação foram testados num container Debian 12 (aarch64); ainda não num desktop real.

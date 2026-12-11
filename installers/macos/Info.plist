@@ -5,15 +5,15 @@
     <key>CFBundleDevelopmentRegion</key>
     <string>pt-BR</string>
     <key>CFBundleDisplayName</key>
-    <string>RustZoom</string>
+    <string>XoomIt</string>
     <key>CFBundleName</key>
-    <string>RustZoom</string>
+    <string>XoomIt</string>
     <key>CFBundleExecutable</key>
-    <string>rustzoom</string>
+    <string>xoomit</string>
     <key>CFBundleIdentifier</key>
-    <string>dev.rustzoom.RustZoom</string>
+    <string>dev.xoomit.XoomIt</string>
     <key>CFBundleIconFile</key>
-    <string>RustZoom</string>
+    <string>XoomIt</string>
     <key>CFBundleInfoDictionaryVersion</key>
     <string>6.0</string>
     <key>CFBundlePackageType</key>
@@ -32,6 +32,6 @@
     <key>NSHighResolutionCapable</key>
     <true/>
     <key>NSHumanReadableCopyright</key>
-    <string>RustZoom - projeto pessoal independente. Não é um produto Microsoft.</string>
+    <string>XoomIt - projeto pessoal independente. Não é um produto Microsoft.</string>
 </dict>
 </plist>

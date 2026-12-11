@@ -13,8 +13,8 @@ No macOS, Command+C / Command+S também funcionam (`Mods::primary()` aceita Ctrl
 
 ## Arquivos
 
-- Pasta padrão: `<Imagens>/RustZoom` (Windows: `FOLDERID_Pictures`, que respeita o OneDrive; macOS: `~/Pictures/RustZoom`). Configurável em `capture.directory`.
-- Nome: `RustZoom_AAAA-MM-DD_HH-MM-SS.png`. Se já existir, vira `_2`, `_3`… e **nunca sobrescreve**.
+- Pasta padrão: `<Imagens>/XoomIt` (Windows: `FOLDERID_Pictures`, que respeita o OneDrive; macOS: `~/Pictures/XoomIt`). Configurável em `capture.directory`.
+- Nome: `XoomIt_AAAA-MM-DD_HH-MM-SS.png`. Se já existir, vira `_2`, `_3`… e **nunca sobrescreve**.
 - PNG RGB opaco (o canal alfa é forçado a 255).
 
 ## Área de transferência

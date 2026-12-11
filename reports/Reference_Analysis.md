@@ -2,7 +2,7 @@
 
 ## Objetivo
 
-Registrar fatos verificáveis sobre o `ZoomIt64.exe` para orientar a escolha de APIs do RustZoom, sem executar, modificar ou copiar o binário.
+Registrar fatos verificáveis sobre o `ZoomIt64.exe` para orientar a escolha de APIs do XoomIt, sem executar, modificar ou copiar o binário.
 
 ## Ambiente
 
@@ -23,7 +23,7 @@ A busca de strings (ASCII e UTF-16LE) foi feita por um script Python de leitura 
 
 | Campo | Valor |
 |---|---|
-| Caminho | `C:\_code\ZoomIt\ZoomIt64.exe`, na raiz do repositório, ao lado do código do RustZoom (não movido, não modificado) |
+| Caminho | `C:\_code\ZoomIt\ZoomIt64.exe`, na raiz do repositório, ao lado do código do XoomIt (não movido, não modificado) |
 | Tamanho | 68 774 240 bytes |
 | SHA-256 | `DF325E3EAEDFC33A0C51BA217F93A39E8D70CA2587466208004E5ED0C3D75C0B` |
 | Produto / descrição | Sysinternals ZoomIt / Sysinternals Screen Magnifier |
@@ -64,19 +64,19 @@ Imports relevantes: `RegisterHotKey`, `UnregisterHotKey`, `SetWindowDisplayAffin
 
 ## Interpretação (hipóteses)
 
-| Hipótese | Base | Decisão no RustZoom |
+| Hipótese | Base | Decisão no XoomIt |
 |---|---|---|
 | Live Zoom usa a Magnification API carregada dinamicamente | `magnification.dll` + `Mag*` como strings, não como imports | **Adotado** (`MagSetFullscreenTransform`) |
 | Captura moderna via Windows Graphics Capture + D3D11 | `GraphicsCaptureItem`, `IsCursorCaptureEnabled`, `D3D11CreateDevice` | Roadmap; a 0.1.0 usa GDI por simplicidade |
 | Gravação com Media Foundation | MFPlat, MFReadWrite, MF | **Adotado** (`IMFSinkWriter`) |
 | Janelas excluídas da captura | `SetWindowDisplayAffinity` | **Adotado** no indicador REC |
 | Atalhos por registro, não por hook | `RegisterHotKey` | **Adotado**; hooks não usados |
-| Preferências no registro | `Software\Sysinternals\ZoomIt` + `RegSetValueExW` | Não adotado: o RustZoom usa TOML por portabilidade |
+| Preferências no registro | `Software\Sysinternals\ZoomIt` + `RegSetValueExW` | Não adotado: o XoomIt usa TOML por portabilidade |
 | OCR via WinRT | `Windows.Media.Ocr` | Roadmap |
 
 ## Resultados
 
-As APIs necessárias para cada funcionalidade foram identificadas e confirmadas pela documentação pública da Microsoft. A implementação do RustZoom foi escrita do zero.
+As APIs necessárias para cada funcionalidade foram identificadas e confirmadas pela documentação pública da Microsoft. A implementação do XoomIt foi escrita do zero.
 
 ## Limitações
 
@@ -86,4 +86,4 @@ As APIs necessárias para cada funcionalidade foram identificadas e confirmadas 
 
 ## Próximas ações
 
-- Opcional, com autorização: observar o ZoomIt em execução (sem privilégios elevados) para comparar a latência de ativação com a do RustZoom pelo mesmo método de `windows-perf.ps1`.
+- Opcional, com autorização: observar o ZoomIt em execução (sem privilégios elevados) para comparar a latência de ativação com a do XoomIt pelo mesmo método de `windows-perf.ps1`.

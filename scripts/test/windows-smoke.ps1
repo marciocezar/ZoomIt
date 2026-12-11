@@ -1,21 +1,21 @@
 ﻿<#
 .SYNOPSIS
-  Teste de fumaça (end-to-end) do RustZoom no Windows.
+  Teste de fumaça (end-to-end) do XoomIt no Windows.
 
 .DESCRIPTION
-  Inicia o RustZoom (se não estiver rodando), injeta teclado/mouse com SendInput
+  Inicia o XoomIt (se não estiver rodando), injeta teclado/mouse com SendInput
   e coleta evidências (capturas PNG, área de transferência, arquivos gerados).
   ATENÇÃO: o script move o mouse e pressiona teclas durante ~1 minuto.
   Não use o computador enquanto ele roda.
 
 .PARAMETER Exe
-  Caminho do rustzoom.exe (padrão: target\release\rustzoom.exe).
+  Caminho do xoomit.exe (padrão: target\release\xoomit.exe).
 
 .PARAMETER Out
   Pasta das evidências (padrão: reports\evidence\windows).
 #>
 param(
-    [string]$Exe = (Join-Path $PSScriptRoot "..\..\target\release\rustzoom.exe"),
+    [string]$Exe = (Join-Path $PSScriptRoot "..\..\target\release\xoomit.exe"),
     [string]$Out = (Join-Path $PSScriptRoot "..\..\reports\evidence\windows"),
     [switch]$SkipRecording
 )
@@ -65,17 +65,17 @@ function Shot([string]$name) {
     $g = [System.Drawing.Graphics]::FromImage($bmp); $g.CopyFromScreen($b.Location, [System.Drawing.Point]::Empty, $b.Size); $g.Dispose()
     $p = Join-Path $Out "$name.png"; $bmp.Save($p, [System.Drawing.Imaging.ImageFormat]::Png); $bmp.Dispose(); $p
 }
-function OverlayVisible { $h = [Inj]::FindWindow("RustZoomOverlay", [NullString]::Value); ($h -ne [IntPtr]::Zero) -and [Inj]::IsWindowVisible($h) }
+function OverlayVisible { $h = [Inj]::FindWindow("XoomItOverlay", [NullString]::Value); ($h -ne [IntPtr]::Zero) -and [Inj]::IsWindowVisible($h) }
 
 $results = [ordered]@{}
 function Check($name, [bool]$ok, $detail = "") { $results[$name] = @{ ok = $ok; detail = "$detail" }; "{0,-42} {1} {2}" -f $name, ($(if ($ok) { "OK" } else { "FALHOU" })), $detail }
 
-if (-not (Get-Process rustzoom -ErrorAction SilentlyContinue)) { Start-Process $Exe; Start-Sleep -Seconds 2 }
-$proc = Get-Process rustzoom
+if (-not (Get-Process xoomit -ErrorAction SilentlyContinue)) { Start-Process $Exe; Start-Sleep -Seconds 2 }
+$proc = Get-Process xoomit
 $scr = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
 $cx = [int]($scr.Width / 2); $cy = [int]($scr.Height / 2)
-$pics = Join-Path ([Environment]::GetFolderPath('MyPictures')) 'RustZoom'
-$vids = Join-Path ([Environment]::GetFolderPath('MyVideos')) 'RustZoom'
+$pics = Join-Path ([Environment]::GetFolderPath('MyPictures')) 'XoomIt'
+$vids = Join-Path ([Environment]::GetFolderPath('MyVideos')) 'XoomIt'
 $picsBefore = @(Get-ChildItem $pics -Filter *.png -ErrorAction SilentlyContinue).Count
 
 # 1. Zoom estático
@@ -97,7 +97,7 @@ Tap @([int][char]'O'); Drag ($cx + 50) ($cy - 250) ($cx + 250) ($cy - 150) @($VK
 Tap @([int][char]'P'); Drag ($cx - 400) ($cy + 250) ($cx - 150) ($cy + 180) @($VK.CTRL, $VK.SHIFT) # seta rosa
 Tap @($VK.SHIFT, [int][char]'Y'); Drag ($cx + 50) ($cy + 200) ($cx + 400) ($cy + 200)     # marca-texto
 Tap @([int][char]'R'); [Inj]::SetCursorPos($cx - 400, $cy + 320) | Out-Null; Start-Sleep -Milliseconds 100
-Tap @([int][char]'T'); TypeText "RustZoom: texto ção"; Tap @($VK.ESC)
+Tap @([int][char]'T'); TypeText "XoomIt: texto ção"; Tap @($VK.ESC)
 Shot "03_draw_shapes_text" | Out-Null
 Check "Desenho: overlay continua ativo" (OverlayVisible)
 
@@ -161,7 +161,7 @@ Check "Live Zoom liga/desliga sem erro (processo vivo)" (-not $proc.HasExited)
 if (-not $SkipRecording) {
     $vidsBefore = @(Get-ChildItem $vids -Filter *.mp4 -ErrorAction SilentlyContinue)
     Chord '5'; Start-Sleep -Seconds 1
-    $h = [Inj]::FindWindow("RustZoomRecIndicator", [NullString]::Value)
+    $h = [Inj]::FindWindow("XoomItRecIndicator", [NullString]::Value)
     Check "Indicador de gravação visível" ($h -ne [IntPtr]::Zero -and [Inj]::IsWindowVisible($h))
     for ($i = 0; $i -lt 20; $i++) { [Inj]::SetCursorPos($cx - 300 + $i * 30, $cy + [int](100 * [Math]::Sin($i / 3))) | Out-Null; Start-Sleep -Milliseconds 150 }
     Chord '5'; Start-Sleep -Seconds 3

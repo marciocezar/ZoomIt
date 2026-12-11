@@ -1,9 +1,9 @@
 #!/bin/sh
-# Remove a instalação por usuário do RustZoom (ver install.sh).
+# Remove a instalação por usuário do XoomIt (ver install.sh).
 #
 # Uso: sh uninstall.sh [--purge]
-#   --purge  apaga também ~/.config/RustZoom (settings.toml e log).
-#            Capturas e gravações (Imagens/Vídeos/RustZoom) nunca são apagadas.
+#   --purge  apaga também ~/.config/XoomIt (settings.toml e log).
+#            Capturas e gravações (Imagens/Vídeos/XoomIt) nunca são apagadas.
 set -eu
 PURGE=0
 for a in "$@"; do
@@ -17,18 +17,18 @@ DATA=${XDG_DATA_HOME:-$HOME/.local/share}
 CONF=${XDG_CONFIG_HOME:-$HOME/.config}
 BIN=$HOME/.local/bin
 
-[ -x "$BIN/rustzoom" ] && "$BIN/rustzoom" --action quit >/dev/null 2>&1 || true
-pkill -x rustzoom 2>/dev/null || true
+[ -x "$BIN/xoomit" ] && "$BIN/xoomit" --action quit >/dev/null 2>&1 || true
+pkill -x xoomit 2>/dev/null || true
 
-rm -f "$BIN/rustzoom" "$DATA/applications/rustzoom.desktop" "$CONF/autostart/rustzoom.desktop"
+rm -f "$BIN/xoomit" "$DATA/applications/xoomit.desktop" "$CONF/autostart/xoomit.desktop"
 for s in 16 32 64 128 256 512; do
-  rm -f "$DATA/icons/hicolor/${s}x${s}/apps/rustzoom.png"
+  rm -f "$DATA/icons/hicolor/${s}x${s}/apps/xoomit.png"
 done
-rm -f "${XDG_RUNTIME_DIR:-/tmp}/rustzoom.sock"
+rm -f "${XDG_RUNTIME_DIR:-/tmp}/xoomit.sock"
 command -v update-desktop-database >/dev/null 2>&1 && update-desktop-database "$DATA/applications" >/dev/null 2>&1 || true
 
 if [ "$PURGE" = 1 ]; then
-  rm -rf "$CONF/RustZoom"
-  echo "configuração removida ($CONF/RustZoom)"
+  rm -rf "$CONF/XoomIt"
+  echo "configuração removida ($CONF/XoomIt)"
 fi
-echo "RustZoom removido."
+echo "XoomIt removido."

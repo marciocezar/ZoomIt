@@ -1,5 +1,5 @@
 #!/bin/sh
-# Prepara o Mac (Apple Silicon) para compilar o RustZoom.
+# Prepara o Mac (Apple Silicon) para compilar o XoomIt.
 # Só altera a toolchain Rust do usuário; não instala Xcode/Homebrew sozinho.
 set -e
 [ "$(uname -s)" = Darwin ] || { echo 'Este script exige macOS.'; exit 1; }

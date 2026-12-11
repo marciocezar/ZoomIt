@@ -2,7 +2,7 @@
 
 ## Adicionar uma nova função global (ex.: DemoType)
 
-1. `crates/rustzoom-core/src/actions.rs`: a variante já existe. Mude `availability()` para `Implemented` na plataforma.
+1. `crates/xoomit-core/src/actions.rs`: a variante já existe. Mude `availability()` para `Implemented` na plataforma.
 2. `settings.rs`: adicione o campo em `HotkeySettings` (`demo_type`), com padrão em `Default`, `get` e `set`.
 3. Backend: trate a ação em `win::on_action` / `mac::on_action`.
 4. Menu: aparece sozinho, porque é gerado a partir de `Action::ALL`.
@@ -39,6 +39,6 @@ Substitua `ScreenGrabber` em `recorder.rs` por `GraphicsCaptureItem` (via `IGrap
 
 ## Convenções
 
-- Lógica nova vai para `rustzoom-core`, com testes; os backends só traduzem eventos e chamam o SO.
+- Lógica nova vai para `xoomit-core`, com testes; os backends só traduzem eventos e chamam o SO.
 - Nenhum `unwrap()` em caminhos acionados pelo usuário; erros viram notificação e log.
 - `make lint` sem avisos; `make fmt` antes de commitar.

@@ -1,6 +1,6 @@
 ﻿<#
 .SYNOPSIS
-  Prepara o host Windows para compilar o RustZoom.
+  Prepara o host Windows para compilar o XoomIt.
   Só altera a toolchain Rust do usuário (componentes/targets do rustup).
   Não instala Visual Studio, SDK, Java, Ghidra ou REA: apenas explica como.
 .PARAMETER WithMacTarget

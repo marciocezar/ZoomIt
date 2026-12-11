@@ -1,5 +1,5 @@
 #!/bin/sh
-# Diagnóstico do ambiente Linux para compilar e usar o RustZoom.
+# Diagnóstico do ambiente Linux para compilar e usar o XoomIt.
 # Não altera nada no sistema.
 cd "$(dirname "$0")/../.."
 ok()   { echo "  [ok]   $1"; }
@@ -17,9 +17,9 @@ if has cc; then ok "linker C (cc)"; else bad "linker C: sudo apt install build-e
 
 echo "Sessão gráfica"
 echo "  XDG_SESSION_TYPE=${XDG_SESSION_TYPE:-?} DISPLAY=${DISPLAY:-} WAYLAND_DISPLAY=${WAYLAND_DISPLAY:-}"
-if [ -n "${DISPLAY:-}" ]; then ok "X11/XWayland disponível (DISPLAY)"; else bad "DISPLAY vazio: o RustZoom precisa de X11 ou XWayland"; fi
+if [ -n "${DISPLAY:-}" ]; then ok "X11/XWayland disponível (DISPLAY)"; else bad "DISPLAY vazio: o XoomIt precisa de X11 ou XWayland"; fi
 if [ -n "${WAYLAND_DISPLAY:-}" ] || [ "${XDG_SESSION_TYPE:-}" = wayland ]; then
-  warn "Wayland: atalhos via 'rustzoom --action ...' nos atalhos do ambiente; captura pelo portal; sem gravação"
+  warn "Wayland: atalhos via 'xoomit --action ...' nos atalhos do ambiente; captura pelo portal; sem gravação"
 fi
 
 echo "Integração (opcional)"

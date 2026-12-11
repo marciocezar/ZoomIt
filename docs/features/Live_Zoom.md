@@ -4,7 +4,7 @@
 
 ## Como funciona (Windows)
 
-O RustZoom **não copia quadros**. Ele usa a **Magnification API** (`magnification.dll`), que pede ao DWM, o compositor do Windows, para ampliar a área de trabalho inteira:
+O XoomIt **não copia quadros**. Ele usa a **Magnification API** (`magnification.dll`), que pede ao DWM, o compositor do Windows, para ampliar a área de trabalho inteira:
 
 ```text
 MagInitialize()
@@ -14,7 +14,7 @@ MagSetFullscreenTransform(1.0, 0, 0); MagUninitialize()  ← ao sair
 ```
 
 - Origem calculada pela mesma `ZoomView` do zoom estático, com o centro suavizado em direção ao cursor (`LiveZoom::tick`). O DWM só é chamado quando a origem ou o nível mudam.
-- Como a ampliação acontece no compositor, **não existe captura recursiva** (o efeito "espelho infinito"): nenhuma janela do RustZoom é capturada.
+- Como a ampliação acontece no compositor, **não existe captura recursiva** (o efeito "espelho infinito"): nenhuma janela do XoomIt é capturada.
 - Os aplicativos continuam interativos: clicar, digitar e rolar funcionam na tela ampliada.
 
 ## Controles enquanto ativo

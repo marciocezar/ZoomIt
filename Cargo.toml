@@ -1,18 +1,18 @@
 [workspace]
 resolver = "3"
-members = ["crates/rustzoom-core", "crates/rustzoom-render", "apps/rustzoom"]
+members = ["crates/xoomit-core", "crates/xoomit-render", "apps/xoomit"]
 
 [workspace.package]
 version = "0.1.0"
 edition = "2024"
 license = "MIT"
-authors = ["RustZoom contributors"]
+authors = ["XoomIt contributors"]
 repository = ""
 rust-version = "1.85"
 
 [workspace.dependencies]
-rustzoom-core = { path = "crates/rustzoom-core" }
-rustzoom-render = { path = "crates/rustzoom-render" }
+xoomit-core = { path = "crates/xoomit-core" }
+xoomit-render = { path = "crates/xoomit-render" }
 serde = { version = "1", features = ["derive"] }
 toml = "1"
 tiny-skia = { version = "0.12", default-features = false, features = ["std", "simd"] }
@@ -29,5 +29,5 @@ panic = "unwind"
 # Debug builds of the pixel pipeline are very slow; optimise the dependencies even in dev.
 [profile.dev.package."*"]
 opt-level = 2
-[profile.dev.package.rustzoom-render]
+[profile.dev.package.xoomit-render]
 opt-level = 2

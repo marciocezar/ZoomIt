@@ -12,8 +12,8 @@ Registrar o estado de compilação do backend macOS (Apple Silicon).
 
 | Comando | Resultado | O que prova |
 |---|---|---|
-| `cargo check -p rustzoom --target aarch64-apple-darwin` | ✅ sem erros | Tipos, assinaturas de `objc2`/`objc2-app-kit`, `define_class!` e FFI corretos para o compilador |
-| `cargo clippy -p rustzoom --target aarch64-apple-darwin -- -D warnings` | ✅ 0 avisos | Código sem avisos de lint |
+| `cargo check -p xoomit --target aarch64-apple-darwin` | ✅ sem erros | Tipos, assinaturas de `objc2`/`objc2-app-kit`, `define_class!` e FFI corretos para o compilador |
+| `cargo clippy -p xoomit --target aarch64-apple-darwin -- -D warnings` | ✅ 0 avisos | Código sem avisos de lint |
 | Linkagem / `cargo build --target aarch64-apple-darwin` | ❌ não executado | Exige o linker e os SDKs da Apple (Xcode CLT) |
 | `make package-macos` | ❌ não executado | Exige `iconutil`, `codesign` e `hdiutil` |
 

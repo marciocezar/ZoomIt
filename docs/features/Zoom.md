@@ -30,7 +30,7 @@ Com essa fórmula, o pixel sob o cursor continua sob o cursor em qualquer nível
 
 ## Código
 
-`crates/rustzoom-core/src/zoom.rs`, `session.rs` (`on_viewing`), `crates/rustzoom-render/src/lib.rs` (`render_base`), `apps/rustzoom/src/win/overlay.rs`, `apps/rustzoom/src/mac/overlay.rs`.
+`crates/xoomit-core/src/zoom.rs`, `session.rs` (`on_viewing`), `crates/xoomit-render/src/lib.rs` (`render_base`), `apps/xoomit/src/win/overlay.rs`, `apps/xoomit/src/mac/overlay.rs`.
 
 ## Testes
 

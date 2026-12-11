@@ -2,11 +2,11 @@
 
 ## Objetivo
 
-Medir objetivamente o consumo e a latência do RustZoom 0.1.0 no Windows e definir metas a partir dessas primeiras medições.
+Medir objetivamente o consumo e a latência do XoomIt 0.1.0 no Windows e definir metas a partir dessas primeiras medições.
 
 ## Ambiente
 
-Windows 11 Education 10.0.26300, 8 processadores lógicos, tela 1920×1080, build release (`target/release/rustzoom.exe`, 1 329 664 bytes). Data: 2026-12-10 11:19.
+Windows 11 Education 10.0.26300, 8 processadores lógicos, tela 1920×1080, build release (`target/release/xoomit.exe`, 1 329 664 bytes). Data: 2026-12-10 11:19.
 
 ## Ferramenta e comando
 

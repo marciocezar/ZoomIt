@@ -1,4 +1,4 @@
-# Fundamentos de engenharia reversa (aplicados ao RustZoom)
+# Fundamentos de engenharia reversa (aplicados ao XoomIt)
 
 ## 1. O que é engenharia reversa
 
@@ -9,7 +9,7 @@ Engenharia reversa é estudar um sistema pronto para entender **como ele funcion
 | **Estático** | O arquivo, sem executá-lo: cabeçalhos, imports, strings, recursos, código desmontado | `dumpbin`, Ghidra, `strings`, PE-bear |
 | **Dinâmico** | O programa em execução: chamadas de API, janelas, arquivos, rede | Process Monitor, Spy++, API Monitor, depuradores |
 
-No RustZoom, a engenharia reversa teve um objetivo estrito: **descobrir quais APIs do Windows resolvem cada problema** (captura, ampliação ao vivo, gravação, atalhos) e confirmar o comportamento documentado.
+No XoomIt, a engenharia reversa teve um objetivo estrito: **descobrir quais APIs do Windows resolvem cada problema** (captura, ampliação ao vivo, gravação, atalhos) e confirmar o comportamento documentado.
 
 ### Limites adotados
 
@@ -22,8 +22,8 @@ Separação usada nos relatórios:
 
 - **Evidência observada**: fato verificável (ex.: "o PE importa `RegisterHotKey`").
 - **Hipótese**: interpretação (ex.: "o Live Zoom usa a Magnification API", deduzido da string `MagSetFullscreenTransform`).
-- **Requisito**: o que o RustZoom precisa fazer.
-- **Implementação independente**: como o RustZoom faz, escrito do zero.
+- **Requisito**: o que o XoomIt precisa fazer.
+- **Implementação independente**: como o XoomIt faz, escrito do zero.
 
 ## 2. O formato PE (Portable Executable)
 
@@ -62,13 +62,13 @@ A **Import Address Table** lista as DLLs e funções que o programa chama direta
 | `GDI32!BitBlt`, `StretchBlt`, `CreateDIBSection` | Captura e escala por GDI |
 | `gdiplus!Gdip*` | Desenho antialiased e PNG por GDI+ |
 | `MFPlat`, `MFReadWrite` | Gravação de vídeo por Media Foundation |
-| `USER32!SetWindowsHookExW` | Algum hook de entrada (provavelmente local/temporário). O RustZoom optou por **não** usar hooks |
+| `USER32!SetWindowsHookExW` | Algum hook de entrada (provavelmente local/temporário). O XoomIt optou por **não** usar hooks |
 
 Alguns recursos são carregados **dinamicamente** (`LoadLibrary` + `GetProcAddress`) e não aparecem na tabela de imports, só como strings: `magnification.dll`, `MagSetFullscreenTransform`, `Windows.Graphics.Capture`, `Windows.Media.Ocr`.
 
 ## 4. Recursos
 
-A seção `.rsrc` guarda ícones, cursores, diálogos, strings, manifest e `VERSIONINFO`. Do ZoomIt foram lidos **apenas** os campos públicos de versão (produto, versão, copyright), que o Explorer também mostra. O RustZoom tem recursos próprios: `apps/rustzoom/resources/rustzoom.rc` e o ícone gerado em código.
+A seção `.rsrc` guarda ícones, cursores, diálogos, strings, manifest e `VERSIONINFO`. Do ZoomIt foram lidos **apenas** os campos públicos de versão (produto, versão, copyright), que o Explorer também mostra. O XoomIt tem recursos próprios: `apps/xoomit/resources/xoomit.rc` e o ícone gerado em código.
 
 ## 5. Assinatura Authenticode
 

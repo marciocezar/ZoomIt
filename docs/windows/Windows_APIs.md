@@ -1,12 +1,12 @@
-# APIs do Windows usadas pelo RustZoom
+# APIs do Windows usadas pelo XoomIt
 
-Todas são chamadas pelo crate oficial `windows` 0.62. A coluna "Arquivo" aponta para `apps/rustzoom/src/win/`.
+Todas são chamadas pelo crate oficial `windows` 0.62. A coluna "Arquivo" aponta para `apps/xoomit/src/win/`.
 
 | Área | API | Arquivo | Notas |
 |---|---|---|---|
-| Instância única | `CreateMutexW("Local\\dev.rustzoom.RustZoom.SingleInstance")` + `ERROR_ALREADY_EXISTS` | `mod.rs` | A segunda instância mostra um aviso e sai |
-| DPI | `SetProcessDpiAwarenessContext(PER_MONITOR_AWARE_V2)` + manifest | `mod.rs`, `resources/rustzoom.manifest` | Coordenadas físicas em todos os monitores |
-| Janela oculta | `RegisterClassExW`, `CreateWindowExW` ("RustZoomMain") | `mod.rs` | Recebe hotkeys, bandeja, timers e mensagens internas |
+| Instância única | `CreateMutexW("Local\\dev.xoomit.XoomIt.SingleInstance")` + `ERROR_ALREADY_EXISTS` | `mod.rs` | A segunda instância mostra um aviso e sai |
+| DPI | `SetProcessDpiAwarenessContext(PER_MONITOR_AWARE_V2)` + manifest | `mod.rs`, `resources/xoomit.manifest` | Coordenadas físicas em todos os monitores |
+| Janela oculta | `RegisterClassExW`, `CreateWindowExW` ("XoomItMain") | `mod.rs` | Recebe hotkeys, bandeja, timers e mensagens internas |
 | Loop | `GetMessageW`, `TranslateMessage`, `DispatchMessageW`, `IsDialogMessageW` | `mod.rs` | `IsDialogMessage` dá Tab/Enter à janela de preferências |
 | Hotkeys | `RegisterHotKey(MOD_CONTROL \| MOD_SHIFT \| MOD_ALT \| MOD_WIN \| MOD_NOREPEAT)`, `UnregisterHotKey` | `hotkeys.rs` | Falha = conflito com outro programa |
 | Bandeja | `Shell_NotifyIconW` (`NIM_ADD/MODIFY/DELETE/SETVERSION`, `NOTIFYICON_VERSION_4`), `RegisterWindowMessageW("TaskbarCreated")` | `tray.rs` | Balões via `NIF_INFO` |
@@ -29,8 +29,8 @@ Todas são chamadas pelo crate oficial `windows` 0.62. A coluna "Arquivo" aponta
 
 ## Recursos do executável
 
-- `resources/rustzoom.manifest`: `asInvoker` (nunca pede admin), PerMonitorV2, Common Controls v6.
-- `resources/rustzoom.rc`: ícone (ID 1), manifest e `VERSIONINFO` (0.1.0).
+- `resources/xoomit.manifest`: `asInvoker` (nunca pede admin), PerMonitorV2, Common Controls v6.
+- `resources/xoomit.rc`: ícone (ID 1), manifest e `VERSIONINFO` (0.1.0).
 - `build.rs`: compila o `.rc` com `embed-resource` só quando o alvo é Windows.
 
 ## Diagramas

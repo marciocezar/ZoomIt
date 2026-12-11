@@ -1,5 +1,5 @@
 #!/bin/sh
-# Compila, assina e instala o RustZoom em /Applications, removendo a versão
+# Compila, assina e instala o XoomIt em /Applications, removendo a versão
 # anterior antes.
 #
 # Uso:
@@ -44,22 +44,22 @@ if [ "$RESET" = 1 ]; then
   sh scripts/release/uninstall-macos.sh
 else
   # Só troca o app; mantém a permissão concedida à identidade estável.
-  pkill -x rustzoom 2>/dev/null && sleep 1 || true
-  rm -rf /Applications/RustZoom.app
+  pkill -x xoomit 2>/dev/null && sleep 1 || true
+  rm -rf /Applications/XoomIt.app
 fi
 
 NO_DMG=1 sh scripts/release/package-macos.sh "$VERSION"
 
 echo '> instalando em /Applications'
-ditto dist/RustZoom.app /Applications/RustZoom.app
-codesign -dr - /Applications/RustZoom.app 2>&1 | sed -n 's/^designated => /  requisito: /p'
-open /Applications/RustZoom.app
+ditto dist/XoomIt.app /Applications/XoomIt.app
+codesign -dr - /Applications/XoomIt.app 2>&1 | sed -n 's/^designated => /  requisito: /p'
+open /Applications/XoomIt.app
 
 cat <<'EOF'
 
-RustZoom instalado e aberto (ícone na barra de menus).
+XoomIt instalado e aberto (ícone na barra de menus).
 Primeira vez: use o zoom (Ctrl+1); o macOS pede a permissão de Gravação de
-Tela. Ligue "RustZoom" em Ajustes › Privacidade e Segurança › Gravação de Tela
-e depois saia e reabra o RustZoom pelo menu da barra (a permissão só vale para
+Tela. Ligue "XoomIt" em Ajustes › Privacidade e Segurança › Gravação de Tela
+e depois saia e reabra o XoomIt pelo menu da barra (a permissão só vale para
 um processo novo).
 EOF

@@ -20,15 +20,15 @@ Resultado: **código 0**. rustfmt sem diferenças, clippy sem avisos, 57/57 test
 
 | Arquivo | Tamanho | SHA-256 |
 |---|---|---|
-| `dist/RustZoom-0.1.0-windows-x86_64.zip` | 627 850 bytes | `cf48863a3f2d13c29b52218dc19f10d75a24fac0f60d84f816bdf5569dd2ff78` |
-| `rustzoom.exe` (dentro do ZIP) | 1 329 664 bytes | `5180268af7859689eae5aad34dff660b2119b0ba9955f194430d22bd7297852a` |
+| `dist/XoomIt-0.1.0-windows-x86_64.zip` | 627 850 bytes | `cf48863a3f2d13c29b52218dc19f10d75a24fac0f60d84f816bdf5569dd2ff78` |
+| `xoomit.exe` (dentro do ZIP) | 1 329 664 bytes | `5180268af7859689eae5aad34dff660b2119b0ba9955f194430d22bd7297852a` |
 
-O SHA-256 do `rustzoom.exe` foi o mesmo em dois builds consecutivos na pasta antiga (11:17 e 11:40). Depois da mudança de pasta ele mudou (antes `2fd751f1…20bd`), porque o binário guarda caminhos do diretório de build: o build é reprodutível só para o mesmo caminho. O ZIP muda a cada empacotamento, porque grava as datas dos arquivos.
+O SHA-256 do `xoomit.exe` foi o mesmo em dois builds consecutivos na pasta antiga (11:17 e 11:40). Depois da mudança de pasta ele mudou (antes `2fd751f1…20bd`), porque o binário guarda caminhos do diretório de build: o build é reprodutível só para o mesmo caminho. O ZIP muda a cada empacotamento, porque grava as datas dos arquivos.
 
 Verificação:
 
 ```powershell
-Get-FileHash dist\RustZoom-0.1.0-windows-x86_64.zip -Algorithm SHA256
+Get-FileHash dist\XoomIt-0.1.0-windows-x86_64.zip -Algorithm SHA256
 ```
 
 ## macOS
@@ -47,4 +47,4 @@ Ver [ZoomIt_Feature_Matrix](../docs/analysis/ZoomIt_Feature_Matrix.md). Resumo: 
 
 ## Próximas ações
 
-Gerar `RustZoom-0.1.0-macos-arm64.zip/.dmg` em um Mac, acrescentar ao `SHA256SUMS.txt` e atualizar este relatório.
+Gerar `XoomIt-0.1.0-macos-arm64.zip/.dmg` em um Mac, acrescentar ao `SHA256SUMS.txt` e atualizar este relatório.

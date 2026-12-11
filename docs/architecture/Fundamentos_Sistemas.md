@@ -1,6 +1,6 @@
 # Fundamentos: como um app de zoom e anotação funciona por dentro
 
-Este texto explica os conceitos de sistema usados pelo RustZoom, do mais geral ao mais específico. Para os detalhes de cada API, veja [Windows APIs](../windows/Windows_APIs.md) e [macOS APIs](../macos/macOS_APIs.md).
+Este texto explica os conceitos de sistema usados pelo XoomIt, do mais geral ao mais específico. Para os detalhes de cada API, veja [Windows APIs](../windows/Windows_APIs.md) e [macOS APIs](../macos/macOS_APIs.md).
 
 ## 1. Eventos e o loop de mensagens
 
@@ -15,7 +15,7 @@ while GetMessageW(&msg) {          // bloqueia: CPU zero enquanto nada acontece
 
 No macOS, o equivalente é o *run loop* do `NSApplication` (`app.run()`), que entrega `NSEvent`s às views.
 
-Eventos que o RustZoom recebe:
+Eventos que o XoomIt recebe:
 
 - **Hotkey** (`WM_HOTKEY` / Carbon `kEventHotKeyPressed`): o usuário apertou Ctrl+1.
 - **Entrada no overlay**: mouse, roda e teclas (`WM_MOUSEMOVE`, `WM_KEYDOWN`, `WM_CHAR` / `mouseDragged:`, `keyDown:`).
@@ -27,7 +27,7 @@ Diagrama: [eventos](../../diagrams/png/12-eventos.png).
 
 ## 2. Threads
 
-Regra de ouro das GUIs: **só o thread que criou a janela mexe nela**. O RustZoom segue isso:
+Regra de ouro das GUIs: **só o thread que criou a janela mexe nela**. O XoomIt segue isso:
 
 - Tudo que é UI roda no thread principal.
 - Só trabalho longo e contínuo (codificar vídeo) vai para outro thread. Esse thread se comunica por mensagens (`PostMessageW`) e por um `AtomicBool` de parada.
@@ -38,7 +38,7 @@ Em Rust, isso aparece no tipo: dados de UI ficam em `thread_local!` + `RefCell`.
 
 Capturar a tela é copiar o conteúdo já composto pelo gerenciador de janelas:
 
-| Técnica | Como funciona | Uso no RustZoom |
+| Técnica | Como funciona | Uso no XoomIt |
 |---|---|---|
 | **GDI `BitBlt`** (Windows) | Copia pixels do DC da tela para um bitmap em memória. Com `CAPTUREBLT`, inclui janelas em camadas | Zoom, recorte e gravação |
 | **Windows Graphics Capture** | API WinRT moderna via GPU (Direct3D), com quadros entregues por evento | Roadmap (gravação com menos CPU) |
@@ -48,7 +48,7 @@ Capturar a tela é copiar o conteúdo já composto pelo gerenciador de janelas:
 
 ### DPI e Retina: pixels físicos × lógicos
 
-Com escala de 150%, uma tela 2880×1620 física "parece" 1920×1080 lógica. Se o app não declarar suporte a DPI, o Windows mente as coordenadas e estica a janela, deixando o zoom borrado. O RustZoom declara **PerMonitorV2** no manifest e trabalha sempre em **pixels físicos**. No macOS, os eventos vêm em *pontos* e são multiplicados pelo `backingScaleFactor` (2,0 em Retina).
+Com escala de 150%, uma tela 2880×1620 física "parece" 1920×1080 lógica. Se o app não declarar suporte a DPI, o Windows mente as coordenadas e estica a janela, deixando o zoom borrado. O XoomIt declara **PerMonitorV2** no manifest e trabalha sempre em **pixels físicos**. No macOS, os eventos vêm em *pontos* e são multiplicados pelo `backingScaleFactor` (2,0 em Retina).
 
 ## 4. Overlays
 
@@ -63,13 +63,13 @@ Compor 1920×1080 pixels a cada movimento do mouse é muito trabalho:
 - **CPU (tiny-skia)**: simples, portável e determinístico, mas cerca de 82% de um núcleo durante o pan contínuo.
 - **GPU** (Direct2D/Direct3D/Metal): escala quase gratuita, mas exige código diferente por SO e gerenciamento de dispositivos.
 
-O RustZoom 0.1 escolhe CPU para zoom e anotação e delega à GPU/DWM o que é contínuo (Live Zoom pela Magnification; codificação H.264 por hardware no Media Foundation, quando disponível).
+O XoomIt 0.1 escolhe CPU para zoom e anotação e delega à GPU/DWM o que é contínuo (Live Zoom pela Magnification; codificação H.264 por hardware no Media Foundation, quando disponível).
 
 ## 6. Hotkeys globais
 
 Um atalho global funciona mesmo com outro app em foco. Duas formas:
 
-1. **Registro no SO** (`RegisterHotKey`, Carbon `RegisterEventHotKey`): o SO avisa só quando a combinação exata ocorre. Não lê outras teclas e falha se outro programa já registrou a mesma combinação, o que permite **detectar conflitos**. É o que o RustZoom usa.
+1. **Registro no SO** (`RegisterHotKey`, Carbon `RegisterEventHotKey`): o SO avisa só quando a combinação exata ocorre. Não lê outras teclas e falha se outro programa já registrou a mesma combinação, o que permite **detectar conflitos**. É o que o XoomIt usa.
 2. **Hook de teclado** (`SetWindowsHookEx`, `CGEventTap`): vê *todas* as teclas. É mais poderoso e mais invasivo, e no macOS exige permissão de Monitoramento de Entrada. **Não usado.**
 
 ## 7. System tray e menu bar
@@ -79,7 +79,7 @@ Um atalho global funciona mesmo com outro app em foco. Duas formas:
 
 ## 8. Clipboard
 
-A área de transferência guarda o mesmo conteúdo em **vários formatos**, e quem cola escolhe o melhor que entende. O RustZoom publica:
+A área de transferência guarda o mesmo conteúdo em **vários formatos**, e quem cola escolhe o melhor que entende. O XoomIt publica:
 
 - Windows: `CF_DIB` (bitmap clássico, entendido por todos) **e** `"PNG"` (formato registrado, preferido pelo Office e navegadores, preserva qualidade).
 - macOS: `public.png` (`NSPasteboardTypePNG`).

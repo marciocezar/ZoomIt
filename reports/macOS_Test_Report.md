@@ -6,7 +6,7 @@ Não havia um Mac disponível durante o desenvolvimento da 0.1.0. Nenhuma funcio
 
 O que foi verificado fora do Mac:
 
-- O código comum (`rustzoom-core`, `rustzoom-render`) passa nos 57 testes unitários no Windows. Esse código é **idêntico** no macOS, mas os testes ainda precisam ser rodados lá.
+- O código comum (`xoomit-core`, `xoomit-render`) passa nos 57 testes unitários no Windows. Esse código é **idêntico** no macOS, mas os testes ainda precisam ser rodados lá.
 - O backend macOS passa por `cargo check` e `clippy` para `aarch64-apple-darwin` ([macOS_Build_Report](macOS_Build_Report.md)).
 
 ## Roteiro a executar

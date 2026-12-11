@@ -6,8 +6,8 @@
 
 | SO | Arquivo |
 |---|---|
-| Windows | `%APPDATA%\RustZoom\settings.toml` (+ `rustzoom.log`) |
-| macOS | `~/Library/Application Support/RustZoom/settings.toml` |
+| Windows | `%APPDATA%\XoomIt\settings.toml` (+ `xoomit.log`) |
+| macOS | `~/Library/Application Support/XoomIt/settings.toml` |
 
 Não exige administrador. Todo campo tem padrão: um arquivo parcial ou antigo continua válido. Se o TOML estiver inválido, o app usa os padrões, avisa e **não** sobrescreve o arquivo.
 
@@ -48,10 +48,10 @@ font_file = ""           # caminho .ttf/.otf (prioridade sobre a família)
 font_size = 36.0
 
 [capture]
-directory = ""           # vazio = <Imagens>/RustZoom
+directory = ""           # vazio = <Imagens>/XoomIt
 
 [recording]
-directory = ""           # vazio = <Vídeos>/RustZoom
+directory = ""           # vazio = <Vídeos>/XoomIt
 fps = 30
 capture_cursor = true
 bitrate_kbps = 8000

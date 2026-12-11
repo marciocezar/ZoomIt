@@ -1,6 +1,6 @@
 ﻿<#
 .SYNOPSIS
-  Diagnóstico do ambiente Windows para desenvolver o RustZoom (somente leitura).
+  Diagnóstico do ambiente Windows para desenvolver o XoomIt (somente leitura).
   Sai com código 1 se faltar algo obrigatório (rustc, cargo, MSVC, Windows SDK).
 #>
 $ErrorActionPreference = 'Continue'
@@ -20,7 +20,7 @@ function First-Line([scriptblock]$sb) {
 }
 function Cmd-Path([string]$n) { (Get-Command $n -ErrorAction SilentlyContinue | Select-Object -First 1).Source }
 
-Write-Host 'RustZoom - diagnóstico do host Windows' -ForegroundColor Cyan
+Write-Host 'XoomIt - diagnóstico do host Windows' -ForegroundColor Cyan
 $os = Get-CimInstance Win32_OperatingSystem
 Show-Item 'Sistema' "$($os.Caption) $($os.Version) build $($os.BuildNumber)" $true
 $arch = if ($env:PROCESSOR_ARCHITEW6432) { $env:PROCESSOR_ARCHITEW6432 } else { $env:PROCESSOR_ARCHITECTURE }
@@ -70,4 +70,4 @@ if ($missing -gt 0) {
     Write-Host "$missing item(ns) obrigatório(s) ausente(s). Veja docs/development/Setup_Windows.md" -ForegroundColor Red
     exit 1
 }
-Write-Host 'Ambiente pronto para compilar o RustZoom.' -ForegroundColor Green
+Write-Host 'Ambiente pronto para compilar o XoomIt.' -ForegroundColor Green

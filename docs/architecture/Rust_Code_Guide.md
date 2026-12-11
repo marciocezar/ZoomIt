@@ -1,13 +1,13 @@
 # Guia do código Rust
 
-Este guia explica **como o código está organizado e por quê**, para quem quer estudar, corrigir ou estender o RustZoom.
+Este guia explica **como o código está organizado e por quê**, para quem quer estudar, corrigir ou estender o XoomIt.
 
 ## 1. Cargo Workspace
 
 ```toml
 [workspace]
 resolver = "3"
-members = ["crates/rustzoom-core", "crates/rustzoom-render", "apps/rustzoom"]
+members = ["crates/xoomit-core", "crates/xoomit-render", "apps/xoomit"]
 ```
 
 - `[workspace.package]` centraliza versão (0.1.0), edição (2024) e licença (MIT). Cada `Cargo.toml` membro usa `version.workspace = true`.
@@ -30,7 +30,7 @@ members = ["crates/rustzoom-core", "crates/rustzoom-render", "apps/rustzoom"]
 
 Não usamos `tray-icon`, `tao`/`winit` nem `wgpu`. A bandeja e as janelas necessárias são poucas e simples, e as APIs nativas dão controle total sobre foco, transparência e exclusão de captura.
 
-## 2. `rustzoom-core`
+## 2. `xoomit-core`
 
 | Módulo | Tipos principais | Observações |
 |---|---|---|
@@ -44,9 +44,9 @@ Não usamos `tray-icon`, `tao`/`winit` nem `wgpu`. A bandeja e as janelas necess
 | `settings` | `Settings` e seções, `resolve`, `sanitize`, `load`, `save` | Gravação atômica (arquivo temporário + rename) |
 | `actions` | `Action`, `Availability`, `Platform` | O que existe em cada SO; o menu usa isso para desabilitar itens planejados |
 | `naming` | `LocalDateTime`, `timestamped_name`, `unique_path` | Nunca sobrescreve: acrescenta `_2`, `_3`… |
-| `log` | `init`, `info`, `warn`, `error` | Arquivo `rustzoom.log`, truncado acima de 1 MiB |
+| `log` | `init`, `info`, `warn`, `error` | Arquivo `xoomit.log`, truncado acima de 1 MiB |
 
-## 3. `rustzoom-render`
+## 3. `xoomit-render`
 
 - `Image { width, height, data: Vec<u8> }` guarda **BGRA** (a ordem nativa de DIBs e de `NSBitmapImageRep` little-endian).
 - O tiny-skia trabalha em RGBA pré-multiplicado. Em vez de converter cada quadro, guardamos BGRA **direto** no `Pixmap` e trocamos R↔B só ao criar a cor da tinta (`paint_color`). Como as operações de composição são simétricas entre os canais, o resultado é correto e não há conversão por pixel.
@@ -74,12 +74,12 @@ Não usamos `tray-icon`, `tao`/`winit` nem `wgpu`. A bandeja e as janelas necess
 
 Toda decisão é testada em `session.rs::tests`, sem nenhuma janela.
 
-## 5. Backend Windows (`apps/rustzoom/src/win`)
+## 5. Backend Windows (`apps/xoomit/src/win`)
 
 | Arquivo | Conteúdo |
 |---|---|
-| `mod.rs` | `run()`: mutex de instância única, `SetProcessDpiAwarenessContext` (via manifest), janela oculta `RustZoomMain`, bandeja, hotkeys, loop `GetMessageW`. `on_action` despacha cada `Action`. Indicador REC. Menu da bandeja |
-| `overlay.rs` | Janela `RustZoomOverlay` (`WS_POPUP`, `WS_EX_TOPMOST \| WS_EX_TOOLWINDOW`) do tamanho do monitor. Traduz `WM_*` → `InputEvent`. Desenha com `SetDIBitsToDevice`. Timers: tick de animação (15 ms, só quando `needs_ticks`) e relógio do temporizador (250 ms) |
+| `mod.rs` | `run()`: mutex de instância única, `SetProcessDpiAwarenessContext` (via manifest), janela oculta `XoomItMain`, bandeja, hotkeys, loop `GetMessageW`. `on_action` despacha cada `Action`. Indicador REC. Menu da bandeja |
+| `overlay.rs` | Janela `XoomItOverlay` (`WS_POPUP`, `WS_EX_TOPMOST \| WS_EX_TOOLWINDOW`) do tamanho do monitor. Traduz `WM_*` → `InputEvent`. Desenha com `SetDIBitsToDevice`. Timers: tick de animação (15 ms, só quando `needs_ticks`) e relógio do temporizador (250 ms) |
 | `capture.rs` | `ScreenGrabber` (DIB top-down persistente + `BitBlt` com `CAPTUREBLT`, cursor opcional via `DrawIconEx`) |
 | `live_zoom.rs` | `MagInitialize` + `MagSetFullscreenTransform`; suavização do centro |
 | `recorder.rs` | Thread de gravação: `MFStartup` → `MFCreateSinkWriterFromURL` → tipo de saída H.264, entrada RGB32 → `WriteSample` em ritmo de fps → `Finalize` |
@@ -94,7 +94,7 @@ Toda decisão é testada em `session.rs::tests`, sem nenhuma janela.
 
 O crate `windows` expõe as funções Win32 como `unsafe fn`. Por convenção, cada bloco `unsafe` é o menor possível e fica dentro de uma função segura que garante as invariantes (handles válidos, buffers do tamanho certo). Recursos são liberados em `Drop`.
 
-## 6. Backend macOS (`apps/rustzoom/src/mac`)
+## 6. Backend macOS (`apps/xoomit/src/mac`)
 
 | Arquivo | Conteúdo |
 |---|---|

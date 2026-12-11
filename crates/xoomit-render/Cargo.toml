@@ -1,0 +1,13 @@
+[package]
+name = "xoomit-render"
+description = "Software compositor for XoomIt overlays (zoomed snapshot + annotations + text), PNG export and the app icon."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+xoomit-core.workspace = true
+tiny-skia.workspace = true
+ab_glyph.workspace = true
+png.workspace = true

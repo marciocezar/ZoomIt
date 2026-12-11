@@ -2,7 +2,7 @@
 
 ## Objetivo
 
-Instalar o REA e o Ghidra de forma controlada (autorizado pelo usuário em 2026-12-10), analisar estaticamente o `ZoomIt64.exe` em modo de estudo e registrar evidências e hipóteses. Nada aqui foi copiado para o RustZoom.
+Instalar o REA e o Ghidra de forma controlada (autorizado pelo usuário em 2026-12-10), analisar estaticamente o `ZoomIt64.exe` em modo de estudo e registrar evidências e hipóteses. Nada aqui foi copiado para o XoomIt.
 
 ## Ambiente e versões
 
@@ -69,11 +69,11 @@ Pontos de uso de APIs de interesse (referências ao ponteiro da IAT; contagem **
 
 ## Hipóteses (não verificadas por desmontagem)
 
-1. **Magnification e Direct3D são carregados dinamicamente.** Os nomes não estão nos imports, mas as strings `magnification.dll`, `Mag*`, `D3D11CreateDevice` e `CreateDirect3D11DeviceFromDXGIDevice` existem no binário ([Reference_Analysis](Reference_Analysis.md)). Isso é coerente com `LoadLibrary` + `GetProcAddress`. O RustZoom liga `Magnification.dll` estaticamente, o que é mais simples e funciona em todo Windows 10/11.
-2. **Captura de gravação via Windows.Graphics.Capture (WinRT).** Apontam para isso `RoGetActivationFactory`, as strings `GraphicsCaptureItem`/`IsCursorCaptureEnabled` e a ausência de `MFCreateSinkWriterFromURL` nos imports (o writer provavelmente é obtido por outra fábrica ou carregado dinamicamente). O RustZoom usa GDI `BitBlt` + SinkWriter, e WGC está no [Roadmap](../docs/Roadmap.md).
-3. **O grande número de referências a `RegisterHotKey`/`UnregisterHotKey`** sugere registro por funcionalidade e temporário (ex.: teclas válidas só durante um modo), o mesmo padrão adotado de forma independente pelo RustZoom no Live Zoom (Ctrl+↑/↓/Esc temporários).
+1. **Magnification e Direct3D são carregados dinamicamente.** Os nomes não estão nos imports, mas as strings `magnification.dll`, `Mag*`, `D3D11CreateDevice` e `CreateDirect3D11DeviceFromDXGIDevice` existem no binário ([Reference_Analysis](Reference_Analysis.md)). Isso é coerente com `LoadLibrary` + `GetProcAddress`. O XoomIt liga `Magnification.dll` estaticamente, o que é mais simples e funciona em todo Windows 10/11.
+2. **Captura de gravação via Windows.Graphics.Capture (WinRT).** Apontam para isso `RoGetActivationFactory`, as strings `GraphicsCaptureItem`/`IsCursorCaptureEnabled` e a ausência de `MFCreateSinkWriterFromURL` nos imports (o writer provavelmente é obtido por outra fábrica ou carregado dinamicamente). O XoomIt usa GDI `BitBlt` + SinkWriter, e WGC está no [Roadmap](../docs/Roadmap.md).
+3. **O grande número de referências a `RegisterHotKey`/`UnregisterHotKey`** sugere registro por funcionalidade e temporário (ex.: teclas válidas só durante um modo), o mesmo padrão adotado de forma independente pelo XoomIt no Live Zoom (Ctrl+↑/↓/Esc temporários).
 4. **`.rsrc` de 60 MB** indica recursos embutidos volumosos (provavelmente mídia ou dados de interface), sem relação com a lógica de zoom.
-5. **Sem rede:** nenhuma API HTTP importada. Compatível com um app totalmente local, mesmo princípio do RustZoom.
+5. **Sem rede:** nenhuma API HTTP importada. Compatível com um app totalmente local, mesmo princípio do XoomIt.
 
 ## Limitações
 

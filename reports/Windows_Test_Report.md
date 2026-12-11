@@ -2,15 +2,15 @@
 
 ## Objetivo
 
-Verificar o RustZoom 0.1.0 no host Windows atual, com evidências.
+Verificar o XoomIt 0.1.0 no host Windows atual, com evidências.
 
 ## Ambiente
 
-Windows 11 Education 10.0.26300, 1 monitor 1920×1080 (escala 100%), GPUs NVIDIA T500 + Intel Iris Xe. Build release de `target/release/rustzoom.exe`.
+Windows 11 Education 10.0.26300, 1 monitor 1920×1080 (escala 100%), GPUs NVIDIA T500 + Intel Iris Xe. Build release de `target/release/xoomit.exe`.
 
 ## Ferramentas
 
-`cargo test`, `scripts/test/windows-smoke.ps1` (SendInput + captura de tela + clipboard), `scripts/test/windows-perf.ps1`, `apps/rustzoom/examples/mp4_frame.rs` (Media Foundation SourceReader).
+`cargo test`, `scripts/test/windows-smoke.ps1` (SendInput + captura de tela + clipboard), `scripts/test/windows-perf.ps1`, `apps/xoomit/examples/mp4_frame.rs` (Media Foundation SourceReader).
 
 ## Resultados
 
@@ -18,8 +18,8 @@ Windows 11 Education 10.0.26300, 1 monitor 1920×1080 (escala 100%), GPUs NVIDIA
 
 | Crate | Testes | Resultado |
 |---|---|---|
-| rustzoom-core | 46 | ✅ todos passam |
-| rustzoom-render | 11 | ✅ todos passam (inclui texto com Segoe UI real) |
+| xoomit-core | 46 | ✅ todos passam |
+| xoomit-render | 11 | ✅ todos passam (inclui texto com Segoe UI real) |
 
 ### E2E (`smoke_results.json`): 17/17 OK
 
@@ -28,7 +28,7 @@ Windows 11 Education 10.0.26300, 1 monitor 1920×1080 (escala 100%), GPUs NVIDIA
 | 1 | Zoom: overlay aparece (Ctrl+1) | ✅ | ≈245 ms incluindo ≈160 ms da simulação de tecla do script |
 | 2 | Desenho: overlay continua ativo | ✅ | |
 | 3 | Ctrl+C copia imagem | ✅ | 1920×1080 no clipboard |
-| 4 | Ctrl+S salva PNG | ✅ | em `Pictures\RustZoom` (OneDrive) |
+| 4 | Ctrl+S salva PNG | ✅ | em `Pictures\XoomIt` (OneDrive) |
 | 5 | Esc encerra o zoom | ✅ | |
 | 6 | Desenhar sem zoom (Ctrl+2) | ✅ | |
 | 7 | Esc encerra o desenho | ✅ | |
@@ -52,7 +52,7 @@ A primeira execução do script teve falsos negativos: o PowerShell converte `$n
 | Arquivo | Conferido |
 |---|---|
 | `01_zoom_2x.png`, `02_zoom_2_5x_pan.png` | Ampliação nítida e deslocamento correto |
-| `03_draw_shapes_text.png` | Caneta, linha, retângulo, elipse, seta, marca-texto e texto "RustZoom: texto ção" com acentos corretos |
+| `03_draw_shapes_text.png` | Caneta, linha, retângulo, elipse, seta, marca-texto e texto "XoomIt: texto ção" com acentos corretos |
 | `04_after_undo.png` | Último item removido |
 | `05_whiteboard.png`, `06_blackboard.png` | Fundos com anotações preservadas |
 | `07_draw_nozoom.png` | Desenho a 1× |

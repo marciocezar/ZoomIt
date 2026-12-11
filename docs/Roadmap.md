@@ -9,7 +9,7 @@ Windows completo: bandeja, atalhos, zoom, Live Zoom, desenho, texto, captura, re
 ## 0.2 — validação macOS
 
 - [ ] Executar o [roteiro de testes macOS](testing/Testing.md#roteiro-de-validação-macos-a-executar-em-um-mac) em um Mac Apple Silicon e corrigir o que surgir.
-- [ ] Gerar e testar `RustZoom.app`/DMG.
+- [ ] Gerar e testar `XoomIt.app`/DMG.
 - [ ] Janela de Preferências nativa no macOS.
 
 ## 0.3 — desempenho e paridade

@@ -6,7 +6,7 @@
 # Uso:  sh scripts/test/linux-docker.sh [imagem]      (padrão: rust:1-bookworm)
 #
 # O código é montado em /src; registry e target ficam em volumes Docker
-# (rustzoom-cargo, rustzoom-target) para não misturar binários Linux com os do host.
+# (xoomit-cargo, xoomit-target) para não misturar binários Linux com os do host.
 set -eu
 ROOT=$(cd "$(dirname "$0")/../.." && pwd)
 IMAGE=${1:-rust:1-bookworm}
@@ -14,8 +14,8 @@ command -v docker >/dev/null || { echo "docker não encontrado"; exit 2; }
 
 docker run --rm \
     -v "$ROOT":/src \
-    -v rustzoom-cargo:/usr/local/cargo/registry \
-    -v rustzoom-target:/target \
+    -v xoomit-cargo:/usr/local/cargo/registry \
+    -v xoomit-target:/target \
     -e CARGO_TARGET_DIR=/target \
     -e CARGO_TERM_COLOR=never \
     -w /src "$IMAGE" sh -euc '
@@ -30,23 +30,23 @@ docker run --rm \
         echo "== testes"
         cargo test --locked --workspace
         echo "== build"
-        cargo build --locked -p rustzoom
+        cargo build --locked -p xoomit
         echo "== E2E (Xvfb)"
-        sh scripts/test/linux-smoke.sh /target/debug/rustzoom
+        sh scripts/test/linux-smoke.sh /target/debug/xoomit
         echo "== pacotes (tar.gz + .deb) e instalação por usuário"
         sh scripts/release/package-linux.sh 0.1.0
         H=$(mktemp -d)
-        PKG=dist/RustZoom-0.1.0-linux-$(uname -m)
+        PKG=dist/XoomIt-0.1.0-linux-$(uname -m)
         HOME=$H sh "$PKG/install.sh" --no-start --autostart
-        test -x "$H/.local/bin/rustzoom"
-        test -f "$H/.local/share/applications/rustzoom.desktop"
-        test -f "$H/.local/share/icons/hicolor/64x64/apps/rustzoom.png"
-        grep -q "^Exec=$H/.local/bin/rustzoom" "$H/.config/autostart/rustzoom.desktop"
-        HOME=$H "$H/.local/bin/rustzoom" --version
+        test -x "$H/.local/bin/xoomit"
+        test -f "$H/.local/share/applications/xoomit.desktop"
+        test -f "$H/.local/share/icons/hicolor/64x64/apps/xoomit.png"
+        grep -q "^Exec=$H/.local/bin/xoomit" "$H/.config/autostart/xoomit.desktop"
+        HOME=$H "$H/.local/bin/xoomit" --version
         HOME=$H sh "$PKG/uninstall.sh" --purge
-        test ! -e "$H/.local/bin/rustzoom" && test ! -e "$H/.config/autostart/rustzoom.desktop"
+        test ! -e "$H/.local/bin/xoomit" && test ! -e "$H/.config/autostart/xoomit.desktop"
         echo "instalação/remoção por usuário: OK"
-        dpkg -i dist/rustzoom_0.1.0_$(dpkg --print-architecture).deb >/dev/null
-        rustzoom --version && dpkg -L rustzoom | grep -E "bin/rustzoom|applications|64x64"
+        dpkg -i dist/xoomit_0.1.0_$(dpkg --print-architecture).deb >/dev/null
+        xoomit --version && dpkg -L xoomit | grep -E "bin/xoomit|applications|64x64"
         echo "pacote .deb: OK"
     '

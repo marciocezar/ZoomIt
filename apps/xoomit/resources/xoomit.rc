@@ -1,0 +1,30 @@
+// Recursos do executável Windows do XoomIt.
+// 1 = ícone principal; RT_MANIFEST (24) id 1 = manifest do processo.
+1 ICON "../../../assets/icons/xoomit.ico"
+1 24 "xoomit.manifest"
+
+1 VERSIONINFO
+FILEVERSION 0,1,0,0
+PRODUCTVERSION 0,1,0,0
+FILEOS 0x40004
+FILETYPE 0x1
+BEGIN
+  BLOCK "StringFileInfo"
+  BEGIN
+    BLOCK "041604B0"
+    BEGIN
+      VALUE "CompanyName", "XoomIt (projeto pessoal)"
+      VALUE "FileDescription", "XoomIt - zoom, anotacao e captura de tela"
+      VALUE "FileVersion", "0.1.0"
+      VALUE "InternalName", "xoomit"
+      VALUE "OriginalFilename", "xoomit.exe"
+      VALUE "ProductName", "XoomIt"
+      VALUE "ProductVersion", "0.1.0"
+      VALUE "LegalCopyright", "Implementacao independente. Nao afiliado a Microsoft/Sysinternals."
+    END
+  END
+  BLOCK "VarFileInfo"
+  BEGIN
+    VALUE "Translation", 0x0416, 1200
+  END
+END

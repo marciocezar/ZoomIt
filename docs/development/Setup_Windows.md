@@ -26,7 +26,7 @@ make run
 
 ## WSL2
 
-O diretório `/mnt/c/_code/ZoomIt` é o **mesmo** checkout físico. Não clone de novo. O app é Win32, então compile e rode pelo Windows (PowerShell). No WSL só faz sentido rodar `cargo test -p rustzoom-core -p rustzoom-render` (núcleo portável) com um `CARGO_TARGET_DIR` separado, como `~/.cache/rustzoom-target`, para não disputar a pasta `target/` com o Windows.
+O diretório `/mnt/c/_code/ZoomIt` é o **mesmo** checkout físico. Não clone de novo. O app é Win32, então compile e rode pelo Windows (PowerShell). No WSL só faz sentido rodar `cargo test -p xoomit-core -p xoomit-render` (núcleo portável) com um `CARGO_TARGET_DIR` separado, como `~/.cache/xoomit-target`, para não disputar a pasta `target/` com o Windows.
 
 ## Observação sobre o Make do Chocolatey
 

@@ -1,19 +1,19 @@
 ﻿<#
 .SYNOPSIS
-  Medições objetivas de desempenho do RustZoom no Windows.
+  Medições objetivas de desempenho do XoomIt no Windows.
 
 .DESCRIPTION
-  Inicia uma instância nova do RustZoom e mede: inicialização, CPU/memória em
+  Inicia uma instância nova do XoomIt e mede: inicialização, CPU/memória em
   repouso, latência de ativação do zoom, CPU no zoom estático, no Live Zoom e
   durante a gravação, memória após uso e tempo de encerramento (WM_CLOSE).
   Usa SendInput (teclado/mouse) por ~45 s: não use o computador enquanto roda.
-  A gravação curta gerada fica em <Vídeos>\RustZoom (arquivo do usuário).
+  A gravação curta gerada fica em <Vídeos>\XoomIt (arquivo do usuário).
 
 .PARAMETER Exe
-  Caminho do rustzoom.exe (padrão: target\release\rustzoom.exe).
+  Caminho do xoomit.exe (padrão: target\release\xoomit.exe).
 #>
 param(
-    [string]$Exe = (Join-Path $PSScriptRoot '..\..\target\release\rustzoom.exe'),
+    [string]$Exe = (Join-Path $PSScriptRoot '..\..\target\release\xoomit.exe'),
     [string]$Out = (Join-Path $PSScriptRoot '..\..\reports\evidence\windows\perf_results.json')
 )
 $ErrorActionPreference = 'Stop'
@@ -57,7 +57,7 @@ function Measure-Cpu($p, [scriptblock]$during, [int]$ms) {
 }
 
 # Usa somente uma instância nova, iniciada por este script.
-if (Get-Process rustzoom -ErrorAction SilentlyContinue) { throw 'Feche o RustZoom em execução antes de medir (instância única).' }
+if (Get-Process xoomit -ErrorAction SilentlyContinue) { throw 'Feche o XoomIt em execução antes de medir (instância única).' }
 $r = [ordered]@{ exe = $Exe; exe_bytes = (Get-Item $Exe).Length; cpus = [Environment]::ProcessorCount; screen = "$($scr.Width)x$($scr.Height)"; date = (Get-Date).ToString('s') }
 
 $sw = [Diagnostics.Stopwatch]::StartNew()
@@ -74,7 +74,7 @@ $lat = @()
 for ($k = 0; $k -lt 5; $k++) {
     [PerfInj]::SetCursorPos($cx, $cy) | Out-Null; Start-Sleep -Milliseconds 300
     $t = [Diagnostics.Stopwatch]::StartNew(); Chord '1'
-    while (-not (Visible 'RustZoomOverlay') -and $t.ElapsedMilliseconds -lt 3000) { Start-Sleep -Milliseconds 2 }
+    while (-not (Visible 'XoomItOverlay') -and $t.ElapsedMilliseconds -lt 3000) { Start-Sleep -Milliseconds 2 }
     $lat += $t.ElapsedMilliseconds
     Start-Sleep -Milliseconds 400; [PerfInj]::Key(0x1B, $false); [PerfInj]::Key(0x1B, $true); Start-Sleep -Milliseconds 500
 }
@@ -88,7 +88,7 @@ Chord '4'; Start-Sleep -Milliseconds 800
 $r.live_zoom_moving_mouse = Measure-Cpu $p { param($ms) Wiggle $ms } 5000
 Chord '4'; Start-Sleep -Milliseconds 800
 
-$log = Join-Path $env:APPDATA 'RustZoom\rustzoom.log'
+$log = Join-Path $env:APPDATA 'XoomIt\xoomit.log'
 Chord '5'; Start-Sleep -Milliseconds 500
 $r.recording_moving_mouse = Measure-Cpu $p { param($ms) Wiggle $ms } 6000
 Chord '5'; Start-Sleep -Seconds 3
@@ -101,13 +101,13 @@ Start-Sleep -Seconds 3
 $r.after_use_idle = Measure-Cpu $p { param($ms) Start-Sleep -Milliseconds $ms } 5000
 
 # Encerramento gracioso: WM_CLOSE na janela oculta principal.
-$h = [PerfInj]::FindWindow('RustZoomMain', [NullString]::Value)
+$h = [PerfInj]::FindWindow('XoomItMain', [NullString]::Value)
 $t = [Diagnostics.Stopwatch]::StartNew()
 [PerfInj]::PostMessage($h, 0x0010, [IntPtr]::Zero, [IntPtr]::Zero) | Out-Null
 $exited = $p.WaitForExit(10000)
 $r.shutdown = [ordered]@{ graceful = $exited; ms = $t.ElapsedMilliseconds; exit_code = $(if ($exited) { $p.ExitCode } else { $null }) }
 if (-not $exited) { Stop-Process -Id $p.Id -Force }
-$r.orphan_processes = @(Get-Process rustzoom -ErrorAction SilentlyContinue).Count
+$r.orphan_processes = @(Get-Process xoomit -ErrorAction SilentlyContinue).Count
 
 $r | ConvertTo-Json -Depth 4 | Set-Content -Encoding utf8 $Out
 $r | ConvertTo-Json -Depth 4

@@ -33,7 +33,7 @@ Modificadores: `Ctrl`/`Control`, `Shift`, `Alt`/`Option`, `Win`/`Cmd`/`Meta`/`Su
 ## Conflitos
 
 1. **Internos** (o mesmo atalho para duas funções): detectados por `HotkeySettings::resolve()` antes do registro; a segunda é ignorada e o usuário é avisado.
-2. **Com outros programas ou o sistema**: o SO recusa o registro (`RegisterHotKey` falha / `eventHotKeyExistsErr`). O RustZoom avisa e **não** tenta forçar.
+2. **Com outros programas ou o sistema**: o SO recusa o registro (`RegisterHotKey` falha / `eventHotKeyExistsErr`). O XoomIt avisa e **não** tenta forçar.
 
 No macOS, evite Control+←/→ (Mission Control, trocar de Space), Command+Space (Spotlight), Command+Shift+3/4/5 (capturas do sistema) e Control+Command+Q.
 

@@ -35,4 +35,4 @@ make install-linux    # instala em ~/.local
 
 ## Wayland
 
-O RustZoom roda como cliente X11 via XWayland. Atalhos globais pelo X11 não funcionam com janelas Wayland em foco. Configure nos atalhos do ambiente: `rustzoom --action zoom`, `draw`, `timer`, `snip`, `snip-save`, `show-timer`, `reload` e `quit`. Limitações completas em [Linux_APIs](../linux/Linux_APIs.md#x11--wayland).
+O XoomIt roda como cliente X11 via XWayland. Atalhos globais pelo X11 não funcionam com janelas Wayland em foco. Configure nos atalhos do ambiente: `xoomit --action zoom`, `draw`, `timer`, `snip`, `snip-save`, `show-timer`, `reload` e `quit`. Limitações completas em [Linux_APIs](../linux/Linux_APIs.md#x11--wayland).

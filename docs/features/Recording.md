@@ -12,12 +12,12 @@
   - o Live Zoom e o desenho continuam disponíveis e aparecem no vídeo.
 - Ao terminar, um balão mostra o caminho do arquivo.
 
-Arquivo: `<Vídeos>/RustZoom/RustZoom_Rec_AAAA-MM-DD_HH-MM-SS.mp4` (`recording.directory`).
+Arquivo: `<Vídeos>/XoomIt/XoomIt_Rec_AAAA-MM-DD_HH-MM-SS.mp4` (`recording.directory`).
 
 ## Implementação
 
 ```text
-thread "rustzoom-recorder"
+thread "xoomit-recorder"
   MFStartup
   IMFSinkWriter ← MFCreateSinkWriterFromURL(.mp4, MF_READWRITE_ENABLE_HARDWARE_TRANSFORMS)
      saída: H.264, bitrate = recording.bitrate_kbps (8000), fps = recording.fps (30)
@@ -33,7 +33,7 @@ Dimensões são arredondadas para números pares (exigência do H.264). O ritmo 
 ## Resultados medidos
 
 - 189 quadros em 6,3 s = **30 fps efetivos** a 1920×1080, com ≈70% de um núcleo.
-- O quadro extraído do MP4 (`apps/rustzoom/examples/mp4_frame.rs`) foi conferido: orientação, cores e cursor corretos, e indicador REC ausente.
+- O quadro extraído do MP4 (`apps/xoomit/examples/mp4_frame.rs`) foi conferido: orientação, cores e cursor corretos, e indicador REC ausente.
 
 ## Privacidade
 

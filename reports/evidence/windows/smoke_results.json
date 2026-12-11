@@ -12,7 +12,7 @@
                                 "ok":  true
                             },
     "Ctrl+S salva PNG":  {
-                             "detail":  "<Imagens>\\RustZoom",
+                             "detail":  "<Imagens>\\XoomIt",
                              "ok":  true
                          },
     "Esc encerra o zoom":  {
@@ -60,7 +60,7 @@
                                           "ok":  true
                                       },
     "Gravação gera MP4":  {
-                              "detail":  "RustZoom_Rec_2026-12-10_11-01-11.mp4 2995 KB",
+                              "detail":  "XoomIt_Rec_2026-12-10_11-01-11.mp4 2995 KB",
                               "ok":  true
                           },
     "Processo continua vivo":  {

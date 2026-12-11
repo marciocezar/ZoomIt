@@ -1,5 +1,5 @@
 #!/bin/sh
-# Remove o RustZoom do Mac e zera as permissões de privacidade (TCC) dele.
+# Remove o XoomIt do Mac e zera as permissões de privacidade (TCC) dele.
 #
 # Uso:
 #   sh scripts/release/uninstall-macos.sh            # app + permissões
@@ -12,7 +12,7 @@
 set -u
 [ "$(uname -s)" = Darwin ] || { echo 'uninstall-macos exige macOS.'; exit 1; }
 
-BUNDLE_ID=dev.rustzoom.RustZoom
+BUNDLE_ID=dev.xoomit.XoomIt
 PURGE=0
 for a in "$@"; do
   case "$a" in
@@ -22,9 +22,9 @@ for a in "$@"; do
   esac
 done
 
-echo '> encerrando o RustZoom'
-pkill -x rustzoom 2>/dev/null && sleep 1
-pkill -9 -x rustzoom 2>/dev/null || true
+echo '> encerrando o XoomIt'
+pkill -x xoomit 2>/dev/null && sleep 1
+pkill -9 -x xoomit 2>/dev/null || true
 
 echo "> zerando permissões de privacidade de $BUNDLE_ID"
 for svc in ScreenCapture Accessibility ListenEvent PostEvent Microphone AppleEvents; do
@@ -43,7 +43,7 @@ import plistlib, sys
 p = sys.argv[1]
 with open(p, "rb") as f:
     d = plistlib.load(f)
-gone = [k for k in list(d) if "rustzoom" in k.lower()]
+gone = [k for k in list(d) if "xoomit" in k.lower()]
 for k in gone:
     del d[k]
 if gone:
@@ -56,12 +56,12 @@ PY
   else
     echo '  sem acesso ao arquivo. Dê "Acesso Total ao Disco" ao Terminal'
     echo '  (Ajustes › Privacidade e Segurança) e rode de novo, ou remova o'
-    echo '  RustZoom na lista de Gravação de Tela com o botão "−".'
+    echo '  XoomIt na lista de Gravação de Tela com o botão "−".'
   fi
 fi
 
 LSREGISTER=/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister
-for app in /Applications/RustZoom.app "$HOME/Applications/RustZoom.app"; do
+for app in /Applications/XoomIt.app "$HOME/Applications/XoomIt.app"; do
   if [ -d "$app" ]; then
     echo "> removendo $app"
     "$LSREGISTER" -u "$app" >/dev/null 2>&1 || true
@@ -71,7 +71,7 @@ done
 
 if [ "$PURGE" = 1 ]; then
   echo '> removendo configurações, log e caches'
-  for d in "$HOME/Library/Application Support/RustZoom" \
+  for d in "$HOME/Library/Application Support/XoomIt" \
            "$HOME/Library/Caches/$BUNDLE_ID" \
            "$HOME/Library/Saved Application State/$BUNDLE_ID.savedState" \
            "$HOME/Library/HTTPStorages/$BUNDLE_ID" \
@@ -80,17 +80,17 @@ if [ "$PURGE" = 1 ]; then
     if rm -rf "$d"; then echo "  removido: $d"; else echo "  FALHOU: $d"; fi
   done
   defaults delete "$BUNDLE_ID" >/dev/null 2>&1 || true
-  [ -e "$HOME/Library/Application Support/RustZoom" ] \
-    && echo '  ! a pasta de configuração ainda existe (feche o RustZoom e rode de novo)'
+  [ -e "$HOME/Library/Application Support/XoomIt" ] \
+    && echo '  ! a pasta de configuração ainda existe (feche o XoomIt e rode de novo)'
 else
-  echo '> configurações mantidas em ~/Library/Application Support/RustZoom (use --purge para apagar)'
+  echo '> configurações mantidas em ~/Library/Application Support/XoomIt (use --purge para apagar)'
 fi
 
 cat <<'EOF'
 
-RustZoom removido.
+XoomIt removido.
 - Se "Iniciar no login" estava ligado, confira Ajustes do Sistema › Geral ›
-  Itens de Início e remova uma entrada "RustZoom" que tenha sobrado.
-- Em Privacidade e Segurança › Gravação de Tela, uma linha antiga do RustZoom
+  Itens de Início e remova uma entrada "XoomIt" que tenha sobrado.
+- Em Privacidade e Segurança › Gravação de Tela, uma linha antiga do XoomIt
   pode continuar listada até reabrir os Ajustes; pode removê-la com o botão "−".
 EOF

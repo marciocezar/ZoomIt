@@ -1,4 +1,4 @@
-# APIs do macOS usadas pelo RustZoom
+# APIs do macOS usadas pelo XoomIt
 
 > **Estado de validação:** o backend macOS foi escrito e **compila** para `aarch64-apple-darwin` (`make check-macos`, sem erros nem avisos de clippy). **Não foi executado em um Mac.** Tudo abaixo descreve o código, não um comportamento observado. Ver [macOS_Test_Report](../../reports/macOS_Test_Report.md).
 

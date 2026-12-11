@@ -1,5 +1,5 @@
 #!/bin/sh
-# Diagnóstico do host macOS para o RustZoom (somente leitura).
+# Diagnóstico do host macOS para o XoomIt (somente leitura).
 # Sai com código 1 se faltar algo obrigatório.
 missing=0
 
@@ -14,7 +14,7 @@ show() { # nome valor obrigatorio(0/1)
 first() { "$@" 2>&1 | head -n 1; }
 has() { command -v "$1" >/dev/null 2>&1; }
 
-echo 'RustZoom - diagnóstico do host macOS'
+echo 'XoomIt - diagnóstico do host macOS'
 [ "$(uname -s)" = Darwin ] || { echo 'Este script exige macOS.'; exit 1; }
 show 'macOS' "$(sw_vers -productVersion) ($(sw_vers -buildVersion))" 1
 arch=$(uname -m)
@@ -47,4 +47,4 @@ if [ "$missing" -gt 0 ]; then
   echo "$missing item(ns) obrigatório(s) ausente(s). Veja docs/development/Setup_macOS.md"
   exit 1
 fi
-echo 'Ambiente pronto para compilar o RustZoom.'
+echo 'Ambiente pronto para compilar o XoomIt.'

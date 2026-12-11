@@ -1,4 +1,4 @@
-# RustZoom — automação de build, testes, pacotes e documentação.
+# XoomIt — automação de build, testes, pacotes e documentação.
 #
 # Funciona em dois hosts:
 #   - Windows (GNU Make 4.x; as receitas rodam no PowerShell)
@@ -52,7 +52,7 @@ endif
         install-linux uninstall-linux release checksums docs diagrams icons clean
 
 help:
-	@echo 'RustZoom $(VERSION) - host detectado: $(HOST)'
+	@echo 'XoomIt $(VERSION) - host detectado: $(HOST)'
 	@echo ''
 	@echo 'Diagnostico:  doctor | doctor-windows | doctor-macos | doctor-linux'
 	@echo 'Setup:        setup-windows | setup-macos'
@@ -119,19 +119,19 @@ build-linux:
 # Verificação de tipos do backend macOS a partir de qualquer host (não linka,
 # não executa; NÃO substitui o teste em um Mac real).
 check-macos:
-	cargo check -p rustzoom --target aarch64-apple-darwin
-	cargo clippy -p rustzoom --target aarch64-apple-darwin -- -D warnings
+	cargo check -p xoomit --target aarch64-apple-darwin
+	cargo clippy -p xoomit --target aarch64-apple-darwin -- -D warnings
 
 # Verificação de tipos do backend Linux a partir de qualquer host (requer
 # `rustup target add x86_64-unknown-linux-gnu`; não linka nem executa).
 # Para compilar, testar e rodar o E2E de verdade fora do Linux: test-linux-docker.
 LINUX_TARGET ?= x86_64-unknown-linux-gnu
 check-linux:
-	cargo check -p rustzoom --all-targets --target $(LINUX_TARGET)
-	cargo clippy -p rustzoom --all-targets --target $(LINUX_TARGET) -- -D warnings
+	cargo check -p xoomit --all-targets --target $(LINUX_TARGET)
+	cargo clippy -p xoomit --all-targets --target $(LINUX_TARGET) -- -D warnings
 
 run:
-	cargo run --release -p rustzoom
+	cargo run --release -p xoomit
 
 # ------------------------------------------------------------------ qualidade
 test:
@@ -142,12 +142,12 @@ smoke-windows:
 
 # E2E num servidor X virtual (Xvfb): não toca na sua sessão gráfica.
 smoke-linux:
-	$(NEED_LINUX)cargo build -p rustzoom
-	sh scripts/test/linux-smoke.sh $${CARGO_TARGET_DIR:-target}/debug/rustzoom
+	$(NEED_LINUX)cargo build -p xoomit
+	sh scripts/test/linux-smoke.sh $${CARGO_TARGET_DIR:-target}/debug/xoomit
 
 # Confere empiricamente o formato de pixel do servidor X atual (PutImage -> GetImage).
 selftest-linux:
-	$(NEED_LINUX)cargo run -p rustzoom -- --selftest-pixels
+	$(NEED_LINUX)cargo run -p xoomit -- --selftest-pixels
 
 # clippy + testes + build + pacotes + E2E em Xvfb dentro de um container Debian.
 test-linux-docker:
@@ -185,7 +185,7 @@ uninstall-macos:
 install-linux:
 	$(NEED_LINUX)sh scripts/release/install-linux.sh $(VERSION) $(if $(AUTOSTART),--autostart,)
 
-# Remove a instalação por usuário. PURGE=1 apaga também ~/.config/RustZoom.
+# Remove a instalação por usuário. PURGE=1 apaga também ~/.config/XoomIt.
 uninstall-linux:
 	$(NEED_LINUX)sh scripts/release/uninstall-linux.sh $(if $(PURGE),--purge,)
 
@@ -217,7 +217,7 @@ else
 endif
 
 icons:
-	cargo run --release -p rustzoom-render --example make_icons
+	cargo run --release -p xoomit-render --example make_icons
 
 # -------------------------------------------------------------------- limpeza
 clean:
