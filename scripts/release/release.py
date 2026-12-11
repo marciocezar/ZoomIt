@@ -252,6 +252,11 @@ def write_indexes():
         for name, osname, desc, e in rows:
             t.append("| %s | [%s](%s) · %s | %s | %s | %s |" % (
                 osname, name, link(name), desc, e["version"], human(e["size"]), e["date"]))
+        have = {r[0] for r in rows}
+        for name, osname, desc in FILES:
+            if name not in have:
+                t.append("| %s | %s · %s | pendente: rode `make publish` num %s | — | — |" % (
+                    osname, name, desc, osname))
         return "\n".join(t)
 
     versions = sorted({e["version"] for _, _, _, e in rows})

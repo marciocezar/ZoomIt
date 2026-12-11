@@ -31,6 +31,9 @@ O `Makefile` funciona no Windows (GNU Make; as receitas rodam no PowerShell 64-b
 | `package-macos` | macOS | `.app` + `.icns` + codesign + ZIP + DMG (+ notarização opcional) |
 | `package-linux` | Linux | `dist/XoomIt-<v>-linux-<arch>.tar.gz` (binário, .desktop, ícones, install.sh) e `.deb` se houver `dpkg-deb` |
 | `install-linux` / `uninstall-linux` | Linux | Instala em `~/.local` (sem sudo; `AUTOSTART=1`) / remove (`PURGE=1` apaga `~/.config/XoomIt`) |
+| `set-version` | qualquer | `VERSION=x.y.z`: troca a versão em `Cargo.toml`/`Cargo.lock`, `Makefile`, `make.ps1`, recursos do `.exe` (`xoomit.rc`, manifest), padrões dos scripts de pacote e abre a seção no CHANGELOG |
+| `publish` | qualquer | `VERSION=x.y.z`: `set-version` + pacotes do host (Windows: ZIP · macOS: DMG · Linux: tar.gz/.deb; fora do Linux, também Linux x86_64/ARM64 via Docker) → `downloads/` com nomes fixos, `downloads/manifest.json`, `SHA256SUMS.txt`, tabela do README, commit, tag `v<versão>` e push. `NO_PUSH=1` não envia; `NO_LINUX=1` pula o Docker |
+| `package-linux-docker` | qualquer com Docker | Pacote Linux em container Debian 12 (`PLATFORM=linux/amd64` padrão ou `linux/arm64`) |
 | `release` | ambos | fmt-check + lint + test + package do host + checksums |
 | `checksums` | ambos | `dist/SHA256SUMS.txt` |
 | `docs` | ambos | `cargo doc` + verificação de links e PNGs (`scripts/build/check_docs.py`) |

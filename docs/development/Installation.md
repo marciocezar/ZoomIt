@@ -1,5 +1,7 @@
 # Instalação e desinstalação
 
+Pacotes prontos de todas as plataformas: [downloads/](../../downloads/README.md) (links também no README). Para publicar uma versão nova: `make publish VERSION=x.y.z` em cada sistema (o Mac gera macOS e Linux; o Windows acrescenta o pacote do Windows).
+
 ## Windows (por usuário, sem administrador)
 
 Pacote: `dist/XoomIt-0.1.0-windows-x86_64.zip` (gerado por `make package-windows`), com `xoomit.exe`, `install.ps1`, `uninstall.ps1`, `README.txt` e `LICENSE.txt`.
@@ -49,7 +51,7 @@ open dist/XoomIt-0.1.0-macos-arm64.dmg   # arraste XoomIt para Aplicativos
 
 Desinstalar: encerre o app pelo menu, apague `/Applications/XoomIt.app` e, se quiser, `~/Library/Application Support/XoomIt`. Para remover a decisão de permissão: `tccutil reset ScreenCapture dev.xoomit.XoomIt`.
 
-> O empacotamento macOS **não foi executado** (requer um Mac).
+O pacote não é notarizado: na primeira abertura de um DMG baixado, use Ajustes › Privacidade e Segurança › "Abrir mesmo assim" ou `xattr -dr com.apple.quarantine /Applications/XoomIt.app`.
 
 ## Linux
 
