@@ -1,3 +1,4 @@
+07097d3b1ece16b5ab51a110929de935da36a3482c17aabacf45a1df88406656  XoomIt-windows-x86_64.zip
 cd129e921a823e7c5f470e2bbc9b1361736e4e341977fccd1eda8bcdf5f19db0  XoomIt-macos-arm64.dmg
 ad2aadcef565fd0b21a7ed11179e3b22ae08b8bfc21939863568d0fd42e8d56f  XoomIt-linux-x86_64.tar.gz
 88f312ab84ff2964190c6c015377ba9a66021a61eacb89b8fa8f6017e6c5b85f  xoomit_amd64.deb

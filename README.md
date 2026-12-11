@@ -28,12 +28,12 @@ Ferramenta **pessoal e nativa** de zoom, anotação, captura, gravação e tempo
 <!-- downloads:start -->
 | Sistema | Pacote | Versão | Tamanho | Gerado em |
 |---|---|---|---|---|
+| Windows | [XoomIt-windows-x86_64.zip](https://github.com/marciocezar/ZoomIt/raw/main/downloads/XoomIt-windows-x86_64.zip) · x86_64 (ZIP com instalador por usuário) | 0.2.0 | 628 KB | 2026-12-11 |
 | macOS | [XoomIt-macos-arm64.dmg](https://github.com/marciocezar/ZoomIt/raw/main/downloads/XoomIt-macos-arm64.dmg) · Apple Silicon (DMG) | 0.2.0 | 1.1 MB | 2026-12-11 |
 | Linux | [XoomIt-linux-x86_64.tar.gz](https://github.com/marciocezar/ZoomIt/raw/main/downloads/XoomIt-linux-x86_64.tar.gz) · x86_64 (tar.gz, instala em ~/.local) | 0.2.0 | 2.3 MB | 2026-12-11 |
 | Linux | [xoomit_amd64.deb](https://github.com/marciocezar/ZoomIt/raw/main/downloads/xoomit_amd64.deb) · x86_64 (Debian/Ubuntu .deb) | 0.2.0 | 1.6 MB | 2026-12-11 |
 | Linux | [XoomIt-linux-aarch64.tar.gz](https://github.com/marciocezar/ZoomIt/raw/main/downloads/XoomIt-linux-aarch64.tar.gz) · ARM64 (tar.gz, instala em ~/.local) | 0.2.0 | 2.2 MB | 2026-12-11 |
 | Linux | [xoomit_arm64.deb](https://github.com/marciocezar/ZoomIt/raw/main/downloads/xoomit_arm64.deb) · ARM64 (Debian/Ubuntu .deb) | 0.2.0 | 1.5 MB | 2026-12-11 |
-| Windows | XoomIt-windows-x86_64.zip · x86_64 (ZIP com instalador por usuário) | pendente: rode `make publish` num Windows | — | — |
 
 Todos os pacotes, checksums e instruções: [downloads/](downloads/README.md).
 <!-- downloads:end -->

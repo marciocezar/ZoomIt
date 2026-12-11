@@ -17,6 +17,12 @@
     "size": 1115986,
     "version": "0.2.0"
   },
+  "XoomIt-windows-x86_64.zip": {
+    "date": "2026-12-11",
+    "sha256": "07097d3b1ece16b5ab51a110929de935da36a3482c17aabacf45a1df88406656",
+    "size": 628652,
+    "version": "0.2.0"
+  },
   "xoomit_amd64.deb": {
     "date": "2026-12-11",
     "sha256": "88f312ab84ff2964190c6c015377ba9a66021a61eacb89b8fa8f6017e6c5b85f",
