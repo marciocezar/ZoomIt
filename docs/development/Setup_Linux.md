@@ -19,6 +19,7 @@
 ## Passos
 
 ```sh
+make setup-linux      # rustfmt e clippy; mostra os pacotes do sistema (DEPS=1 instala, com sudo)
 make doctor           # diagnóstico (só leitura)
 make test             # núcleo, render e unitários do backend Linux
 make check-linux      # clippy -D warnings no alvo Linux

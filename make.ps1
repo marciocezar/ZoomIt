@@ -21,14 +21,16 @@ function Invoke-Script([string]$path, [string[]]$argv = @()) {
     Invoke-Step 'powershell.exe' (@('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', $path) + $argv)
 }
 function Stop-NeedMac { throw "O alvo '$Target' exige um Mac (macOS). Host atual: Windows." }
+function Stop-NeedLinux { throw "O alvo '$Target' exige Linux. Host atual: Windows (use test-linux-docker)." }
 
 switch ($Target) {
     'help' {
         Write-Host "XoomIt $Version - wrapper PowerShell (host: windows)"
         Write-Host 'doctor | doctor-windows | setup-windows | reference-info | rea-check | ghidra-check'
-        Write-Host 'build | build-windows | check-macos | run | test | smoke-windows | lint | fmt | fmt-check'
+        Write-Host 'build | build-windows | check-macos | check-linux | test-linux-docker | run | test | smoke-windows | lint | fmt | fmt-check'
         Write-Host 'package-windows | release | checksums | docs | diagrams | icons | clean'
         Write-Host '(doctor-macos, setup-macos, build-macos e package-macos exigem um Mac)'
+        Write-Host '(os demais alvos *-linux exigem Linux)'
     }
     { $_ -in 'doctor', 'doctor-windows' } { Invoke-Script scripts/setup/doctor-windows.ps1 }
     'setup-windows' { Invoke-Script scripts/setup/setup-windows.ps1 }
@@ -41,6 +43,11 @@ switch ($Target) {
         Invoke-Step cargo @('check', '-p', 'xoomit', '--target', 'aarch64-apple-darwin')
         Invoke-Step cargo @('clippy', '-p', 'xoomit', '--target', 'aarch64-apple-darwin', '--', '-D', 'warnings')
     }
+    'check-linux' {
+        Invoke-Step cargo @('check', '-p', 'xoomit', '--all-targets', '--target', 'x86_64-unknown-linux-gnu')
+        Invoke-Step cargo @('clippy', '-p', 'xoomit', '--all-targets', '--target', 'x86_64-unknown-linux-gnu', '--', '-D', 'warnings')
+    }
+    'test-linux-docker' { Invoke-Step sh @('scripts/test/linux-docker.sh') }
     'run' { Invoke-Step cargo @('run', '--release', '-p', 'xoomit') }
     'test' { Invoke-Step cargo @('test', '--workspace') }
     'smoke-windows' { Invoke-Script scripts/test/windows-smoke.ps1 }
@@ -62,6 +69,7 @@ switch ($Target) {
         Invoke-Step cargo @('clean')
         if (Test-Path dist) { Remove-Item -Recurse -Force dist }
     }
-    { $_ -in 'doctor-macos', 'setup-macos', 'build-macos', 'package-macos' } { Stop-NeedMac }
+    { $_ -in 'doctor-macos', 'setup-macos', 'build-macos', 'package-macos', 'install-macos', 'uninstall-macos' } { Stop-NeedMac }
+    { $_ -in 'doctor-linux', 'setup-linux', 'build-linux', 'smoke-linux', 'selftest-linux', 'package-linux', 'install-linux', 'uninstall-linux' } { Stop-NeedLinux }
     default { throw "Alvo desconhecido: $Target (use .\make.ps1 help)" }
 }

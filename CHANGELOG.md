@@ -25,7 +25,8 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/); 
   - gravação MP4 via `ffmpeg -f x11grab` (X11);
   - iniciar com a sessão (`~/.config/autostart`), configuração em `~/.config/XoomIt`;
   - `xoomit --selftest-pixels` (verificação empírica do formato de pixel);
-  - `make check-linux`, `smoke-linux`, `test-linux-docker`, `package-linux` (`.tar.gz` + `.deb`), `install-linux`, `uninstall-linux`, `doctor-linux`.
+  - `make check-linux`, `smoke-linux`, `test-linux-docker`, `package-linux` (`.tar.gz` + `.deb`), `install-linux`, `uninstall-linux`, `doctor-linux`, `setup-linux` (`DEPS=1` instala os pacotes do sistema);
+  - `make.ps1`: `check-linux`, `test-linux-docker` e mensagem clara nos alvos que exigem Linux.
 
 ## [0.1.0] — 2026-12-10
 

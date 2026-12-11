@@ -33,5 +33,5 @@ if has fc-match; then ok "fontconfig (fonte do texto: $(fc-match -f '%{family}' 
 if has xdg-open; then ok "xdg-open"; else warn "xdg-open ausente: menu 'Abrir pasta' não funciona"; fi
 if has xclip || has wl-copy; then ok "xclip/wl-copy (recuo do clipboard)"; else warn "xclip/wl-copy ausentes (o clipboard usa arboard; ok na maioria dos casos)"; fi
 
-echo "Teste E2E headless: sudo apt install xvfb xdotool xclip imagemagick x11-xserver-utils dbus"
+echo "Pacotes do sistema (inclui o E2E headless): make setup-linux DEPS=1"
 exit $FAIL

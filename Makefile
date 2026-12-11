@@ -1,6 +1,6 @@
 # XoomIt — automação de build, testes, pacotes e documentação.
 #
-# Funciona em dois hosts:
+# Funciona em três hosts:
 #   - Windows (GNU Make 4.x; as receitas rodam no PowerShell)
 #   - macOS   (make do Xcode CLT ou GNU Make; as receitas rodam no /bin/sh)
 #   - Linux   (GNU Make; as receitas rodam no /bin/sh)
@@ -44,7 +44,7 @@ else
   NEED_LINUX = $(if $(filter linux,$(HOST)),,$(error Este alvo exige Linux. Host atual: $(UNAME_S)))
 endif
 
-.PHONY: help doctor doctor-windows doctor-macos doctor-linux setup-windows setup-macos \
+.PHONY: help doctor doctor-windows doctor-macos doctor-linux setup-windows setup-macos setup-linux \
         reference-info rea-check ghidra-check \
         build build-windows build-macos build-linux check-macos check-linux run test \
         smoke-windows smoke-linux selftest-linux test-linux-docker lint fmt fmt-check \
@@ -55,7 +55,7 @@ help:
 	@echo 'XoomIt $(VERSION) - host detectado: $(HOST)'
 	@echo ''
 	@echo 'Diagnostico:  doctor | doctor-windows | doctor-macos | doctor-linux'
-	@echo 'Setup:        setup-windows | setup-macos'
+	@echo 'Setup:        setup-windows | setup-macos | setup-linux | setup-linux DEPS=1 (instala pacotes com sudo)'
 	@echo 'Analise:      reference-info | reference-info ZOOMIT=caminho | rea-check | ghidra-check'
 	@echo 'Build:        build | build-windows | build-macos | build-linux | check-macos | check-linux (type-check cruzado)'
 	@echo 'Execucao:     run'
@@ -92,6 +92,10 @@ setup-windows:
 
 setup-macos:
 	$(NEED_MAC)sh scripts/setup/setup-macos.sh
+
+# Componentes do rustup. DEPS=1 instala também os pacotes do sistema (apt/dnf/pacman, com sudo).
+setup-linux:
+	$(NEED_LINUX)sh scripts/setup/setup-linux.sh $(if $(DEPS),--deps,)
 
 # -------------------------------------------------------------------- análise
 reference-info:

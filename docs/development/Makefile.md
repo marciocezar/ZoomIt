@@ -5,11 +5,12 @@ O `Makefile` funciona no Windows (GNU Make; as receitas rodam no PowerShell 64-b
 | Alvo | Host | O que faz de verdade |
 |---|---|---|
 | `help` | ambos | Lista os alvos |
-| `doctor` | ambos | `doctor-windows` ou `doctor-macos`, conforme o host |
+| `doctor` | ambos | `doctor-windows`, `doctor-macos` ou `doctor-linux`, conforme o host |
 | `doctor-windows` | Windows | `scripts/setup/doctor-windows.ps1`: SO, Rust, MSVC, SDK, ferramentas, referência. Sai com 1 se faltar algo obrigatório |
 | `doctor-macos` | macOS | `scripts/setup/doctor-macos.sh` |
 | `doctor-linux` | Linux | `scripts/setup/doctor-linux.sh`: sessão X11/Wayland, cargo, linker, ffmpeg, bandeja, fontes |
 | `setup-windows` / `setup-macos` | respectivo | Componentes/targets do rustup; só explica como instalar o resto |
+| `setup-linux` | Linux | `scripts/setup/setup-linux.sh`: rustfmt/clippy e o comando dos pacotes do sistema; `DEPS=1` instala os pacotes (apt/dnf/pacman, com sudo) |
 | `reference-info` | Windows | Hash, versão, assinatura e `dumpbin` do `ZoomIt64.exe` → `reports/reference/` (`ZOOMIT=` muda o caminho) |
 | `rea-check` / `ghidra-check` | Windows | Detecção somente leitura; sai com 1 se ausente |
 | `build` | ambos | `cargo build --release --workspace` |
