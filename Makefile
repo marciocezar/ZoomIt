@@ -49,7 +49,8 @@ endif
         build build-windows build-macos build-linux check-macos check-linux run test \
         smoke-windows smoke-linux selftest-linux test-linux-docker lint fmt fmt-check \
         package-windows package-macos package-linux install-macos uninstall-macos \
-        install-linux uninstall-linux release checksums docs diagrams icons clean
+        install-linux uninstall-linux package-linux-docker set-version publish \
+        release checksums docs diagrams icons clean
 
 help:
 	@echo 'XoomIt $(VERSION) - host detectado: $(HOST)'
@@ -65,6 +66,9 @@ help:
 	@echo 'Mac local:    install-macos | install-macos RESET=1 | uninstall-macos | uninstall-macos PURGE=1'
 	@echo 'Linux local:  install-linux | install-linux AUTOSTART=1 | uninstall-linux | uninstall-linux PURGE=1'
 	@echo 'Release:      release | checksums'
+	@echo 'Versao:       set-version VERSION=x.y.z (troca a versao em todos os arquivos)'
+	@echo 'Downloads:    publish VERSION=x.y.z (pacotes deste host em downloads/, commit, tag e push) | publish NO_PUSH=1 | NO_LINUX=1'
+	@echo '              package-linux-docker [PLATFORM=linux/amd64|linux/arm64] (pacote Linux em container)'
 	@echo 'Docs:         docs | diagrams | icons'
 	@echo 'Limpeza:      clean'
 
@@ -192,6 +196,21 @@ install-linux:
 # Remove a instalação por usuário. PURGE=1 apaga também ~/.config/XoomIt.
 uninstall-linux:
 	$(NEED_LINUX)sh scripts/release/uninstall-linux.sh $(if $(PURGE),--purge,)
+
+# Pacote Linux (tar.gz + .deb) num container, a partir de qualquer host com Docker.
+PLATFORM ?= linux/amd64
+package-linux-docker:
+	sh scripts/release/package-linux-docker.sh $(VERSION) $(PLATFORM)
+
+# Troca a versão em Cargo.toml/lock, Makefile, make.ps1, recursos do .exe e CHANGELOG.
+set-version:
+	$(PYTHON) scripts/release/release.py version $(VERSION)
+
+# Gera os pacotes deste host (no Mac: macOS + Linux via Docker), copia para
+# downloads/, atualiza os links do README e faz commit, tag v$(VERSION) e push.
+# Rode com a mesma VERSION no Windows para acrescentar o pacote do Windows.
+publish:
+	$(PYTHON) scripts/release/release.py publish $(VERSION) $(if $(NO_PUSH),--no-push,) $(if $(NO_LINUX),--no-linux,)
 
 ifeq ($(HOST),windows)
 release: fmt-check lint test package-windows checksums

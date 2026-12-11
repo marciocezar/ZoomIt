@@ -10,6 +10,7 @@
 set -eu
 ROOT=$(cd "$(dirname "$0")/../.." && pwd)
 IMAGE=${1:-rust:1-bookworm}
+VERSION=$(sed -n 's/^version = "\(.*\)"/\1/p' "$ROOT/Cargo.toml" | head -1)
 command -v docker >/dev/null || { echo "docker não encontrado"; exit 2; }
 
 docker run --rm \
@@ -18,6 +19,7 @@ docker run --rm \
     -v xoomit-target:/target \
     -e CARGO_TARGET_DIR=/target \
     -e CARGO_TERM_COLOR=never \
+    -e VERSION="$VERSION" \
     -w /src "$IMAGE" sh -euc '
         echo "== dependências de teste (apt)"
         apt-get update -qq
@@ -34,9 +36,9 @@ docker run --rm \
         echo "== E2E (Xvfb)"
         sh scripts/test/linux-smoke.sh /target/debug/xoomit
         echo "== pacotes (tar.gz + .deb) e instalação por usuário"
-        sh scripts/release/package-linux.sh 0.1.0
+        sh scripts/release/package-linux.sh $VERSION
         H=$(mktemp -d)
-        PKG=dist/XoomIt-0.1.0-linux-$(uname -m)
+        PKG=dist/XoomIt-$VERSION-linux-$(uname -m)
         HOME=$H sh "$PKG/install.sh" --no-start --autostart
         test -x "$H/.local/bin/xoomit"
         test -f "$H/.local/share/applications/xoomit.desktop"
@@ -46,7 +48,7 @@ docker run --rm \
         HOME=$H sh "$PKG/uninstall.sh" --purge
         test ! -e "$H/.local/bin/xoomit" && test ! -e "$H/.config/autostart/xoomit.desktop"
         echo "instalação/remoção por usuário: OK"
-        dpkg -i dist/xoomit_0.1.0_$(dpkg --print-architecture).deb >/dev/null
+        dpkg -i dist/xoomit_${VERSION}_$(dpkg --print-architecture).deb >/dev/null
         xoomit --version && dpkg -L xoomit | grep -E "bin/xoomit|applications|64x64"
         echo "pacote .deb: OK"
     '

@@ -1,2 +1,8 @@
 # Scripts de shell precisam de LF para rodar no macOS
 *.sh text eol=lf
+
+# Pacotes publicados: binários
+downloads/*.zip binary
+downloads/*.dmg binary
+downloads/*.gz binary
+downloads/*.deb binary

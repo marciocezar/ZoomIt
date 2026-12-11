@@ -4,10 +4,14 @@
 .EXAMPLE
   .\make.ps1 build
   .\make.ps1 reference-info -ZoomIt .\ZoomIt64.exe
+  .\make.ps1 publish -NewVersion 0.2.0   # pacote Windows em downloads/, commit, tag e push
 #>
 param(
     [Parameter(Position = 0)][string]$Target = 'help',
-    [string]$ZoomIt = (Join-Path $PSScriptRoot 'ZoomIt64.exe')
+    [string]$ZoomIt = (Join-Path $PSScriptRoot 'ZoomIt64.exe'),
+    [string]$NewVersion = '',
+    [switch]$NoPush,
+    [switch]$NoLinux
 )
 $ErrorActionPreference = 'Stop'
 Set-Location $PSScriptRoot
@@ -29,6 +33,7 @@ switch ($Target) {
         Write-Host 'doctor | doctor-windows | setup-windows | reference-info | rea-check | ghidra-check'
         Write-Host 'build | build-windows | check-macos | check-linux | test-linux-docker | run | test | smoke-windows | lint | fmt | fmt-check'
         Write-Host 'package-windows | release | checksums | docs | diagrams | icons | clean'
+        Write-Host 'set-version -NewVersion x.y.z | publish -NewVersion x.y.z [-NoPush] [-NoLinux]'
         Write-Host '(doctor-macos, setup-macos, build-macos e package-macos exigem um Mac)'
         Write-Host '(os demais alvos *-linux exigem Linux)'
     }
@@ -55,6 +60,17 @@ switch ($Target) {
     'fmt' { Invoke-Step cargo @('fmt', '--all') }
     'fmt-check' { Invoke-Step cargo @('fmt', '--all', '--', '--check') }
     'package-windows' { Invoke-Script scripts/release/package-windows.ps1 @('-Version', $Version) }
+    'set-version' {
+        $v = if ($NewVersion) { $NewVersion } else { $Version }
+        Invoke-Step python @('scripts/release/release.py', 'version', $v)
+    }
+    'publish' {
+        $v = if ($NewVersion) { $NewVersion } else { $Version }
+        $a = @('scripts/release/release.py', 'publish', $v)
+        if ($NoPush) { $a += '--no-push' }
+        if ($NoLinux) { $a += '--no-linux' }
+        Invoke-Step python $a
+    }
     'checksums' { Invoke-Script scripts/release/checksums.ps1 }
     'release' {
         foreach ($t in 'fmt-check', 'lint', 'test', 'package-windows', 'checksums') { & $PSCommandPath $t }

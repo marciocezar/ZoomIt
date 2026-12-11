@@ -23,6 +23,11 @@ Ferramenta **pessoal e nativa** de zoom, anotação, captura, gravação e tempo
 
 ✅ implementado e testado (Windows, Mac e desktop Linux reais em 2026-12-11; Linux também por E2E automatizado em Xvfb) · 🗓️ planejado. Detalhes em [docs/analysis/ZoomIt_Feature_Matrix.md](docs/analysis/ZoomIt_Feature_Matrix.md).
 
+## Download
+
+<!-- downloads:start -->
+<!-- downloads:end -->
+
 ## Início rápido (Windows)
 
 ```powershell
@@ -31,7 +36,7 @@ make build
 make run        # ícone aparece na bandeja; Ctrl+1 para ampliar
 ```
 
-Pacote instalável por usuário: `make package-windows` → `dist/XoomIt-0.1.0-windows-x86_64.zip` ([instalação](docs/development/Installation.md)).
+Pacote instalável por usuário: `make package-windows` → `dist/XoomIt-<versão>-windows-x86_64.zip` ([instalação](docs/development/Installation.md)).
 
 ## Início rápido (macOS)
 
@@ -52,7 +57,19 @@ make install-linux    # compila e instala em ~/.local (AUTOSTART=1 para iniciar 
 xoomit --help       # no Wayland: associe `xoomit --action zoom` etc. aos atalhos do ambiente
 ```
 
-Pacotes: `make package-linux` → `dist/XoomIt-0.1.0-linux-<arch>.tar.gz` e `.deb`. Sem Linux à mão: `make test-linux-docker` roda clippy, testes, E2E em Xvfb e os pacotes num container. Detalhes e limitações (Wayland, Live Zoom): [Linux_APIs](docs/linux/Linux_APIs.md).
+Pacotes: `make package-linux` → `dist/XoomIt-<versão>-linux-<arch>.tar.gz` e `.deb`. Sem Linux à mão: `make test-linux-docker` roda clippy, testes, E2E em Xvfb e os pacotes num container. Detalhes e limitações (Wayland, Live Zoom): [Linux_APIs](docs/linux/Linux_APIs.md).
+
+## Nova versão para download
+
+```sh
+make publish VERSION=0.3.0        # no Mac: pacotes macOS + Linux (x86_64 e ARM64 via Docker)
+```
+
+```powershell
+git pull; make publish VERSION=0.3.0   # no Windows: acrescenta o pacote do Windows (ou .\make.ps1 publish -NewVersion 0.3.0)
+```
+
+O `publish` troca a versão em todos os arquivos, gera os pacotes do host, copia para [downloads/](downloads/README.md) com nomes fixos, atualiza a tabela acima e faz commit, tag `v<versão>` e push. `NO_PUSH=1` só faz o commit; `make set-version VERSION=x.y.z` só troca a versão.
 
 ## Números medidos (Windows 11, 1920×1080)
 
