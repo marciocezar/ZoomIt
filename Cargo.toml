@@ -7,7 +7,7 @@ version = "0.1.0"
 edition = "2024"
 license = "MIT"
 authors = ["XoomIt contributors"]
-repository = ""
+repository = "https://github.com/marciocezar/ZoomIt"
 rust-version = "1.85"
 
 [workspace.dependencies]
